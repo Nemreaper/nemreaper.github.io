@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://nemreaper.github.io",
+  "siteName": "Nemreaper",
+  "siteTagline": "WoW addons, desktop tools and editor themes built to fix everyday problems.",
+  "githubOwner": "Nemreaper",
+  "githubProfileUrl": "https://github.com/Nemreaper",
+  "wowDiscordUrl": "https://discord.gg/jCp23AmQ6P",
+  "wowDiscordLabel": "Nem's Nexus Discord (WoW Addons & Apps)",
+  "defaultOgImage": "/assets/og/og-site.jpg",
+  "outputDir": "dist"
+}

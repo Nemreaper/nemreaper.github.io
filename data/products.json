@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T19:45:41Z",
+  "githubOwner": "Nemreaper",
+  "productCount": 12,
+  "products": [
+    {
+      "repo": "NemUISwap",
+      "slug": "ui-swap",
+      "route": "/wow/addons/ui-swap/",
+      "category": "wow-addon",
+      "categoryLabel": "WoW Addon",
+      "displayName": "Nem: UI Swap",
+      "shortName": "UI Swap",
+      "accent": "#FF2E93",
+      "themeClass": "theme-ui-swap",
+      "version": "12.1.30",
+      "tag": "v12.1.30",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/NemUISwap",
+      "releaseUrl": "https://github.com/Nemreaper/NemUISwap/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemUISwap/releases/tag/v12.1.30",
+      "issuesUrl": "https://github.com/Nemreaper/NemUISwap/issues",
+      "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-ui-swap",
+      "marketplaceUrl": null,
+      "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
+      "details": {
+        "talentLoadoutCount": 262,
+        "retailMin": "12.0.1",
+        "retailMax": "12.2.0",
+        "retailRange": "12.0.1 through 12.2.0",
+        "foreverInterface": "16001"
+      },
+      "requirementsExtra": "Optional deps: LibSharedMedia-3.0, SharedMedia.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "One-click PvE and PvP UI swapping for Retail and WoW Forever.",
+      "whatItSolves": "Switching between raids, Mythic+, and arena usually means toggling a dozen addons, swapping Edit Mode layouts, and fixing CVars by hand. Nem: UI Swap bundles all of that into clean PvE and PvP profiles you can flip with one click.",
+      "features": [
+        "Swaps addon enable states, addon profiles, CVars, and Edit Mode layouts together",
+        "Built-in Addon Manager so you do not need a separate loader just to toggle profiles",
+        "Optional NemUI Installer with aspect-fit uiScale for 16:10 and narrow displays",
+        "Includes a 262-loadout TalentLoadoutsEx snapshot and opt-in Myslot presets",
+        "Localized across all 11 WoW locales with clean non-Latin font fallback"
+      ],
+      "quickInstall": "Install Nem: UI Swap through the CurseForge app for automatic updates, or download the release ZIP from GitHub Releases and extract it into Interface/AddOns/. Never use GitHub's green Code button (Download ZIP adds a -main folder name that WoW ignores). Open settings in-game with /nemui.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-ui-swap.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem: UI Swap showing PvE and PvP in-game layouts",
+      "iconImage": "/assets/img/icon-ui-swap.webp",
+      "ogImage": "/assets/og/og-ui-swap.jpg",
+      "mediaGallery": [],
+      "locales": {
+        "summary": "All 11 WoW locales (UI text; no voice audio cues)",
+        "hasVoiceAudio": false,
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
+        "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
+        "detail": "UI strings ship for all 11 WoW client locales across 9 languages (enGB falls back to enUS). Nem: UI Swap is a UI manager and ships 0 audio files."
+      },
+      "slashPrimary": "/nemui",
+      "slashAliases": [
+        "/nemswap",
+        "/nus",
+        "/NemPvE",
+        "/NemPvP",
+        "/nemaddons",
+        "/nemset",
+        "/nemsetup",
+        "/nemuiinstaller"
+      ],
+      "slashCommands": [
+        {
+          "cmd": "/nemui",
+          "desc": "Open Nem: UI Swap options window (aliases: /nemswap, /nus)"
+        },
+        {
+          "cmd": "/nemui swap",
+          "desc": "Flip between PvE and PvP mode (alias: /nemui toggle)"
+        },
+        {
+          "cmd": "/NemPvE",
+          "desc": "Switch directly to your PvE addon set, layout, and CVars"
+        },
+        {
+          "cmd": "/NemPvP",
+          "desc": "Switch directly to your PvP addon set, layout, and CVars"
+        },
+        {
+          "cmd": "/nemaddons",
+          "desc": "Open the built-in Addon Manager (alias: /nemset)"
+        },
+        {
+          "cmd": "/nemsetup",
+          "desc": "Open the optional NemUI Installer (alias: /nemuiinstaller)"
+        },
+        {
+          "cmd": "/nemui restore",
+          "desc": "Restore the last-good addon state and reload UI"
+        },
+        {
+          "cmd": "/nemui undo",
+          "desc": "Undo a staged swap before reload"
+        },
+        {
+          "cmd": "/nemui minimap | masque",
+          "desc": "Toggle minimap button or Masque class-colored borders"
+        },
+        {
+          "cmd": "/nemui status | diag",
+          "desc": "Print current mode status or open diagnostics log"
+        }
+      ],
+      "specsSummary": "All Classes & Specs",
+      "relatedGuide": "/guides/ui-swap-setup/",
+      "assets": [
+        {
+          "name": "v12.1.30.zip",
+          "url": "https://github.com/Nemreaper/NemUISwap/releases/download/v12.1.30/v12.1.30.zip",
+          "sizeBytes": 3076049
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "NemTankAlerts",
+      "slug": "tank-alerts",
+      "route": "/wow/addons/tank-alerts/",
+      "category": "wow-addon",
+      "categoryLabel": "WoW Addon",
+      "displayName": "Nem: Tank Alerts",
+      "shortName": "Tank Alerts",
+      "accent": "#2E8BFF",
+      "themeClass": "theme-tank-alerts",
+      "version": "12.1.19",
+      "tag": "v12.1.19",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/NemTankAlerts",
+      "releaseUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/tag/v12.1.19",
+      "issuesUrl": "https://github.com/Nemreaper/NemTankAlerts/issues",
+      "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-tank-alerts",
+      "marketplaceUrl": null,
+      "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
+      "details": {
+        "retailMin": "12.0.1",
+        "retailMax": "12.2.0",
+        "retailRange": "12.0.1 through 12.2.0",
+        "foreverInterface": "16001"
+      },
+      "requirementsExtra": "No external dependencies required.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "High-visibility active mitigation, charge cap, and cooldown alerts for every tank spec.",
+      "whatItSolves": "Dropping active mitigation or capping charges in the middle of a big pull gets you flattened fast. Nem: Tank Alerts gives you clear visual callouts and voice cues right when you need to press a button, without cluttering your screen.",
+      "features": [
+        "Covers all 6 Retail tank specs plus 3 WoW Forever tank classes",
+        "Tracks active mitigation uptime, charge caps, safe resource caps, and short rotational cooldowns",
+        "Pre-bundled voice cues and UI text across all 11 WoW locales, coordinated automatically with the other Nem alert addons",
+        "Drag-and-drop movers, live preview mode, and built-in diagnostics via /nta",
+        "Standalone install with required libraries embedded"
+      ],
+      "quickInstall": "Install Nem: Tank Alerts via the CurseForge app for automatic updates, or download the release ZIP from GitHub Releases and extract it into Interface/AddOns/. Never use GitHub's green Code button. Type /nta in-game to unlock movers and adjust alerts.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-tank-alerts.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem: Tank Alerts showing tank alerts in-game and voice readout",
+      "iconImage": "/assets/img/icon-tank-alerts.webp",
+      "ogImage": "/assets/og/og-tank-alerts.jpg",
+      "mediaGallery": [],
+      "locales": {
+        "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
+        "hasVoiceAudio": true,
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
+        "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
+        "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
+      },
+      "slashPrimary": "/nta",
+      "slashAliases": [
+        "/nemtank",
+        "/nemtankalerts"
+      ],
+      "slashCommands": [
+        {
+          "cmd": "/nta",
+          "desc": "Open Nem: Tank Alerts options window (aliases: /nemtank, /nemtankalerts)"
+        },
+        {
+          "cmd": "/nta test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/nta unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/nta center",
+          "desc": "Reset alert anchor to screen center"
+        },
+        {
+          "cmd": "/nta on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/nta status | version",
+          "desc": "Show active spec status or addon version"
+        },
+        {
+          "cmd": "/nta debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/nta reset | resettext",
+          "desc": "Reset current profile settings or clear custom alert text"
+        },
+        {
+          "cmd": "/nta help",
+          "desc": "Print the full command list in chat"
+        }
+      ],
+      "specsSummary": "6 Retail + 3 Forever",
+      "relatedGuide": "/guides/installing-nem-addons/",
+      "assets": [
+        {
+          "name": "v12.1.19.zip",
+          "url": "https://github.com/Nemreaper/NemTankAlerts/releases/download/v12.1.19/v12.1.19.zip",
+          "sizeBytes": 14093667
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "NemHealerAlerts",
+      "slug": "healer-alerts",
+      "route": "/wow/addons/healer-alerts/",
+      "category": "wow-addon",
+      "categoryLabel": "WoW Addon",
+      "displayName": "Nem: Healer Alerts",
+      "shortName": "Healer Alerts",
+      "accent": "#A3FF1E",
+      "themeClass": "theme-healer-alerts",
+      "version": "12.1.28",
+      "tag": "v12.1.28",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/NemHealerAlerts",
+      "releaseUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/tag/v12.1.28",
+      "issuesUrl": "https://github.com/Nemreaper/NemHealerAlerts/issues",
+      "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-healer-alerts",
+      "marketplaceUrl": null,
+      "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
+      "details": {
+        "retailMin": "12.0.1",
+        "retailMax": "12.2.0",
+        "retailRange": "12.0.1 through 12.2.0",
+        "foreverInterface": "16001"
+      },
+      "requirementsExtra": "No external dependencies required.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "Proc, cooldown, and missing-buff alerts with voice cues for all 7 healer specs.",
+      "whatItSolves": "Healing means watching party health bars, mechanics, and your own procs all at once. Nem: Healer Alerts calls out key procs, ready cooldowns, and missing buffs with text and voice cues so your eyes can stay on the fight.",
+      "features": [
+        "Covers all 7 Retail healer specs plus 4 WoW Forever healer classes",
+        "Tracks procs, key cooldowns, and missing buffs with text and pre-bundled voice cues across all 11 WoW locales",
+        "Includes Solo Delve support alongside raid, dungeon, and PvP play",
+        "Coordinates voice playback cleanly with the rest of the Nem alert suite",
+        "Drag-and-drop movers, preview mode, and built-in diagnostics via /nha"
+      ],
+      "quickInstall": "Install Nem: Healer Alerts through the CurseForge app for automatic updates, or download the release ZIP from GitHub Releases and extract it into Interface/AddOns/. Never use GitHub's green Code button. Open options and movers in-game with /nha.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-healer-alerts.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem: Healer Alerts showing healer reminders in-game and voice readout",
+      "iconImage": "/assets/img/icon-healer-alerts.webp",
+      "ogImage": "/assets/og/og-healer-alerts.jpg",
+      "mediaGallery": [],
+      "locales": {
+        "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
+        "hasVoiceAudio": true,
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
+        "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
+        "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
+      },
+      "slashPrimary": "/nha",
+      "slashAliases": [
+        "/healeralerts"
+      ],
+      "slashCommands": [
+        {
+          "cmd": "/nha",
+          "desc": "Open Nem: Healer Alerts options window (alias: /healeralerts)"
+        },
+        {
+          "cmd": "/nha test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/nha unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/nha on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/nha status | version",
+          "desc": "Show active class status or addon version"
+        },
+        {
+          "cmd": "/nha debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/nha reset | resettext",
+          "desc": "Reset all settings or clear custom alert text"
+        },
+        {
+          "cmd": "/nha help",
+          "desc": "Print the full command list in chat"
+        }
+      ],
+      "specsSummary": "7 Retail + 4 Forever",
+      "relatedGuide": "/guides/installing-nem-addons/",
+      "assets": [
+        {
+          "name": "v12.1.28.zip",
+          "url": "https://github.com/Nemreaper/NemHealerAlerts/releases/download/v12.1.28/v12.1.28.zip",
+          "sizeBytes": 15251707
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "NemDpsAlerts",
+      "slug": "dps-alerts",
+      "route": "/wow/addons/dps-alerts/",
+      "category": "wow-addon",
+      "categoryLabel": "WoW Addon",
+      "displayName": "Nem: DPS Alerts",
+      "shortName": "DPS Alerts",
+      "accent": "#FF2E43",
+      "themeClass": "theme-dps-alerts",
+      "version": "12.1.17",
+      "tag": "v12.1.17",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/NemDpsAlerts",
+      "releaseUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/tag/v12.1.17",
+      "issuesUrl": "https://github.com/Nemreaper/NemDpsAlerts/issues",
+      "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-dps-alerts",
+      "marketplaceUrl": null,
+      "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
+      "details": {
+        "retailMin": "12.0.1",
+        "retailMax": "12.2.0",
+        "retailRange": "12.0.1 through 12.2.0",
+        "foreverInterface": "16001"
+      },
+      "requirementsExtra": "No external dependencies required.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "Rotational alerts, short cooldown readiness, and resource cap warnings across all 27 DPS specs.",
+      "whatItSolves": "It's easy to overcap resources or sit on a short cooldown when a boss fight gets hectic. Nem: DPS Alerts surfaces the rotational cues that actually move your damage, backed by optional voice callouts that do not talk over each other.",
+      "features": [
+        "Covers all 27 Retail DPS specs plus 9 WoW Forever classes",
+        "High-visibility alerts for rotational triggers, short cooldown readiness, and safe resource caps",
+        "Pre-bundled voice cues and UI text across all 11 WoW locales, coordinated across the entire Nem alert suite",
+        "Drag-and-drop movers, preview mode, and built-in diagnostics via /nda",
+        "Standalone install with required libraries embedded"
+      ],
+      "quickInstall": "Install Nem: DPS Alerts via the CurseForge app for automatic updates, or download the release ZIP from GitHub Releases and extract it into Interface/AddOns/. Never use GitHub's green Code button. Type /nda in-game to configure alerts and movers.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-dps-alerts.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem: DPS Alerts showing in-game rotational alert and voice readout",
+      "iconImage": "/assets/img/icon-dps-alerts.webp",
+      "ogImage": "/assets/og/og-dps-alerts.jpg",
+      "mediaGallery": [],
+      "locales": {
+        "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
+        "hasVoiceAudio": true,
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
+        "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
+        "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
+      },
+      "slashPrimary": "/nda",
+      "slashAliases": [
+        "/nemdps",
+        "/nemdpsalerts"
+      ],
+      "slashCommands": [
+        {
+          "cmd": "/nda",
+          "desc": "Open Nem: DPS Alerts options window (aliases: /nemdps, /nemdpsalerts)"
+        },
+        {
+          "cmd": "/nda test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/nda unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/nda center",
+          "desc": "Reset alert anchor to screen center"
+        },
+        {
+          "cmd": "/nda on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/nda status | version",
+          "desc": "Show active spec status or addon version"
+        },
+        {
+          "cmd": "/nda debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/nda reset | resettext",
+          "desc": "Reset current profile settings or clear custom alert text"
+        },
+        {
+          "cmd": "/nda help",
+          "desc": "Print the full command list in chat"
+        }
+      ],
+      "specsSummary": "27 Retail + 9 Forever",
+      "relatedGuide": "/guides/installing-nem-addons/",
+      "assets": [
+        {
+          "name": "v12.1.17.zip",
+          "url": "https://github.com/Nemreaper/NemDpsAlerts/releases/download/v12.1.17/v12.1.17.zip",
+          "sizeBytes": 30219878
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "NemPetAlerts",
+      "slug": "pet-alerts",
+      "route": "/wow/addons/pet-alerts/",
+      "category": "wow-addon",
+      "categoryLabel": "WoW Addon",
+      "displayName": "Nem: Pet Alerts",
+      "shortName": "Pet Alerts",
+      "accent": "#B54CFF",
+      "themeClass": "theme-pet-alerts",
+      "version": "12.1.24",
+      "tag": "v12.1.24",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/NemPetAlerts",
+      "releaseUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/tag/v12.1.24",
+      "issuesUrl": "https://github.com/Nemreaper/NemPetAlerts/issues",
+      "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-pet-alerts",
+      "marketplaceUrl": null,
+      "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
+      "details": {
+        "retailMin": "12.0.1",
+        "retailMax": "12.2.0",
+        "retailRange": "12.0.1 through 12.2.0",
+        "foreverInterface": "16001"
+      },
+      "requirementsExtra": "No external dependencies required.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "Missing-pet, passive-stance, taunt, and pet CC warnings for every pet class.",
+      "whatItSolves": "Pets love to die, stay on Passive, or leave Growl on in a dungeon at the worst possible moment. Nem: Pet Alerts catches those mistakes immediately with clear screen warnings and voice cues before they cost you a pull or an arena round.",
+      "features": [
+        "Covers 8 Retail pet spec modules (Hunter, Warlock, Frost Mage, Unholy Death Knight) plus Hunter and Warlock on WoW Forever",
+        "Warns on missing or dead pets, passive stance, dungeon taunt left on, and pet crowd control",
+        "Pre-bundled voice cues and UI text across all 11 WoW locales, coordinated with the other Nem alert addons",
+        "Drag-and-drop movers, preview mode, and built-in diagnostics via /npa",
+        "Standalone install with required libraries embedded"
+      ],
+      "quickInstall": "Install Nem: Pet Alerts via the CurseForge app for automatic updates, or download the release ZIP from GitHub Releases and extract it into Interface/AddOns/. Never use GitHub's green Code button. Open settings and movers in-game with /npa.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-pet-alerts.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem: Pet Alerts showing passive pet warning in-game and voice readout",
+      "iconImage": "/assets/img/icon-pet-alerts.webp",
+      "ogImage": "/assets/og/og-pet-alerts.jpg",
+      "mediaGallery": [],
+      "locales": {
+        "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
+        "hasVoiceAudio": true,
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
+        "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
+        "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
+      },
+      "slashPrimary": "/npa",
+      "slashAliases": [
+        "/petalerts"
+      ],
+      "slashCommands": [
+        {
+          "cmd": "/npa",
+          "desc": "Open Nem: Pet Alerts options window (alias: /petalerts)"
+        },
+        {
+          "cmd": "/npa test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/npa unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/npa on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/npa status | version",
+          "desc": "Show status, PetCC engine state, voice peers, or version"
+        },
+        {
+          "cmd": "/npa perf on | off",
+          "desc": "Capture or report addon performance timings"
+        },
+        {
+          "cmd": "/npa debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/npa reset | resettext",
+          "desc": "Reset all settings or clear custom alert text"
+        },
+        {
+          "cmd": "/npa help",
+          "desc": "Print the full command list in chat"
+        }
+      ],
+      "specsSummary": "8 Retail + 2 Forever",
+      "relatedGuide": "/guides/installing-nem-addons/",
+      "assets": [
+        {
+          "name": "v12.1.24.zip",
+          "url": "https://github.com/Nemreaper/NemPetAlerts/releases/download/v12.1.24/v12.1.24.zip",
+          "sizeBytes": 11295711
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-PvP-Coach",
+      "slug": "pvp-coach",
+      "route": "/wow/apps/pvp-coach/",
+      "category": "wow-app",
+      "categoryLabel": "WoW Desktop App",
+      "displayName": "Nem PvP Coach",
+      "shortName": "PvP Coach",
+      "accent": "#F97316",
+      "themeClass": "theme-pvp-coach",
+      "version": "0.9.0",
+      "tag": "v0.9.0",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/Nem-PvP-Coach",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v0.9.0",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "compatibility": "Windows x64 (portable ZIP) and macOS Universal (Apple Silicon & Intel); bundled Nem PvP Logger v1.0.0 (Retail 12.2.0, 12.1.7)",
+      "details": {
+        "bundledAddon": {
+          "title": "Nem PvP Logger",
+          "version": "1.0.0",
+          "interfaces": [
+            "12.2.0",
+            "12.1.7"
+          ],
+          "assetName": null
+        }
+      },
+      "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates. Every release ships SHA256SUMS.txt.",
+      "paletteCredit": null,
+      "hasLicenseFile": false,
+      "licenseLabel": "Source on GitHub",
+      "licenseFile": null,
+      "tagline": "Local desktop app for reviewing WoW arena and battleground combat logs.",
+      "whatItSolves": "Figuring out why you died in Solo Shuffle or 3s should not mean digging through raw text logs or uploading your matches to a third-party server. Nem PvP Coach reads your finished combat logs locally and turns them into timelines, 5-second death recaps, and match trends.",
+      "features": [
+        "Auto-imports 2v2, 3v3, Solo Shuffle, RBG, Battleground Blitz, and unrated BG logs into local SQLite with zero data uploads (checks GitHub for updates)",
+        "Interactive match timelines and 5-second death recaps across all 13 classes and 40 specs (including Devourer Demon Hunter)",
+        "13 new coaching checks covering DR and immunity tracking, CC wakeups, wasted burst, and dispel checks, plus Fair/Not fair calibration",
+        "Old and new scoring are charted separately.",
+        "One-click bundled NemPvPLogger addon install (6 mode toggles) and one-click ZIP match export for Discord #log-submissions"
+      ],
+      "quickInstall": "Download the Windows x64 or macOS Universal ZIP from GitHub Releases, extract and launch the app, point it to your WoW folder with Browse WoW folder, and click once to install the bundled NemPvPLogger addon.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-pvp-coach.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem PvP Coach showing match review timeline and death recap",
+      "iconImage": "/assets/img/icon-pvp-coach.webp",
+      "ogImage": "/assets/og/og-pvp-coach.jpg",
+      "mediaGallery": [
+        {
+          "src": "/assets/img/capture-pvp-coach.webp",
+          "alt": "Nem PvP Coach desktop window showing a Solo Shuffle Round 2 timeline, 5-second death recap, and cooldown readout",
+          "badge": "App Capture",
+          "caption": "Desktop capture of Nem PvP Coach reviewing a Solo Shuffle round timeline and 5-second death recap."
+        }
+      ],
+      "locales": null,
+      "slashPrimary": "Desktop app",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "NemPvPLogger (bundled)",
+          "desc": "Installs in one click from Settings and toggles combat logging automatically across 6 PvP modes (no slash command required)"
+        }
+      ],
+      "specsSummary": "Win x64 / macOS",
+      "relatedGuide": "/guides/desktop-apps-first-launch/",
+      "assets": [
+        {
+          "name": "Nem-PvP-Coach-v0.9.0-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.0/Nem-PvP-Coach-v0.9.0-macos-universal.zip",
+          "sizeBytes": 12800662
+        },
+        {
+          "name": "Nem-PvP-Coach-v0.9.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.0/Nem-PvP-Coach-v0.9.0-windows-x64.zip",
+          "sizeBytes": 6507747
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.0/SHA256SUMS.txt",
+          "sizeBytes": 210
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-Blitz-Caller",
+      "slug": "blitz-caller",
+      "route": "/wow/apps/blitz-caller/",
+      "category": "wow-app",
+      "categoryLabel": "WoW Desktop App",
+      "displayName": "Nem: Blitz Caller",
+      "shortName": "Blitz Caller",
+      "accent": "#FFD426",
+      "themeClass": "theme-blitz-caller",
+      "version": "0.8.0",
+      "tag": "v0.8.0",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v0.8.0",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "compatibility": "Windows x64 (portable ZIP) and macOS Universal (Apple Silicon & Intel); bundled Nem: Blitz Bridge v1.0.2 (Retail 12.1.7)",
+      "details": {
+        "bundledAddon": {
+          "title": "Nem: Blitz Bridge",
+          "version": "1.0.2",
+          "interfaces": [
+            "12.1.7"
+          ],
+          "assetName": "NemBlitzBridge-120107.zip"
+        }
+      },
+      "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates. Every release ships SHA256SUMS.txt.",
+      "paletteCredit": null,
+      "hasLicenseFile": false,
+      "licenseLabel": "Source on GitHub",
+      "licenseFile": null,
+      "tagline": "Comp-aware 8v8 Battleground Blitz shotcaller and optional bridge addon.",
+      "whatItSolves": "You only get a few seconds in the Battleground Blitz starting room to read both teams and call clean base, orb, or flag assignments in /bg. Nem: Blitz Caller turns your map, faction side, and 8-player comp into ready-to-paste /bg lines that always fit WoW's 255-byte chat limit.",
+      "features": [
+        "Covers all 9 active Battleground Blitz maps for Retail Midnight",
+        "Generates /bg pre-gate and assignment callouts strictly within WoW's 255-byte limit, plus 6 enemy-archetype counter callouts",
+        "Compact always-on-top Match view (M) with fast hotkeys (Space/Enter, 1 to 9, Ctrl/Cmd+N/V/Z)",
+        "Copies /bg text to your clipboard for manual paste, with zero in-game automation",
+        "Optional 1-click bundled NemBlitzBridge addon. The addon exports the comp as a short code. Enemy names are never included."
+      ],
+      "quickInstall": "Download the Windows x64 or macOS Universal ZIP from GitHub Releases, launch the app, and optionally click Install addon in Setup view (or extract the NemBlitzBridge release ZIP into Interface/AddOns/). Never use GitHub's green Code button for the addon. In Blitz, open /nbc pre-gate and copy the string into the app or enable Watch mode.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-blitz-caller.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem: Blitz Caller showing roster builder and Battleground Blitz callouts",
+      "iconImage": "/assets/img/icon-blitz-caller.webp",
+      "ogImage": "/assets/og/og-blitz-caller.jpg",
+      "mediaGallery": [],
+      "locales": null,
+      "slashPrimary": "/nbc",
+      "slashAliases": [
+        "/blitz"
+      ],
+      "slashCommands": [
+        {
+          "cmd": "/nbc",
+          "desc": "Toggle the NemBlitzBridge pre-gate comp export window in-game (alias: /blitz)"
+        },
+        {
+          "cmd": "/nbc test",
+          "desc": "Open NemBlitzBridge with a sample Eye of the Storm comp preview"
+        },
+        {
+          "cmd": "M (App hotkey)",
+          "desc": "Toggle compact always-on-top Match view in the desktop app"
+        },
+        {
+          "cmd": "1-9 / Space / Enter",
+          "desc": "Copy map callouts to clipboard for manual /bg paste"
+        }
+      ],
+      "specsSummary": "9 Blitz Maps \u00b7 Win/Mac",
+      "relatedGuide": "/guides/desktop-apps-first-launch/",
+      "assets": [
+        {
+          "name": "NemBlitzBridge-120107.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.0/NemBlitzBridge-120107.zip",
+          "sizeBytes": 4896
+        },
+        {
+          "name": "NemBlitzCaller-v0.8.0-macOS-Universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.0/NemBlitzCaller-v0.8.0-macOS-Universal.zip",
+          "sizeBytes": 7436582
+        },
+        {
+          "name": "NemBlitzCaller-win64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.0/NemBlitzCaller-win64.zip",
+          "sizeBytes": 3653911
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.0/SHA256SUMS.txt",
+          "sizeBytes": 291
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-WoW-Keybinds",
+      "slug": "keybinds",
+      "route": "/wow/apps/keybinds/",
+      "category": "wow-app",
+      "categoryLabel": "Keybinds & Macros",
+      "displayName": "Nem WoW Keybinds",
+      "shortName": "WoW Keybinds",
+      "accent": "#00E5FF",
+      "themeClass": "theme-keybinds",
+      "version": "2.0.7",
+      "tag": "v2.0.7",
+      "publishedAt": "2026-12-23",
+      "repoUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.7",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "compatibility": "World of Warcraft Retail Midnight (12.1.7); install the Myslot addon from CurseForge for .txt import",
+      "details": {
+        "wowPatch": "12.1.7",
+        "profileCount": 80,
+        "specCount": 40
+      },
+      "requirementsExtra": "Install the Myslot addon from CurseForge first to import .txt profiles. Workbooks open standalone in Excel, LibreOffice, or Google Sheets.",
+      "paletteCredit": null,
+      "hasLicenseFile": false,
+      "licenseLabel": "Source on GitHub",
+      "licenseFile": null,
+      "tagline": "Unified PvE and PvP keybinds, universal macros, and 80 Myslot profiles across all 40 specs.",
+      "whatItSolves": "Swapping alts should not mean relearning where your interrupt, defensive, or mobility button lives. Nem WoW Keybinds puts matching ability roles on the same keys across every class and spec, with spreadsheets and ready-to-import Myslot profiles for both PvE and PvP.",
+      "features": [
+        "Full coverage for all 13 classes and 40 Retail Midnight specs (including Devourer Demon Hunter)",
+        "80 ready-to-import Myslot profiles (40 PvE and 40 PvP), staying under WoW's 30 Character macro cap per mode",
+        "4 Excel workbooks covering PvE and PvP keybind skeletons and macro reference sheets",
+        "Rogue and Hunter maintained by hand, with all 40 specs audited against u.gg, murlok.io, and Wago spell tables",
+        "In-game testing outside Rogue and Hunter is ongoing."
+      ],
+      "quickInstall": "Install the Myslot addon from CurseForge first and back up your current bars in-game with /myslot. Download the latest Myslot-Imports ZIP (or full bundle) from GitHub Releases, paste your spec's .txt file into /myslot, and adjust sample consumables (F10-F12), racial (Ctrl+R), trinket (Ctrl+T), and Shift+Y (zLeave) to taste.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-keybinds.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem WoW Keybinds showing PvE and PvP keybind spreadsheets",
+      "iconImage": "/assets/img/icon-keybinds.webp",
+      "ogImage": "/assets/og/og-keybinds.jpg",
+      "mediaGallery": [
+        {
+          "src": "/assets/img/capture-keybinds-bm.webp",
+          "alt": "In-game capture of Beast Mastery Hunter PvE action bars using Nem WoW Keybinds",
+          "badge": "In-Game Capture",
+          "caption": "In-game action bar capture for Beast Mastery Hunter (PvE) using the Nem WoW Keybinds layout."
+        }
+      ],
+      "locales": null,
+      "slashPrimary": "/myslot",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "/myslot",
+          "desc": "Open Myslot in-game to export a backup first, then paste and import your spec .txt profile"
+        }
+      ],
+      "specsSummary": "40 Specs \u00b7 80 Profiles",
+      "relatedGuide": "/guides/keybinds-myslot-import/",
+      "assets": [
+        {
+          "name": "Nem-WoW-Keybinds-v2.0.7-Myslot-Imports.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.7/Nem-WoW-Keybinds-v2.0.7-Myslot-Imports.zip",
+          "sizeBytes": 375597
+        },
+        {
+          "name": "Nem-WoW-Keybinds-v2.0.7.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.7/Nem-WoW-Keybinds-v2.0.7.zip",
+          "sizeBytes": 3988201
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.7/SHA256SUMS.txt",
+          "sizeBytes": 205
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-Sim-Coach",
+      "slug": "sim-coach",
+      "route": "/wow/apps/sim-coach/",
+      "category": "wow-app",
+      "categoryLabel": "WoW Desktop App",
+      "displayName": "Nem Sim Coach",
+      "shortName": "Sim Coach",
+      "accent": "#22D968",
+      "themeClass": "theme-sim-coach",
+      "version": "0.7.0",
+      "tag": "v0.7.0",
+      "publishedAt": "2026-12-22",
+      "repoUrl": "https://github.com/Nemreaper/Nem-Sim-Coach",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v0.7.0",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "compatibility": "Windows x64 (portable ZIP + simcoach.exe CLI) and macOS Universal (Apple Silicon & Intel); Retail Midnight 40 specs",
+      "details": {},
+      "requirementsExtra": "MIT licensed (official simc is downloaded separately under GPL-3.0). Install the SimulationCraft addon from CurseForge so /simc works in-game. Checks GitHub for updates and downloads game data from Raidbots and simulationcraft.org. Unsigned community build (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Ships SHA256SUMS.txt.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "Local SimulationCraft runner and Raidbots report analyzer for gear, farm targets, and talents.",
+      "whatItSolves": "Sorting through raw SimulationCraft output or juggling multiple Raidbots tabs makes it hard to see which drop is a real upgrade versus sim noise. Nem Sim Coach runs local sims or imports public Raidbots reports, then ranks upgrades, dungeon farm targets, and talent setups in one clean desktop view.",
+      "features": [
+        "Runs local SimulationCraft sims (Top Gear, Droptimizer with Track/ilvl, Quick Sim, Stat Weights) and imports public Raidbots URLs or local json2 files",
+        "Auto-detects or installs official GPL-3.0 simc from simulationcraft.org and downloads Raidbots static item data on demand over HTTPS",
+        "Ranks M+, Raid, and Both upgrades with error ranges and noise flags (calling out deltas under 2x combined error)",
+        "Groups dungeon and raid Farm Targets and generates KeystoneLoot v3 import strings",
+        "Handles all 40 specs (including Devourer DH), 2H/off-hand safety, embellishment caps, and unique-equipped limits, plus an optional simcoach.exe CLI"
+      ],
+      "quickInstall": "Install the SimulationCraft addon from CurseForge so you can export your character with /simc in-game. Download the Windows x64 or macOS Universal ZIP from GitHub Releases, extract and launch the app, let it detect or install simc and fetch Raidbots static data, then paste your /simc export or a public Raidbots report URL.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-sim-coach.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem Sim Coach showing ranked gear upgrades and farm targets",
+      "iconImage": "/assets/img/icon-sim-coach.webp",
+      "ogImage": "/assets/og/og-sim-coach.jpg",
+      "mediaGallery": [
+        {
+          "src": "/assets/img/capture-sim-coach.webp",
+          "alt": "Nem Sim Coach desktop window showing ranked upgrades, farm targets, and KeystoneLoot v3 export for Subtlety Rogue",
+          "badge": "App Capture",
+          "caption": "Desktop capture of Nem Sim Coach showing ranked upgrades, dungeon farm targets, and KeystoneLoot v3 export."
+        }
+      ],
+      "locales": null,
+      "slashPrimary": "/simc",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "/simc",
+          "desc": "Export your character string using the SimulationCraft addon from CurseForge and paste into Nem Sim Coach"
+        },
+        {
+          "cmd": "simcoach.exe",
+          "desc": "Optional command-line runner bundled inside the Windows x64 release ZIP"
+        }
+      ],
+      "specsSummary": "40 Specs \u00b7 Win/Mac",
+      "relatedGuide": "/guides/desktop-apps-first-launch/",
+      "assets": [
+        {
+          "name": "Nem-Sim-Coach-v0.7.0-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.0/Nem-Sim-Coach-v0.7.0-macos-universal.zip",
+          "sizeBytes": 11797911
+        },
+        {
+          "name": "Nem-Sim-Coach-v0.7.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.0/Nem-Sim-Coach-v0.7.0-windows-x64.zip",
+          "sizeBytes": 5805292
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.0/SHA256SUMS.txt",
+          "sizeBytes": 210
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-Obsidian-Orca",
+      "slug": "obsidian-orca",
+      "route": "/tools/obsidian-orca/",
+      "category": "dev-tool",
+      "categoryLabel": "Orca Theme",
+      "displayName": "Nem Obsidian for Orca",
+      "shortName": "Obsidian Orca",
+      "accent": "#E09548",
+      "themeClass": "theme-obsidian-orca",
+      "version": "1.1.3",
+      "tag": "v1.1.3",
+      "publishedAt": "2026-12-19",
+      "repoUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/tag/v1.1.3",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "compatibility": "Orca >=1.4.246 (Windows, macOS, Linux)",
+      "details": {
+        "engineName": "Orca",
+        "engineVersion": ">=1.4.246"
+      },
+      "requirementsExtra": "Windows, macOS, and Linux. Theme files only. Asks for no permissions. If plugins are turned off in Orca, turn them on under Settings -> Plugins.",
+      "paletteCredit": "Palette inspired by the Orange Obsidian theme by Alex Frangiamore, expanded and calibrated by Nemreaper for Orca and VS Code.",
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "High-contrast dark and light app themes, terminal palettes, and 38 dual-mode SVG file icons for Orca.",
+      "whatItSolves": "Long sessions in Orca get tiring fast when panels wash out or light mode turns into a low-contrast fog. Nem Obsidian pairs matte obsidian dark mode with a crisp Anti-Obsidian light mode, matching terminal palettes, and custom file icons that stay sharp in both themes.",
+      "features": [
+        "Two WCAG AA calibrated app themes: Nem Obsidian Dark and Anti-Obsidian Light (31 UI tokens and 35 syntax rules each)",
+        "Matching 16-color terminal palettes calibrated for both dark and light wells",
+        "38 dual-mode 16x16 SVG file and folder icons mapped across common file names, extensions, and folders",
+        "Theme files only. Asks for no permissions."
+      ],
+      "quickInstall": "If plugins are off in Orca, enable them under Settings -> Plugins. Add the catalog with orca plugin catalog add Nemreaper/Nem-Obsidian-Orca and run orca plugin install nemreaper.nem-obsidian. Then open Settings -> Appearance: choose Nem Obsidian or Nem Obsidian Light, then Nem Obsidian Icons. Update in place with orca plugin update nemreaper.nem-obsidian.",
+      "supportChannel": "github-issues-only",
+      "coverImage": "/assets/img/cover-obsidian-orca.webp",
+      "coverLabel": "Illustration",
+      "coverAlt": "Illustration of Nem Obsidian dark and light themes with terminal palettes for Orca",
+      "iconImage": "/assets/img/icon-obsidian-orca.webp",
+      "ogImage": "/assets/og/og-obsidian-orca.jpg",
+      "mediaGallery": [],
+      "locales": null,
+      "slashPrimary": "orca plugin",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "orca plugin catalog add Nemreaper/Nem-Obsidian-Orca",
+          "desc": "Register the plugin catalog in Orca"
+        },
+        {
+          "cmd": "orca plugin install nemreaper.nem-obsidian",
+          "desc": "Install Nem Obsidian dark/light themes and 38 SVG icons"
+        },
+        {
+          "cmd": "Settings -> Appearance",
+          "desc": "Choose Nem Obsidian or Nem Obsidian Light, then Nem Obsidian Icons"
+        },
+        {
+          "cmd": "orca plugin update nemreaper.nem-obsidian",
+          "desc": "Update in place without resetting your active theme"
+        }
+      ],
+      "specsSummary": "38 SVG Icons \u00b7 Orca",
+      "relatedGuide": "/guides/",
+      "assets": [
+        {
+          "name": "Nem-Obsidian-Orca-v1.1.3.zip",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.1.3/Nem-Obsidian-Orca-v1.1.3.zip",
+          "sizeBytes": 195825
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.1.3/SHA256SUMS.txt",
+          "sizeBytes": 95
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-Orca-Voice-Plugin",
+      "slug": "orca-voice",
+      "route": "/tools/orca-voice/",
+      "category": "dev-tool",
+      "categoryLabel": "Orca Plugin",
+      "displayName": "Nem Voice for Orca",
+      "shortName": "Orca Voice",
+      "accent": "#14B8A6",
+      "themeClass": "theme-orca-voice",
+      "version": "1.1.2",
+      "tag": "v1.1.2",
+      "publishedAt": "2026-12-19",
+      "repoUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/tag/v1.1.2",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "compatibility": "Windows only; Orca >=1.4.300, Python 3, edge-tts, and FFmpeg (ffplay)",
+      "details": {
+        "engineName": "Orca",
+        "engineVersion": ">=1.4.300"
+      },
+      "requirementsExtra": "Windows only. Requires Python 3 on PATH as python, edge-tts (pip install edge-tts), and ffplay from FFmpeg (winget install Gyan.FFmpeg). Runs code, so Orca asks you to approve it. If plugins are off in Orca, enable them under Settings -> Plugins.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "Read Orca AI agent replies aloud on Windows with Microsoft Neural voices.",
+      "whatItSolves": "When you are running long agent turns in Orca, you do not always want to stare at the chat pane waiting for a reply. Nem Voice speaks final agent responses aloud using edge-tts, with quick status bar controls and hotkeys to mute or stop playback anytime.",
+      "features": [
+        "Reads final agent replies aloud via Microsoft edge-tts Neural voices (8 voices, 8 speech rates from -15% to +35%, default en-US-AndrewNeural at -10%)",
+        "Status bar toggle and stop controls plus Ctrl+Alt+V (toggle) and Ctrl+Alt+X (stop) hotkeys",
+        "Automatically mutes background worker chatter so only your active conversation speaks",
+        "Bundles standalone Python voice scripts (speak_response.py, voice.py, voice_sample.py) for easy Stop hook wiring"
+      ],
+      "quickInstall": "If plugins are off in Orca, enable them under Settings -> Plugins. Clone the repo and run orca plugin install Nem-Orca-Voice-Plugin (re-running with --approve <fingerprint> when prompted). Run Nem Voice: Test Current Voice to check audio, then copy voice/ to a fixed folder and wire your Stop hook (see the Orca Voice Setup Guide).",
+      "supportChannel": "github-issues-only",
+      "coverImage": "/assets/img/cover-orca-voice.webp",
+      "coverLabel": "Illustration",
+      "coverAlt": "Illustration of Nem Voice reading an Orca reply aloud with settings controls",
+      "iconImage": "/assets/img/icon-orca-voice.webp",
+      "ogImage": "/assets/og/og-orca-voice.jpg",
+      "mediaGallery": [],
+      "locales": null,
+      "slashPrimary": "Ctrl+Alt+V",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "Ctrl+Alt+V",
+          "desc": "Toggle spoken agent readback on or off in Orca"
+        },
+        {
+          "cmd": "Ctrl+Alt+X",
+          "desc": "Stop active speech playback immediately"
+        },
+        {
+          "cmd": "orca plugin install Nem-Orca-Voice-Plugin",
+          "desc": "Install cloned repo into Orca (approve printed fingerprint)"
+        }
+      ],
+      "specsSummary": "Windows \u00b7 edge-tts",
+      "relatedGuide": "/guides/orca-voice-setup/",
+      "assets": [
+        {
+          "name": "Nem-Orca-Voice-Plugin-v1.1.2.zip",
+          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.1.2/Nem-Orca-Voice-Plugin-v1.1.2.zip",
+          "sizeBytes": 178990
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.1.2/SHA256SUMS.txt",
+          "sizeBytes": 99
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-Obsidian-VSCode",
+      "slug": "obsidian-vscode",
+      "route": "/tools/obsidian-vscode/",
+      "category": "dev-tool",
+      "categoryLabel": "VS Code Theme",
+      "displayName": "Nem Obsidian for VS Code",
+      "shortName": "Obsidian",
+      "accent": "#CD7F32",
+      "themeClass": "theme-obsidian-vscode",
+      "version": "1.0.4",
+      "tag": "v1.0.4",
+      "publishedAt": "2026-12-19",
+      "repoUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/tag/v1.0.4",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": "https://marketplace.visualstudio.com/items?itemName=Nemreaper.nem-obsidian",
+      "compatibility": "Visual Studio Code ^1.85.0 (Windows, macOS, Linux); manual .vsix for VS Code forks",
+      "details": {
+        "engineName": "VS Code",
+        "engineVersion": "^1.85.0"
+      },
+      "requirementsExtra": "Windows, macOS, and Linux. Manual .vsix install from GitHub Releases also works in VS Code forks such as Cursor, Windsurf, and VSCodium.",
+      "paletteCredit": "Palette inspired by the Orange Obsidian theme by Alex Frangiamore, expanded and calibrated by Nemreaper for VS Code and Orca.",
+      "hasLicenseFile": true,
+      "licenseLabel": "MIT License",
+      "licenseFile": "LICENSE",
+      "tagline": "High-contrast dark and Anti-Obsidian light themes for Visual Studio Code.",
+      "whatItSolves": "Most dark themes either crush subtle UI borders into pure black or blast your eyes with neon syntax colors. Nem Obsidian gives you burnished bronze accents on matte obsidian in dark mode, plus a crisp Anti-Obsidian light theme, all tuned so you do not need custom workbench.colorCustomizations overrides.",
+      "features": [
+        "Includes both Nem Obsidian Dark and Anti-Obsidian Light themes in one package",
+        "348 workbench color keys, 35 TextMate syntax rules, and 18 semantic token rules",
+        "6-level bracket pair colorization and WCAG AA calibrated 16-color terminal palettes",
+        "Works out of the box with zero manual JSON color overrides"
+      ],
+      "quickInstall": "Search Nem Obsidian in the VS Code Extensions view, run code --install-extension Nemreaper.nem-obsidian, or download the .vsix file from GitHub Releases and choose Install from VSIX.",
+      "supportChannel": "github-issues-only",
+      "coverImage": "/assets/img/cover-obsidian-vscode.webp",
+      "coverLabel": "Illustration",
+      "coverAlt": "Illustration of Nem Obsidian dark and light VS Code windows",
+      "iconImage": "/assets/img/icon-obsidian-vscode.webp",
+      "ogImage": "/assets/og/og-obsidian-vscode.jpg",
+      "mediaGallery": [
+        {
+          "src": "/assets/img/capture-vscode-dark.webp",
+          "alt": "VS Code capture showing Nem Obsidian Dark theme on Rust source code",
+          "badge": "VS Code Capture",
+          "caption": "VS Code capture with Nem Obsidian Dark showing bronze keywords, emerald strings, and matte obsidian chrome."
+        },
+        {
+          "src": "/assets/img/capture-vscode-light.webp",
+          "alt": "VS Code capture showing Nem Obsidian Light (Anti-Obsidian) theme on Rust source code",
+          "badge": "VS Code Capture",
+          "caption": "VS Code capture with Nem Obsidian Light (Anti-Obsidian) on the same Rust source file."
+        }
+      ],
+      "locales": null,
+      "slashPrimary": "VS Code",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "code --install-extension Nemreaper.nem-obsidian",
+          "desc": "Install directly from VS Code Marketplace via CLI"
+        },
+        {
+          "cmd": "Ctrl+K Ctrl+T",
+          "desc": "Open Color Theme picker in VS Code and choose Nem Obsidian or Nem Obsidian Light"
+        }
+      ],
+      "specsSummary": "VS Code ^1.85.0",
+      "relatedGuide": "/guides/",
+      "assets": [
+        {
+          "name": "nem-obsidian-1.0.4.vsix",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.0.4/nem-obsidian-1.0.4.vsix",
+          "sizeBytes": 347286
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.0.4/SHA256SUMS.txt",
+          "sizeBytes": 90
+        }
+      ],
+      "video": null
+    }
+  ]
+}
