@@ -4,7 +4,7 @@ Fail-closed public product data generator for the Nemreaper static website.
 
 Reads:
   1. config.json (site settings & public GitHub owner)
-  2. data/catalog_spec.json (exact 12-product public catalog specification)
+  2. data/catalog_spec.json (exact 13-product public catalog specification)
   3. Live public GitHub API via `gh api` (releases, assets, root LICENSE file,
      addon .toc Interface headers, slash command presence, and plugin manifests)
 
@@ -279,8 +279,8 @@ def main() -> None:
     if args.validate_only is not None:
         doc = json.loads(args.validate_only.read_text(encoding="utf-8"))
         prods = doc.get("products")
-        if not isinstance(prods, list) or len(prods) != 12:
-            fail(f"Expected exactly 12 products, found {0 if not isinstance(prods, list) else len(prods)}.")
+        if not isinstance(prods, list) or len(prods) != 13:
+            fail(f"Expected exactly 13 products, found {0 if not isinstance(prods, list) else len(prods)}.")
         for p in prods:
             validate_product(p)
         print(f"OK: validated {len(prods)} products in {args.validate_only}")
@@ -293,8 +293,8 @@ def main() -> None:
 
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
     spec_items = spec.get("products")
-    if not isinstance(spec_items, list) or len(spec_items) != 12:
-        fail("catalog_spec.json must define exactly 12 public products.")
+    if not isinstance(spec_items, list) or len(spec_items) != 13:
+        fail("catalog_spec.json must define exactly 13 public products.")
 
     generated_products: list[dict[str, Any]] = []
 

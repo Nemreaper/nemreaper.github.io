@@ -68,6 +68,7 @@
 .theme-blitz-caller { --accent: #FFD426; --accent-text: #FFD426; --card-accent: #FFD426; }
 .theme-sim-coach { --accent: #22D968; --accent-text: #22D968; --card-accent: #22D968; }
 .theme-keybinds { --accent: #00E5FF; --accent-text: #00E5FF; --card-accent: #00E5FF; }
+.theme-forever-keybinds { --accent: #D9893F; --accent-text: #F0A854; --card-accent: #D9893F; }
 .theme-obsidian-orca { --accent: #E09548; --accent-text: #E09548; --card-accent: #E09548; }
 .theme-orca-voice { --accent: #14B8A6; --accent-text: #2DD4BF; --card-accent: #14B8A6; }
 .theme-obsidian-vscode { --accent: #CD7F32; --accent-text: #E09548; --card-accent: #CD7F32; }

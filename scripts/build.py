@@ -76,8 +76,8 @@ def validate_inputs(config: dict[str, Any], data: dict[str, Any]) -> list[dict[s
         fail("config.json 'baseUrl' must start with http:// or https://")
 
     products = data.get("products")
-    if not isinstance(products, list) or len(products) != 12:
-        fail("data/products.json must contain exactly 12 public products.")
+    if not isinstance(products, list) or len(products) != 13:
+        fail("data/products.json must contain exactly 13 public products.")
 
     for p in products:
         for k in REQUIRED_PRODUCT_KEYS:
@@ -171,13 +171,13 @@ def render_page(
             <img src="/assets/img/brand-avatar.webp" alt="Nemreaper logo" class="brand-mark" width="36" height="36">
             <span>NEM<span class="brand-name-accent">REAPER</span></span>
           </a>
-          <p class="footer-meta">12 public WoW and editor projects by Nemreaper.</p>
+          <p class="footer-meta">13 public WoW and editor projects by Nemreaper.</p>
         </div>
         <div class="footer-col">
           <h2 class="footer-col-title">World of Warcraft</h2>
           <ul>
             <li><a href="/wow/addons/">WoW Addons (5)</a></li>
-            <li><a href="/wow/apps/">WoW Apps &amp; Keybinds (4)</a></li>
+            <li><a href="/wow/apps/">WoW Apps &amp; Keybinds (5)</a></li>
             <li><a href="/guides/">WoW Setup Guides</a></li>
             <li><a href="{e(discord_url)}" target="_blank" rel="noopener noreferrer">{e(discord_label)}</a></li>
           </ul>
@@ -209,7 +209,7 @@ def render_page(
             <img src="/assets/img/brand-avatar.webp" alt="Nemreaper logo" class="brand-mark" width="36" height="36">
             <span>NEM<span class="brand-name-accent">REAPER</span></span>
           </a>
-          <p class="footer-meta">12 public WoW and editor projects by Nemreaper.</p>
+          <p class="footer-meta">13 public WoW and editor projects by Nemreaper.</p>
         </div>
         <div class="footer-col">
           <h2 class="footer-col-title">Dev &amp; Editor Tools</h2>
@@ -373,7 +373,7 @@ def build_homepage(config: dict[str, Any], products: list[dict[str, Any]]) -> st
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">12 Public Projects · Retail Midnight, WoW Forever &amp; Editor Tools</div>
+          <div class="eyebrow">13 Public Projects · Retail Midnight, WoW Forever &amp; Editor Tools</div>
           <h1>{e(config['siteTagline'])}</h1>
           <p class="hero-lead">
             I'm Nemreaper. Everything here started because I wanted cleaner alerts in Retail and WoW Forever, faster PvP and sim review on my desktop, or a high-contrast theme I could stare at for hours without eye strain. Most projects are MIT licensed. Check each project's license.
@@ -389,7 +389,7 @@ def build_homepage(config: dict[str, Any], products: list[dict[str, Any]]) -> st
               <span class="stat-lbl">WoW Addons</span>
             </div>
             <div class="stat-cell">
-              <span class="stat-val">3 + 1</span>
+              <span class="stat-val">3 + 2</span>
               <span class="stat-lbl">WoW Apps &amp; Keybinds</span>
             </div>
             <div class="stat-cell">
@@ -428,7 +428,7 @@ def build_homepage(config: dict[str, Any], products: list[dict[str, Any]]) -> st
         <div class="card-grid-3">
           <div class="value-card">
             <h2>Public source on GitHub</h2>
-            <p>All 12 projects live publicly under <code>github.com/Nemreaper</code> with changelogs, release zips, and license status listed for each project.</p>
+            <p>All 13 projects live publicly under <code>github.com/Nemreaper</code> with changelogs, release zips, and license status listed for each project.</p>
           </div>
           <div class="value-card">
             <h2>Runs on your computer</h2>
@@ -447,12 +447,12 @@ def build_homepage(config: dict[str, Any], products: list[dict[str, Any]]) -> st
         <div class="section-head">
           <div>
             <div class="eyebrow">All projects</div>
-            <h2>All 12 public projects</h2>
+            <h2>All 13 public projects</h2>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter products" data-filter-group="productGrid">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All 12</button>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All 13</button>
             <button type="button" class="filter-btn" data-filter="wow-addon" aria-pressed="false">WoW Addons (5)</button>
-            <button type="button" class="filter-btn" data-filter="wow-app" aria-pressed="false">WoW Apps &amp; Keybinds (4)</button>
+            <button type="button" class="filter-btn" data-filter="wow-app" aria-pressed="false">WoW Apps &amp; Keybinds (5)</button>
             <button type="button" class="filter-btn" data-filter="dev-tool" aria-pressed="false">Dev &amp; Editor Tools (3)</button>
           </div>
         </div>
@@ -499,7 +499,7 @@ def build_homepage(config: dict[str, Any], products: list[dict[str, Any]]) -> st
         config=config,
         route="/",
         title="Nemreaper | WoW Addons, Desktop Tools & Editor Themes",
-        description="Public hub for Nemreaper's 5 World of Warcraft addons, 3 WoW desktop apps, a keybind set, and 3 VS Code and Orca tools.",
+        description="Public hub for Nemreaper's 5 World of Warcraft addons, 3 WoW desktop apps, 2 keybind sets, and 3 VS Code and Orca tools.",
         og_image=config["defaultOgImage"],
         active_nav="home",
         body_html=body,
@@ -840,6 +840,7 @@ def get_guides_catalog(products: list[dict[str, Any]]) -> list[dict[str, Any]]:
     uiswap = by_slug["ui-swap"]
     pvp = by_slug["pvp-coach"]
     keybinds = by_slug["keybinds"]
+    forever_kb = by_slug["forever-keybinds"]
     voice = by_slug["orca-voice"]
 
     retail_range = dps["details"].get("retailRange", "Retail Midnight")
@@ -848,11 +849,15 @@ def get_guides_catalog(products: list[dict[str, Any]]) -> list[dict[str, Any]]:
     kb_patch = keybinds["details"].get("wowPatch", "")
     kb_profiles = keybinds["details"].get("profileCount", 80)
     kb_specs = keybinds["details"].get("specCount", 40)
+    fkb_patch = forever_kb["details"].get("wowPatch", "1.60.1")
+    fkb_profiles = forever_kb["details"].get("profileCount", 28)
+    fkb_classes = forever_kb["details"].get("classCount", 9)
     voice_orca_ver = voice["details"].get("engineVersion", "")
 
     pvp_win_asset = next((a["name"] for a in pvp["assets"] if "windows" in a["name"].lower()), f"Nem-PvP-Coach-v{pvp['version']}-windows-x64.zip")
     pvp_mac_asset = next((a["name"] for a in pvp["assets"] if "macos" in a["name"].lower()), f"Nem-PvP-Coach-v{pvp['version']}-macos-universal.zip")
     kb_myslot_asset = next((a["name"] for a in keybinds["assets"] if "myslot" in a["name"].lower()), f"Nem-WoW-Keybinds-v{keybinds['version']}-Myslot-Imports.zip")
+    fkb_myslot_asset = next((a["name"] for a in forever_kb["assets"] if "myslot" in a["name"].lower()), f"Nem-WoW-Forever-Keybinds-v{forever_kb['version']}-Myslot-Imports.zip")
 
     # M5: Valid JSON with properly escaped quotes inside the command string
     voice_hook_json = json.dumps(
@@ -1046,7 +1051,7 @@ def get_guides_catalog(products: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "allowDiscord": True,
             "title": "Nem WoW Keybinds: Safe Myslot Backup, Import & Customization",
             "shortTitle": "Safe Myslot Keybind Import",
-            "summary": f"Install Myslot, back up your current action bars in /myslot, import any of the {kb_profiles} Retail Midnight ({kb_patch}) PvE and PvP profiles safely, and customize consumables, racials, and trinkets.",
+            "summary": f"Install Myslot, back up your current action bars in /myslot, import any of the {kb_profiles} Retail Midnight ({kb_patch}) PvE and PvP profiles or {fkb_profiles} WoW Forever ({fkb_patch}) PvE profiles safely, and customize consumables, racials, and trinkets.",
             "estTime": "4 minutes",
             "toc": [
                 ("#backup-first", "1. Install & Back Up"),
@@ -1054,20 +1059,21 @@ def get_guides_catalog(products: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 ("#import-spec", "3. Import Profile"),
                 ("#customize-slots", "4. Customize Slots"),
             ],
-            "downloads": ["keybinds", "ui-swap"],
+            "downloads": ["keybinds", "forever-keybinds", "ui-swap"],
             "ogImage": "/assets/og/og-keybinds.jpg",
             "sections_html": f"""
         <section class="step-card" id="backup-first">
           <div class="step-head"><span class="step-num">1</span><h2>Install Myslot &amp; Back Up Existing Bars First</h2></div>
-          <p>Install the <strong>Myslot</strong> addon from CurseForge first. Before importing any keybind profile, open <code>/myslot</code> in World of Warcraft, click <strong>Export</strong>, and save the exported text somewhere safe on your computer.</p>
+          <p>Install the <strong>Myslot</strong> addon for your WoW client (Retail or WoW Forever <code>{e(fkb_patch)}</code>) first. Before importing any keybind profile, open <code>/myslot</code> in World of Warcraft, click <strong>Export</strong>, and save the exported text somewhere safe on your computer.</p>
           <div class="callout callout-warn">
             <strong>Important:</strong> Myslot clears empty slots on any action bars you leave checked during import. Having your own <code>/myslot</code> backup lets you roll back in seconds if you change your mind.
           </div>
         </section>
 
         <section class="step-card" id="download-pack">
-          <div class="step-head"><span class="step-num">2</span><h2>Download the v{e(keybinds['version'])} Myslot Imports ZIP</h2></div>
-          <p>Download <code>{e(kb_myslot_asset)}</code> (or the full bundle with all 4 Excel reference workbooks) from <a class="inline-link" href="{e(keybinds['releaseUrl'])}" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. Extract the archive and open the folder for your class to find both PvE and PvP <code>.txt</code> profiles ({e(kb_profiles)} profiles total across all {e(kb_specs)} specs).</p>
+          <div class="step-head"><span class="step-num">2</span><h2>Download Your Myslot Imports ZIP (Retail or Forever)</h2></div>
+          <p><strong>Retail Midnight ({e(kb_patch)}):</strong> Download <code>{e(kb_myslot_asset)}</code> (v{e(keybinds['version'])}, or the full bundle with all 4 Excel workbooks) from <a class="inline-link" href="{e(keybinds['releaseUrl'])}" target="_blank" rel="noopener noreferrer">Nem WoW Keybinds Releases</a> ({e(kb_profiles)} PvE and PvP profiles across all {e(kb_specs)} specs).</p>
+          <p><strong>WoW Forever ({e(fkb_patch)}, PvE only):</strong> Download <code>{e(fkb_myslot_asset)}</code> (v{e(forever_kb['version'])}, or the full bundle with both PvE Excel workbooks) from <a class="inline-link" href="{e(forever_kb['releaseUrl'])}" target="_blank" rel="noopener noreferrer">Nem WoW Forever Keybinds Releases</a> ({e(fkb_profiles)} PvE profiles across all {e(fkb_classes)} classes).</p>
           <figure class="media-card">
             <img src="/assets/img/capture-keybinds-bm.webp" alt="In-game capture of Beast Mastery Hunter PvE action bars using Nem WoW Keybinds" loading="lazy">
             <figcaption class="media-card-cap">
@@ -1347,7 +1353,7 @@ def build_downloads_page(config: dict[str, Any], products: list[dict[str, Any]])
         config=config,
         route="/downloads/",
         title="All Downloads | Nemreaper",
-        description="Latest version and download link for all 12 public Nemreaper WoW addons, desktop apps, keybinds, and editor tools.",
+        description="Latest version and download link for all 13 public Nemreaper WoW addons, desktop apps, keybinds, and editor tools.",
         og_image=config["defaultOgImage"],
         active_nav="downloads",
         body_html=body,
@@ -1413,8 +1419,8 @@ def build_faq_page(config: dict[str, Any], products: list[dict[str, Any]]) -> st
             <div class="faq-answer"><p>The desktop apps are unsigned community builds without paid Windows code-signing or Apple notarization certificates. On Windows, click <strong>More info</strong> then <strong>Run anyway</strong>. On macOS, right-click the app and choose <strong>Open</strong> (on macOS Sequoia: <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>), or run <code>xattr -cr "/Applications/&lt;App&gt;.app"</code>. Every release includes a <code>SHA256SUMS.txt</code> file so you can check the download. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">First-Launch Guide</a>.</p></div>
           </details>
           <details class="faq-item">
-            <summary>What should I know before importing a Nem WoW Keybinds Myslot profile?</summary>
-            <div class="faq-answer"><p>Install the <strong>Myslot</strong> addon from CurseForge first, and always export a backup of your current bars in <code>/myslot</code> before importing. Myslot clears empty slots on any bars you leave enabled during import, and every class pack stays under WoW's 30 Character macro limit per mode. After importing, check <code>Shift+Y</code> (<code>zLeave</code>) and swap sample consumables (<code>F10</code>-<code>F12</code>), racial (<code>Ctrl+R</code>), and trinket (<code>Ctrl+T</code>) slots to match your character. See the <a class="inline-link" href="/guides/keybinds-myslot-import/">Myslot Import Guide</a>.</p></div>
+            <summary>What should I know before importing a Nem WoW Keybinds or Forever Keybinds Myslot profile?</summary>
+            <div class="faq-answer"><p>Install the <strong>Myslot</strong> addon for your WoW client (Retail Midnight or WoW Forever 1.60.1) first, and always export a backup of your current bars in <code>/myslot</code> before importing. Myslot clears empty slots on any bars you leave enabled during import, and every class pack stays under WoW's 30 Character macro limit per mode. After importing, check <code>Shift+Y</code> (<code>zLeave</code>) and swap sample consumables (<code>F10</code>-<code>F12</code>), racial (<code>Ctrl+R</code>), and trinket (<code>Ctrl+T</code>) slots to match your character. See the <a class="inline-link" href="/guides/keybinds-myslot-import/">Myslot Import Guide</a>.</p></div>
           </details>
           <details class="faq-item">
             <summary>Does Nem Sim Coach bundle SimulationCraft or Raidbots data?</summary>
@@ -1457,7 +1463,7 @@ def build_faq_page(config: dict[str, Any], products: list[dict[str, Any]]) -> st
           </details>
           <details class="faq-item">
             <summary>Which repositories include an open-source license file?</summary>
-            <div class="faq-answer"><p>All 12 repositories have public source code on GitHub. Nine repositories ship an <strong>MIT License</strong> (all 5 WoW addons, Nem Sim Coach, Nem Obsidian for Orca, Nem Voice for Orca, and Nem Obsidian for VS Code). Three repositories (Nem PvP Coach, Nem: Blitz Caller, and Nem WoW Keybinds) have no open-source license yet and are labeled <strong>Source on GitHub</strong> across this site and <a class="inline-link" href="/downloads/">All Downloads</a>.</p></div>
+            <div class="faq-answer"><p>All 13 repositories have public source code on GitHub. Nine repositories ship an <strong>MIT License</strong> (all 5 WoW addons, Nem Sim Coach, Nem Obsidian for Orca, Nem Voice for Orca, and Nem Obsidian for VS Code). Four repositories (Nem PvP Coach, Nem: Blitz Caller, Nem WoW Keybinds, and Nem WoW Forever Keybinds) have no open-source license yet and are labeled <strong>Source on GitHub</strong> across this site and <a class="inline-link" href="/downloads/">All Downloads</a>.</p></div>
           </details>
           <details class="faq-item">
             <summary>What fonts does this website use?</summary>
@@ -1575,11 +1581,11 @@ def main() -> None:
             category="wow-app",
             route="/wow/apps/",
             active_nav="apps",
-            eyebrow="3 WoW Desktop Apps & Keybinds",
+            eyebrow="3 WoW Desktop Apps & 2 Keybind Sets",
             heading="WoW Apps & Keybinds",
-            lead="Local Windows and macOS tools for arena combat-log review, Battleground Blitz shotcalling, and SimulationCraft upgrade ranking, plus unified 40-spec keybinds and 80 Myslot profiles.",
+            lead="Local Windows and macOS tools for arena combat-log review, Battleground Blitz shotcalling, and SimulationCraft upgrade ranking, plus unified Retail Midnight (40 specs) and WoW Forever 1.60.1 (28 PvE specs) keybind sets.",
             title="WoW Apps & Keybinds | Nemreaper",
-            description="Three local Windows and macOS World of Warcraft desktop apps plus a unified 40-spec keybind set.",
+            description="Three local Windows and macOS World of Warcraft desktop apps plus unified Retail and WoW Forever keybind sets.",
             extra_callout='<div class="callout"><strong>First-launch tip:</strong> Desktop apps are unsigned community builds with <code>SHA256SUMS.txt</code>. They check GitHub for updates. Sim Coach also downloads game data. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">SmartScreen &amp; Gatekeeper Guide</a>.</div>',
             allow_discord=True,
         ),

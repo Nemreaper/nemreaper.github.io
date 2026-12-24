@@ -415,6 +415,50 @@
       "video": null
     },
     {
+      "repo": "Nem-WoW-Forever-Keybinds",
+      "slug": "forever-keybinds",
+      "route": "/wow/apps/forever-keybinds/",
+      "category": "wow-app",
+      "categoryLabel": "Keybinds & Macros",
+      "displayName": "Nem WoW Forever Keybinds",
+      "shortName": "Forever Keybinds",
+      "accent": "#D9893F",
+      "themeClass": "theme-forever-keybinds",
+      "tagline": "Unified PvE keybinds, universal macros, and 28 Myslot profiles for WoW Forever (1.60.1).",
+      "whatItSolves": "Switching between Retail and WoW Forever should not mean fighting two different keybind layouts. Nem WoW Forever Keybinds brings the same 70-slot PvE muscle-memory skeleton to WoW Forever 1.60.1, adapted for classic stances, forms, totems, seals, blessings, curses, and verified downranks.",
+      "features": [
+        "Full PvE coverage for all 9 WoW Forever classes and 28 specs (Druid split into Balance, Feral Cat, Feral Bear, and Restoration)",
+        "28 ready-to-import PvE Myslot profiles staying cleanly under WoW's 30 Character macro limit",
+        "2 Excel workbooks covering PvE keybind layouts and macro reference sheets across all 9 classes",
+        "Shares the same core 70-slot muscle-memory skeleton as Nem WoW Keybinds (Retail) for smooth cross-client play",
+        "Verified against WoW Forever 1.60.1 game data; PvE only (no rated arena currently on Forever), with community testing welcome"
+      ],
+      "details": {
+        "wowPatch": "1.60.1",
+        "profileCount": 28,
+        "specCount": 28,
+        "classCount": 9
+      },
+      "requirementsExtra": "Install the Myslot addon for WoW Forever (1.60.1) first to import .txt profiles. Workbooks open standalone in Excel, LibreOffice, or Google Sheets. PvE only for now.",
+      "quickInstall": "Install the Myslot addon for WoW Forever (1.60.1) and back up your current bars in-game with /myslot. Download the latest Myslot-Imports ZIP (or full bundle) from GitHub Releases, paste your spec's .txt file into /myslot, and adjust level-60 consumables (F10-F12), racial (Ctrl+R), trinket (Ctrl+T), and Shift+Y (zLeave) to taste.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-forever-keybinds.webp",
+      "coverLabel": "Cover image",
+      "coverAlt": "Cover image for Nem WoW Forever Keybinds showing PvE keybind spreadsheets for WoW Forever 1.60.1",
+      "iconImage": "/assets/img/icon-forever-keybinds.webp",
+      "ogImage": "/assets/og/og-forever-keybinds.jpg",
+      "mediaGallery": [],
+      "slashPrimary": "/myslot",
+      "slashAliases": [],
+      "slashCommands": [
+        { "cmd": "/myslot", "desc": "Open Myslot in WoW Forever to export a backup first, then paste and import your spec .txt profile" }
+      ],
+      "specsSummary": "9 Classes · 28 PvE Profiles",
+      "compatibilityStatic": "World of Warcraft: Forever (1.60.1, PvE only); install the Myslot addon for .txt import",
+      "relatedGuide": "/guides/keybinds-myslot-import/",
+      "video": null
+    },
+    {
       "repo": "Nem-Sim-Coach",
       "slug": "sim-coach",
       "route": "/wow/apps/sim-coach/",
