@@ -4,13 +4,14 @@ Fail-closed public product data generator for the Nemreaper static website.
 
 Reads:
   1. config.json (site settings & public GitHub owner)
-  2. data/catalog_spec.json (exact 13-product public catalog specification)
+  2. data/catalog_spec.json (public catalog specification)
   3. Live public GitHub API via `gh api` (releases, assets, root LICENSE file,
      addon .toc Interface headers, slash command presence, and plugin manifests)
 
 Fails closed (exits non-zero) if any required public field is missing, any
 repository is non-public, any license label contradicts the public repo, or
-any product metadata is inconsistent.
+any product metadata is inconsistent. Schema validation is shared with
+scripts/build.py via scripts/catalog_schema.py.
 """
 
 from __future__ import annotations
@@ -26,41 +27,23 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from catalog_schema import (  # noqa: E402
+    CatalogValidationError,
+    validate_catalog_spec,
+    validate_config,
+    validate_product,
+    validate_products_document,
+)
+
+
+ROOT = SCRIPT_DIR.parent
 DEFAULT_CONFIG = ROOT / "config.json"
 DEFAULT_SPEC = ROOT / "data" / "catalog_spec.json"
 DEFAULT_OUTPUT = ROOT / "data" / "products.json"
-
-REQUIRED_PRODUCT_FIELDS = [
-    "repo",
-    "slug",
-    "route",
-    "category",
-    "categoryLabel",
-    "displayName",
-    "shortName",
-    "accent",
-    "themeClass",
-    "version",
-    "tag",
-    "publishedAt",
-    "repoUrl",
-    "releaseUrl",
-    "issuesUrl",
-    "compatibility",
-    "licenseLabel",
-    "tagline",
-    "whatItSolves",
-    "features",
-    "quickInstall",
-    "supportChannel",
-    "coverImage",
-    "coverLabel",
-    "coverAlt",
-    "iconImage",
-    "ogImage",
-    "assets",
-]
 
 
 def fail(msg: str) -> None:
@@ -231,38 +214,6 @@ def verify_app_or_tool_compatibility(
     return static_compat, meta
 
 
-def validate_product(prod: dict[str, Any]) -> None:
-    for field in REQUIRED_PRODUCT_FIELDS:
-        val = prod.get(field)
-        if val is None or val == "" or (isinstance(val, list) and len(val) == 0):
-            fail(f"Product '{prod.get('repo', '?')}' is missing required field '{field}'.")
-
-    if not isinstance(prod.get("hasLicenseFile"), bool):
-        fail(f"Product '{prod['repo']}' has non-boolean hasLicenseFile.")
-
-    if not prod["hasLicenseFile"]:
-        if prod["licenseLabel"] != "Source on GitHub":
-            fail(f"Product '{prod['repo']}' has no LICENSE file; licenseLabel must be 'Source on GitHub'.")
-    else:
-        if "Source on GitHub" in prod["licenseLabel"]:
-            fail(f"Product '{prod['repo']}' has a LICENSE file; licenseLabel should reflect its license.")
-
-    if prod["category"] == "wow-addon":
-        if not prod.get("curseforgeUrl"):
-            fail(f"WoW addon '{prod['repo']}' missing curseforgeUrl.")
-        if not prod.get("slashCommands"):
-            fail(f"WoW addon '{prod['repo']}' missing slashCommands.")
-        locales = prod.get("locales") or {}
-        if "all 11 wow locales" not in locales.get("summary", "").lower() and "all 11 wow locales" not in locales.get("detail", "").lower():
-            fail(f"WoW addon '{prod['repo']}' must document 'all 11 WoW locales'.")
-
-    if prod["category"] == "dev-tool":
-        if prod["supportChannel"] != "github-issues-only":
-            fail(f"Dev tool '{prod['repo']}' must use supportChannel 'github-issues-only'.")
-        if "discord.gg" in json.dumps(prod).lower():
-            fail(f"Dev tool '{prod['repo']}' must never contain a Discord link.")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate data/products.json from live public GitHub releases (fail-closed).")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -278,23 +229,23 @@ def main() -> None:
 
     if args.validate_only is not None:
         doc = json.loads(args.validate_only.read_text(encoding="utf-8"))
-        prods = doc.get("products")
-        if not isinstance(prods, list) or len(prods) != 13:
-            fail(f"Expected exactly 13 products, found {0 if not isinstance(prods, list) else len(prods)}.")
-        for p in prods:
-            validate_product(p)
+        try:
+            prods = validate_products_document(doc)
+        except CatalogValidationError as exc:
+            fail(str(exc))
+            return
         print(f"OK: validated {len(prods)} products in {args.validate_only}")
         return
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    owner = config.get("githubOwner")
-    if not owner:
-        fail("config.json missing githubOwner.")
-
     spec = json.loads(args.spec.read_text(encoding="utf-8"))
-    spec_items = spec.get("products")
-    if not isinstance(spec_items, list) or len(spec_items) != 13:
-        fail("catalog_spec.json must define exactly 13 public products.")
+    try:
+        validate_config(config)
+        spec_items = validate_catalog_spec(spec)
+    except CatalogValidationError as exc:
+        fail(str(exc))
+        return
+    owner = config["githubOwner"]
 
     generated_products: list[dict[str, Any]] = []
 
@@ -380,7 +331,11 @@ def main() -> None:
             "video": item.get("video"),
         }
 
-        validate_product(product_record)
+        try:
+            validate_product(product_record)
+        except CatalogValidationError as exc:
+            fail(str(exc))
+            return
         generated_products.append(product_record)
 
     output_doc = {

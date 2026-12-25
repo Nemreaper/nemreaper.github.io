@@ -1,17 +1,21 @@
 # Nemreaper Public Website
 
-Static website for Nemreaper's 13 public projects (5 World of Warcraft addons, 3 WoW desktop apps, 2 keybind sets, and 3 VS Code and Orca tools), built for GitHub Pages (`https://nemreaper.github.io`).
+Static website for Nemreaper's public World of Warcraft addons, desktop apps, keybind sets, and VS Code and Orca tools, built for GitHub Pages (`https://nemreaper.github.io`).
 
 ## Structure
 
 - `config.json` - Central site configuration (single `baseUrl` setting used for canonical links, `sitemap.xml`, `robots.txt`, and Open Graph metadata)
-- `data/catalog_spec.json` - Public 13-product catalog specification (copy, features, slash commands, and non-API metadata)
+- `data/catalog_spec.json` - Public product catalog specification (copy, features, slash commands, and non-API metadata)
 - `data/products.json` - Generated product release data (built fail-closed from live public GitHub releases)
+- `data/guides.json` - Setup guide catalog and structured step content
+- `data/faq.json` - Structured FAQ sections and answers
+- `scripts/catalog_schema.py` - Shared fail-closed schema validator for `generate_data.py` and `build.py`
 - `scripts/generate_data.py` - Reproducible fail-closed data generator using the GitHub CLI (`gh`)
 - `scripts/build.py` - Zero-dependency Python static site builder
+- `tests/` - Unit tests for schema validation and dynamic catalog rendering
 - `assets/` - Compressed WebP covers/icons, 1200x630 JPEG Open Graph cards, self-hosted SIL OFL 1.1 fonts, CSS, and minimal progressive-enhancement JS
 - `dist/` - Plain static output directory ready for GitHub Pages (gitignored; includes `.nojekyll`, `404.html`, `robots.txt`, and `sitemap.xml`)
-- `deploy/github-pages.yml.template` - Inactive GitHub Actions Pages workflow template
+- `.github/workflows/deploy-pages.yml` - GitHub Actions workflow that builds and deploys to GitHub Pages
 
 ## Local Build & Preview
 
@@ -25,7 +29,7 @@ Then open `http://localhost:8080/` in a browser.
 
 ## Post-Release Update Workflow
 
-GitHub Actions only runs `python scripts/build.py` from the committed `data/products.json`. After cutting a new public release on any of the 13 repos:
+GitHub Actions only runs `python scripts/build.py` from the committed `data/products.json`. After cutting a new public release on any catalog repository:
 
 1. Ensure `gh` is signed in and regenerate `data/products.json`:
    ```sh

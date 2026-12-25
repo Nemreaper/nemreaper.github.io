@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "guides": [
+    {
+      "slug": "installing-nem-addons",
+      "route": "/guides/installing-nem-addons/",
+      "category": "wow",
+      "categoryLabel": "WoW Addons Guide",
+      "themeClass": "theme-dps-alerts",
+      "allowDiscord": true,
+      "title": "Installing & Updating Nem Addons (CurseForge vs. GitHub Releases ZIP)",
+      "shortTitle": "Installing & Updating Nem Addons",
+      "summary": "How to install and update all {{addon_count}} Nem WoW addons cleanly for Retail Midnight and WoW Forever, why you should never use GitHub's green Code button, and how cross-addon voice cues work across all 11 WoW locales.",
+      "estTime": "3 minutes",
+      "toc": [
+        ["#method-curseforge", "1. CurseForge App"],
+        ["#method-github", "2. GitHub Releases ZIP"],
+        ["#first-launch", "3. Slash Commands"],
+        ["#locales-voice", "4. All 11 WoW Locales"]
+      ],
+      "downloads": ["ui-swap", "tank-alerts", "healer-alerts", "dps-alerts", "pet-alerts"],
+      "ogImage": "/assets/og/og-dps-alerts.jpg",
+      "sections": [
+        {
+          "id": "method-curseforge",
+          "stepNum": 1,
+          "heading": "Install via CurseForge App (Recommended)",
+          "bodyHtml": "<p>If you want automatic updates whenever a Retail Midnight or WoW Forever patch lands, install the addons directly through the CurseForge desktop app. Search for <strong>Nem: UI Swap</strong>, <strong>Nem: Tank Alerts</strong>, <strong>Nem: Healer Alerts</strong>, <strong>Nem: DPS Alerts</strong>, or <strong>Nem: Pet Alerts</strong>.</p>\n          <p>One download covers both Retail Midnight (<code>{{retail_range}}</code>) and WoW Forever (<code>{{forever_iface}}</code>). World of Warcraft automatically picks the matching <code>.toc</code> file for your client.</p>"
+        },
+        {
+          "id": "method-github",
+          "stepNum": 2,
+          "heading": "Manual Install via GitHub Releases ZIP",
+          "bodyHtml": "<p>If you prefer manual installs or want to grab a specific version, open the addon's <strong>GitHub Releases</strong> page and download the versioned release archive (for example <code>v{{dps_version}}.zip</code>), then extract the addon folder into <code>World of Warcraft/_retail_/Interface/AddOns/</code> (or your WoW Forever <code>Interface/AddOns/</code> folder).</p>\n          <div class=\"callout callout-warn\">\n            <strong>Before you install:</strong> Never use GitHub's green <code>Code -&gt; Download ZIP</code> button. GitHub appends <code>-main</code> to the extracted folder name (such as <code>NemDpsAlerts-main</code>). World of Warcraft requires the folder name to match the <code>.toc</code> filename exactly, so <code>-main</code> folders fail to load. Always use CurseForge or the packaged ZIP on the <strong>Releases</strong> page.\n          </div>"
+        },
+        {
+          "id": "first-launch",
+          "stepNum": 3,
+          "heading": "First Login, Movers &amp; Slash Commands",
+          "bodyHtml": "<p>Restart WoW (or run <code>/reload</code> if updating in place), then use each addon's slash command to open options, test audio cues, and unlock movers:</p>\n          <div class=\"cmd-block\">\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nemui</span><span class=\"cmd-desc\">Nem: UI Swap options (also /NemPvE, /NemPvP, /nemaddons, /nemsetup)</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nta</span><span class=\"cmd-desc\">Nem: Tank Alerts (/nta test, /nta unlock, /nta lock, /nta center)</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nha</span><span class=\"cmd-desc\">Nem: Healer Alerts (/nha test, /nha unlock, /nha lock)</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nda</span><span class=\"cmd-desc\">Nem: DPS Alerts (/nda test, /nda unlock, /nda lock, /nda center)</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/npa</span><span class=\"cmd-desc\">Nem: Pet Alerts (/npa test, /npa unlock, /npa lock, /npa perf on|off)</span></div>\n          </div>"
+        },
+        {
+          "id": "locales-voice",
+          "stepNum": 4,
+          "heading": "All 11 WoW Locales &amp; Cross-Suite Voice Coordination",
+          "bodyHtml": "<p>All {{addon_count}} addons ship UI text across <strong>all 11 WoW locales</strong> (<code>enUS</code>, <code>deDE</code>, <code>esES</code>, <code>esMX</code>, <code>frFR</code>, <code>itIT</code>, <code>koKR</code>, <code>ptBR</code>, <code>ruRU</code>, <code>zhCN</code>, <code>zhTW</code>, with <code>enGB</code> falling back to <code>enUS</code>). The 4 alert addons also bundle voice cues internally (including separate <code>esES</code> and <code>esMX</code> audio packs) so no separate voice pack is needed.</p>\n          <div class=\"callout\">\n            <strong>Automatic Voice Coordination:</strong> Running multiple Nem alert addons together (such as Tank + Pet or DPS + Pet) automatically coordinates playback so spoken cues do not talk over each other.\n          </div>"
+        }
+      ]
+    },
+    {
+      "slug": "ui-swap-setup",
+      "route": "/guides/ui-swap-setup/",
+      "category": "wow",
+      "categoryLabel": "WoW Addons Guide",
+      "themeClass": "theme-ui-swap",
+      "allowDiscord": true,
+      "title": "Nem: UI Swap Setup & Optional NemUI Installer Walkthrough",
+      "shortTitle": "Nem: UI Swap Setup Walkthrough",
+      "summary": "Configure clean PvE and PvP addon sets, Edit Mode layouts, CVars, and the optional NemUI Installer with Nem: UI Swap.",
+      "estTime": "4 minutes",
+      "toc": [
+        ["#install-uiswap", "1. Install UI Swap"],
+        ["#configure-sets", "2. PvE & PvP Sets"],
+        ["#swap-commands", "3. Swap Commands"],
+        ["#optional-installer", "4. NemUI Installer"]
+      ],
+      "downloads": ["ui-swap", "dps-alerts", "keybinds"],
+      "ogImage": "/assets/og/og-ui-swap.jpg",
+      "sections": [
+        {
+          "id": "install-uiswap",
+          "stepNum": 1,
+          "heading": "Install Nem: UI Swap (v{{uiswap_version}})",
+          "bodyHtml": "<p>Install <strong>Nem: UI Swap</strong> through the CurseForge app or extract the GitHub Releases <code>.zip</code> into <code>Interface/AddOns/</code> (never use GitHub's green <code>Code</code> button). Optional dependencies are <code>LibSharedMedia-3.0</code> and <code>SharedMedia</code>; no other addons are required to swap profiles.</p>"
+        },
+        {
+          "id": "configure-sets",
+          "stepNum": 2,
+          "heading": "Configure Your PvE &amp; PvP Addon Sets",
+          "bodyHtml": "<p>Type <code>/nemui</code> to open the main options panel, or <code>/nemaddons</code> (alias <code>/nemset</code>) to jump straight into the built-in Addon Manager. Pick which addons belong in your PvE set (raids and Mythic+) versus your PvP set (arena and battlegrounds), then bind your matching Edit Mode layout and CVars to each mode.</p>\n          <div class=\"callout\">\n            <strong>Tip:</strong> Keep your Nem alert addons enabled in both PvE and PvP sets so your rotational and defensive voice cues stay active across every game mode.\n          </div>"
+        },
+        {
+          "id": "swap-commands",
+          "stepNum": 3,
+          "heading": "Switch Modes &amp; Safe Recovery Commands",
+          "bodyHtml": "<p>Flip modes from chat, a macro, or the minimap button. If an addon update ever misbehaves after a swap, <code>/nemui restore</code> rolls back to your last-good addon state.</p>\n          <div class=\"cmd-block\">\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/NemPvE</span><span class=\"cmd-desc\">Apply PvE addon set, Edit Mode layout, and CVars</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/NemPvP</span><span class=\"cmd-desc\">Apply PvP addon set, arena layout, and CVars</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nemui swap</span><span class=\"cmd-desc\">Toggle between PvE and PvP mode</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nemui undo</span><span class=\"cmd-desc\">Cancel a staged swap before reloading</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nemui restore</span><span class=\"cmd-desc\">Restore the last-good addon state and reload UI</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">/nemui diag</span><span class=\"cmd-desc\">Log diagnostic state for troubleshooting</span></div>\n          </div>"
+        },
+        {
+          "id": "optional-installer",
+          "stepNum": 4,
+          "heading": "Optional NemUI Installer",
+          "bodyHtml": "<p>Run <code>/nemsetup</code> (alias <code>/nemuiinstaller</code>) if you want to apply the optional full NemUI preset with aspect-fit <code>uiScale</code> for 16:10 and narrower monitors, the bundled {{loadout_count}}-loadout TalentLoadoutsEx snapshot, and opt-in Myslot presets. Every step is opt-in, so you can use Nem: UI Swap purely as a profile switcher without touching your existing UI.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "desktop-apps-first-launch",
+      "route": "/guides/desktop-apps-first-launch/",
+      "category": "wow",
+      "categoryLabel": "WoW Desktop Apps Guide",
+      "themeClass": "theme-pvp-coach",
+      "allowDiscord": true,
+      "title": "First-Launch Guide: Windows SmartScreen & macOS Gatekeeper",
+      "shortTitle": "Desktop Apps First-Launch Guide",
+      "summary": "How to verify SHA-256 checksums and clear Windows SmartScreen or macOS Gatekeeper on first launch for Nem PvP Coach, Nem: Blitz Caller, and Nem Sim Coach.",
+      "estTime": "2 minutes",
+      "toc": [
+        ["#why-warning", "1. Why Warnings Appear"],
+        ["#verify-sha", "2. Verify SHA256"],
+        ["#windows-steps", "3. Windows SmartScreen"],
+        ["#macos-steps", "4. macOS Gatekeeper"]
+      ],
+      "downloads": ["pvp-coach", "blitz-caller", "sim-coach"],
+      "ogImage": "/assets/og/og-pvp-coach.jpg",
+      "sections": [
+        {
+          "id": "why-warning",
+          "stepNum": 1,
+          "heading": "Why Windows &amp; macOS Show a First-Launch Prompt",
+          "bodyHtml": "<p><strong>Nem PvP Coach</strong>, <strong>Nem: Blitz Caller</strong>, and <strong>Nem Sim Coach</strong> are portable Rust desktop builds published straight from GitHub Releases without paid Windows Authenticode or Apple Developer notarization certificates. Because they are unsigned community builds, Windows SmartScreen and macOS Gatekeeper prompt once before running the extracted app.</p>\n          <p>None of the apps inject into WoW, read game memory, or upload your files. They check GitHub for updates. Sim Coach also downloads game data from Raidbots and simulationcraft.org. Every release includes a <code>SHA256SUMS.txt</code> checksum file.</p>"
+        },
+        {
+          "id": "verify-sha",
+          "stepNum": 2,
+          "heading": "Verify Download Checksums (Optional)",
+          "bodyHtml": "<p>Download <code>SHA256SUMS.txt</code> from the same GitHub Release page and compare your downloaded <code>.zip</code> hash before extracting:</p>\n          <div class=\"code-pre-wrap\">\n            <div class=\"code-pre-bar\"><span>PowerShell (Windows)</span><button type=\"button\" class=\"copy-btn\" data-copy-target=\"code-sha-win\">Copy</button></div>\n            <pre class=\"code-pre\" id=\"code-sha-win\" tabindex=\"0\">Get-FileHash .\\{{pvp_win_asset}} -Algorithm SHA256</pre>\n          </div>\n          <div class=\"code-pre-wrap\">\n            <div class=\"code-pre-bar\"><span>Terminal (macOS)</span><button type=\"button\" class=\"copy-btn\" data-copy-target=\"code-sha-mac\">Copy</button></div>\n            <pre class=\"code-pre\" id=\"code-sha-mac\" tabindex=\"0\">shasum -a 256 {{pvp_mac_asset}}</pre>\n          </div>"
+        },
+        {
+          "id": "windows-steps",
+          "stepNum": 3,
+          "heading": "Windows SmartScreen First Launch",
+          "bodyHtml": "<p>1. Extract the downloaded <code>-windows-x64.zip</code> into a regular folder (do not run directly from inside the ZIP preview).</p>\n          <p>2. Double-click the executable. When Windows Defender SmartScreen displays <strong>Windows protected your PC</strong>, click <strong>More info</strong>, then click <strong>Run anyway</strong>.</p>\n          <p>3. You only need to do this once per release version.</p>"
+        },
+        {
+          "id": "macos-steps",
+          "stepNum": 4,
+          "heading": "macOS Gatekeeper First Launch",
+          "bodyHtml": "<p>1. Extract the <code>-macos-universal.zip</code> archive and move the <code>.app</code> bundle to <code>/Applications</code>.</p>\n          <p>2. Right-click (or Control-click) the app and choose <strong>Open</strong>. On macOS Sequoia: <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>.</p>\n          <p>3. Or clear the quarantine attribute in Terminal:</p>\n          <div class=\"code-pre-wrap\">\n            <div class=\"code-pre-bar\"><span>Terminal (macOS)</span><button type=\"button\" class=\"copy-btn\" data-copy-target=\"code-xattr\">Copy</button></div>\n            <pre class=\"code-pre\" id=\"code-xattr\" tabindex=\"0\">xattr -cr \"/Applications/Nem PvP Coach.app\"</pre>\n          </div>\n          <p>Replace the app name for <code>Nem Blitz Caller.app</code> or <code>Nem Sim Coach.app</code> as needed.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "keybinds-myslot-import",
+      "route": "/guides/keybinds-myslot-import/",
+      "category": "wow",
+      "categoryLabel": "WoW Keybinds Guide",
+      "themeClass": "theme-keybinds",
+      "allowDiscord": true,
+      "title": "Nem WoW Keybinds: Safe Myslot Backup, Import & Customization",
+      "shortTitle": "Safe Myslot Keybind Import",
+      "summary": "Install Myslot, back up your current action bars in /myslot, import any of the {{kb_profiles}} Retail Midnight ({{kb_patch}}) PvE and PvP profiles or {{fkb_profiles}} WoW Forever ({{fkb_patch}}) PvE profiles safely, and customize consumables, racials, and trinkets.",
+      "estTime": "4 minutes",
+      "toc": [
+        ["#backup-first", "1. Install & Back Up"],
+        ["#download-pack", "2. Download Pack"],
+        ["#import-spec", "3. Import Profile"],
+        ["#customize-slots", "4. Customize Slots"]
+      ],
+      "downloads": ["keybinds", "forever-keybinds", "ui-swap"],
+      "ogImage": "/assets/og/og-keybinds.jpg",
+      "sections": [
+        {
+          "id": "backup-first",
+          "stepNum": 1,
+          "heading": "Install Myslot &amp; Back Up Existing Bars First",
+          "bodyHtml": "<p>Install the <strong>Myslot</strong> addon for your WoW client (Retail or WoW Forever <code>{{fkb_patch}}</code>) first. Before importing any keybind profile, open <code>/myslot</code> in World of Warcraft, click <strong>Export</strong>, and save the exported text somewhere safe on your computer.</p>\n          <div class=\"callout callout-warn\">\n            <strong>Important:</strong> Myslot clears empty slots on any action bars you leave checked during import. Having your own <code>/myslot</code> backup lets you roll back in seconds if you change your mind.\n          </div>"
+        },
+        {
+          "id": "download-pack",
+          "stepNum": 2,
+          "heading": "Download Your Myslot Imports ZIP (Retail or Forever)",
+          "bodyHtml": "<p><strong>Retail Midnight ({{kb_patch}}):</strong> Download <code>{{kb_myslot_asset}}</code> (v{{kb_version}}, or the full bundle with all 4 Excel workbooks) from <a class=\"inline-link\" href=\"{{kb_release_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem WoW Keybinds Releases</a> ({{kb_profiles}} PvE and PvP profiles across all {{kb_specs}} specs).</p>\n          <p><strong>WoW Forever ({{fkb_patch}}, PvE only):</strong> Download <code>{{fkb_myslot_asset}}</code> (v{{fkb_version}}, or the full bundle with both PvE Excel workbooks) from <a class=\"inline-link\" href=\"{{fkb_release_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem WoW Forever Keybinds Releases</a> ({{fkb_profiles}} PvE profiles across all {{fkb_classes}} classes).</p>\n          <figure class=\"media-card\">\n            <img src=\"/assets/img/capture-keybinds-bm.webp\" alt=\"In-game capture of Beast Mastery Hunter PvE action bars using Nem WoW Keybinds\" loading=\"lazy\">\n            <figcaption class=\"media-card-cap\">\n              <span>In-game capture of Beast Mastery Hunter (PvE) action bars using the unified keybind layout.</span>\n              <span class=\"badge badge-accent\">In-Game Capture</span>\n            </figcaption>\n          </figure>"
+        },
+        {
+          "id": "import-spec",
+          "stepNum": 3,
+          "heading": "Import Your Spec Profile &amp; Check the 30-Macro Cap",
+          "bodyHtml": "<p>Open your spec's <code>.txt</code> file, copy its full contents, paste into <code>/myslot</code>, and click <strong>Import</strong>. Every class pack stays under World of Warcraft's 30 Character-Specific macro cap per mode (PvE or PvP). In-game testing outside Rogue and Hunter is ongoing.</p>\n          <p>If you already have old character macros filling those 30 slots, clear unused macros before importing so Myslot does not skip new ones.</p>"
+        },
+        {
+          "id": "customize-slots",
+          "stepNum": 4,
+          "heading": "Review Personal Slots After Importing",
+          "bodyHtml": "<p>After the import completes, check these character-specific bindings and adjust them to match your character:</p>\n          <div class=\"cmd-block\">\n            <div class=\"cmd-row\"><span class=\"cmd-key\">F10 - F12 / Shift+F10 - F12</span><span class=\"cmd-desc\">Sample potions, flasks, food, and consumables</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">Ctrl+R</span><span class=\"cmd-desc\">Active racial ability slot</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">Ctrl+T</span><span class=\"cmd-desc\">On-use trinket macro slot</span></div>\n            <div class=\"cmd-row\"><span class=\"cmd-key\">Shift+Y (zLeave)</span><span class=\"cmd-desc\">Quick-leave group/instance macro; rebind or remove if you prefer</span></div>\n          </div>"
+        }
+      ]
+    },
+    {
+      "slug": "orca-voice-setup",
+      "route": "/guides/orca-voice-setup/",
+      "category": "dev",
+      "categoryLabel": "Dev & Editor Tools Guide",
+      "themeClass": "theme-orca-voice",
+      "allowDiscord": false,
+      "title": "Nem Voice for Orca: Windows Setup, edge-tts & Stop Hook Guide",
+      "shortTitle": "Nem Voice for Orca Setup",
+      "summary": "Install Python edge-tts and FFmpeg ffplay on Windows, approve the Nem Voice plugin in Orca, and wire your agent Stop hook to a fixed voice/ folder.",
+      "estTime": "4 minutes",
+      "toc": [
+        ["#voice-prereqs", "1. Prerequisites"],
+        ["#voice-install", "2. Install & Approve"],
+        ["#voice-fixed-folder", "3. Fixed voice/ Path"],
+        ["#voice-stop-hook", "4. Agent Stop Hook"]
+      ],
+      "downloads": ["orca-voice", "obsidian-orca"],
+      "ogImage": "/assets/og/og-orca-voice.jpg",
+      "sections": [
+        {
+          "id": "voice-prereqs",
+          "stepNum": 1,
+          "heading": "Install Windows Prerequisites",
+          "bodyHtml": "<p><strong>Nem Voice for Orca</strong> (v{{voice_version}}) runs on <strong>Windows</strong> with Orca <code>{{voice_orca_ver}}</code>. Make sure Python 3 is on your <code>PATH</code> as <code>python</code>, then install <code>edge-tts</code> and FFmpeg (for <code>ffplay</code> audio playback):</p>\n          <div class=\"code-pre-wrap\">\n            <div class=\"code-pre-bar\"><span>PowerShell (Windows)</span><button type=\"button\" class=\"copy-btn\" data-copy-target=\"code-voice-deps\">Copy</button></div>\n            <pre class=\"code-pre\" id=\"code-voice-deps\" tabindex=\"0\">pip install edge-tts\nwinget install Gyan.FFmpeg</pre>\n          </div>\n          <p>Restart your terminal after installing FFmpeg so <code>ffplay</code> is visible on <code>PATH</code>.</p>"
+        },
+        {
+          "id": "voice-install",
+          "stepNum": 2,
+          "heading": "Clone, Install &amp; Approve the Plugin Fingerprint",
+          "bodyHtml": "<p>If plugins are turned off in Orca, enable them under <strong>Settings -&gt; Plugins</strong>. Clone the public repository and install it into Orca. Nem Voice runs code, so Orca prints a fingerprint on first install; re-run with <code>--approve &lt;fingerprint&gt;</code> to confirm.</p>\n          <div class=\"code-pre-wrap\">\n            <div class=\"code-pre-bar\"><span>PowerShell</span><button type=\"button\" class=\"copy-btn\" data-copy-target=\"code-voice-install\">Copy</button></div>\n            <pre class=\"code-pre\" id=\"code-voice-install\" tabindex=\"0\">git clone https://github.com/Nemreaper/Nem-Orca-Voice-Plugin.git\norca plugin install Nem-Orca-Voice-Plugin</pre>\n          </div>\n          <p>Run <strong>Nem Voice: Test Current Voice</strong> from the Orca command palette to check audio playback (default voice: <code>en-US-AndrewNeural</code> at <code>-10%</code> rate). Use <code>Ctrl+Alt+V</code> to toggle readback and <code>Ctrl+Alt+X</code> to stop speech immediately.</p>"
+        },
+        {
+          "id": "voice-fixed-folder",
+          "stepNum": 3,
+          "heading": "Copy voice/ to a Fixed Folder",
+          "bodyHtml": "<p>Orca's internal plugin install path changes whenever you update a plugin. Copy the bundled <code>voice/</code> directory (containing <code>speak_response.py</code>, <code>voice.py</code>, and <code>voice_sample.py</code>) to a permanent folder of your choice, then set <strong>Voice scripts folder</strong> in Orca Settings -&gt; Plugins -&gt; Nem Voice to that fixed path.</p>"
+        },
+        {
+          "id": "voice-stop-hook",
+          "stepNum": 4,
+          "heading": "Wire Your Agent Stop Hook",
+          "bodyHtml": "<p>Point your agent's <code>Stop</code> hook at <code>speak_response.py</code> inside your fixed voice folder so final replies speak aloud automatically while background worker chatter stays muted. Claude Code: <code>~/.claude/settings.json</code>. The same command works as a Stop hook for Codex and Antigravity.</p>\n          <div class=\"code-pre-wrap\">\n            <div class=\"code-pre-bar\"><span>Stop hook JSON</span><button type=\"button\" class=\"copy-btn\" data-copy-target=\"code-voice-hook\">Copy</button></div>\n            <pre class=\"code-pre\" id=\"code-voice-hook\" tabindex=\"0\">{{voice_hook_json}}</pre>\n          </div>\n          <p>Need help with Orca Voice? Open a ticket on <a class=\"inline-link\" href=\"{{voice_issues_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Issues</a>.</p>"
+        }
+      ]
+    }
+  ]
+}

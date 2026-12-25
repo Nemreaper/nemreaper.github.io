@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": null,
+      "alt": false,
+      "eyebrow": "World of Warcraft",
+      "heading": "WoW Addons",
+      "items": [
+        {
+          "open": true,
+          "question": "Do the addons work on both Retail Midnight and WoW Forever?",
+          "answerHtml": "<p>Yes. One download works on both. All {{addon_count}} addons ship with Retail Midnight (<code>{{retail_range}}</code>) and WoW Forever (<code>{{forever_iface}}</code>) <code>.toc</code> files, so WoW loads the right version automatically.</p>"
+        },
+        {
+          "open": false,
+          "question": "Should I install through CurseForge or GitHub Releases?",
+          "answerHtml": "<p>Use the <strong>CurseForge app</strong> if you want automatic updates. If you prefer manual installs, grab the packaged release <code>.zip</code> from <strong>GitHub Releases</strong> and extract it into your <code>Interface/AddOns/</code> folder. Never use GitHub's green <code>Code -&gt; Download ZIP</code> button because it adds a <code>-main</code> folder name that WoW ignores.</p>"
+        },
+        {
+          "open": false,
+          "question": "Do I need extra voice packs or font addons?",
+          "answerHtml": "<p>No. All {{addon_count}} addons support <strong>all 11 WoW locales</strong> out of the box (<code>enUS</code>, <code>deDE</code>, <code>esES</code>, <code>esMX</code>, <code>frFR</code>, <code>itIT</code>, <code>koKR</code>, <code>ptBR</code>, <code>ruRU</code>, <code>zhCN</code>, <code>zhTW</code>, with <code>enGB</code> falling back to <code>enUS</code>). The 4 alert addons pre-bundle voice cues internally (including separate <code>esES</code> and <code>esMX</code> audio packs), while Nem: UI Swap ships all 11 UI locales with no audio files.</p>"
+        },
+        {
+          "open": false,
+          "question": "Why does Nem: Healer Alerts not have raid-frame glows anymore?",
+          "answerHtml": "<p>WoW <code>12.1</code> restricted reading group buffs during combat, which broke reliable raid-frame glow tracking. That feature was retired cleanly instead of leaving half-broken glows on party frames.</p>"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "alt": true,
+      "eyebrow": "World of Warcraft",
+      "heading": "WoW Desktop Apps &amp; Keybinds",
+      "items": [
+        {
+          "open": false,
+          "question": "Are Nem PvP Coach, Nem: Blitz Caller, and Nem Sim Coach safe under WoW's ToS?",
+          "answerHtml": "<p>Yes. None of them inject into the game, read game memory, or automate keystrokes. Nem PvP Coach reads finished combat log files locally into SQLite with zero data uploads. Nem: Blitz Caller copies <code>/bg</code> callouts to your clipboard for manual paste, and its optional <code>NemBlitzBridge</code> addon exports the comp as a short code. Enemy names are never included. Nem Sim Coach runs official SimulationCraft locally or imports public Raidbots links. They check GitHub for updates. Sim Coach also downloads game data.</p>"
+        },
+        {
+          "open": false,
+          "question": "Why do Windows SmartScreen or macOS Gatekeeper warn me on first launch?",
+          "answerHtml": "<p>The desktop apps are unsigned community builds without paid Windows code-signing or Apple notarization certificates. On Windows, click <strong>More info</strong> then <strong>Run anyway</strong>. On macOS, right-click the app and choose <strong>Open</strong> (on macOS Sequoia: <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>), or run <code>xattr -cr \"/Applications/&lt;App&gt;.app\"</code>. Every release includes a <code>SHA256SUMS.txt</code> file so you can check the download. See the <a class=\"inline-link\" href=\"/guides/desktop-apps-first-launch/\">First-Launch Guide</a>.</p>"
+        },
+        {
+          "open": false,
+          "question": "What should I know before importing a Nem WoW Keybinds or Forever Keybinds Myslot profile?",
+          "answerHtml": "<p>Install the <strong>Myslot</strong> addon for your WoW client (Retail Midnight or WoW Forever {{fkb_patch}}) first, and always export a backup of your current bars in <code>/myslot</code> before importing. Myslot clears empty slots on any bars you leave enabled during import, and every class pack stays under WoW's 30 Character macro limit per mode. After importing, check <code>Shift+Y</code> (<code>zLeave</code>) and swap sample consumables (<code>F10</code>-<code>F12</code>), racial (<code>Ctrl+R</code>), and trinket (<code>Ctrl+T</code>) slots to match your character. See the <a class=\"inline-link\" href=\"/guides/keybinds-myslot-import/\">Myslot Import Guide</a>.</p>"
+        },
+        {
+          "open": false,
+          "question": "Does Nem Sim Coach bundle SimulationCraft or Raidbots data?",
+          "answerHtml": "<p>No. Nem Sim Coach is MIT licensed and does not bundle GPL-3.0 <code>simc</code> or Raidbots static files. On first run, it can auto-detect or install the official <code>simc</code> binary from <code>simulationcraft.org</code> and download Raidbots static item data over HTTPS. Install the <strong>SimulationCraft</strong> addon from CurseForge so <code>/simc</code> works in-game.</p>"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "alt": false,
+      "eyebrow": "Editors &amp; Plugins",
+      "heading": "Dev &amp; Editor Tools",
+      "items": [
+        {
+          "open": false,
+          "question": "How do I install Nem Obsidian in VS Code, Cursor, Windsurf, or VSCodium?",
+          "answerHtml": "<p>In Visual Studio Code, install straight from the <a class=\"inline-link\" href=\"https://marketplace.visualstudio.com/items?itemName=Nemreaper.nem-obsidian\" target=\"_blank\" rel=\"noopener noreferrer\">VS Code Marketplace</a> (<code>code --install-extension Nemreaper.nem-obsidian</code>). For VS Code forks such as Cursor, Windsurf, or VSCodium, download the <code>.vsix</code> file from <a class=\"inline-link\" href=\"https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases</a> and use <strong>Install from VSIX...</strong> in the Extensions panel.</p>"
+        },
+        {
+          "open": false,
+          "question": "How do I install and update Nem Obsidian for Orca without losing my active theme?",
+          "answerHtml": "<p>If plugins are off in Orca, enable them under <strong>Settings -&gt; Plugins</strong>. After installing, open <strong>Settings -&gt; Appearance</strong>: choose <strong>Nem Obsidian</strong> or <strong>Nem Obsidian Light</strong>, then <strong>Nem Obsidian Icons</strong>. To update later, run <code>orca plugin update nemreaper.nem-obsidian</code> in place instead of uninstalling and reinstalling.</p>"
+        },
+        {
+          "open": false,
+          "question": "What do I need to get Nem Voice for Orca working?",
+          "answerHtml": "<p>Nem Voice is Windows-only and requires Orca <code>{{voice_orca_ver}}</code>, Python 3 on <code>PATH</code> as <code>python</code>, <code>edge-tts</code> (<code>pip install edge-tts</code>), and <code>ffplay</code> from FFmpeg (<code>winget install Gyan.FFmpeg</code>). Follow the step-by-step <a class=\"inline-link\" href=\"/guides/orca-voice-setup/\">Orca Voice Setup Guide</a>.</p>"
+        }
+      ]
+    },
+    {
+      "id": "font-licenses",
+      "alt": true,
+      "eyebrow": "Support &amp; Licensing",
+      "heading": "Bug Reports, Licenses &amp; Web Fonts",
+      "items": [
+        {
+          "open": true,
+          "question": "Where should I report a bug or request a feature?",
+          "answerHtml": "<p><strong>WoW Addons, Desktop Apps &amp; Keybinds:</strong> Post in <a class=\"inline-link\" href=\"{{discord_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem's Nexus Discord (WoW Addons &amp; Apps)</a> or open a GitHub Issue on the matching repository.</p>\n              <p><strong>VS Code &amp; Orca Tools:</strong> Open an issue directly on the matching GitHub repository under <a class=\"inline-link\" href=\"{{github_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Nemreaper</a>. The Discord is strictly for WoW projects.</p>"
+        },
+        {
+          "open": false,
+          "question": "Which repositories include an open-source license file?",
+          "answerHtml": "<p>All {{total_count}} repositories have public source code on GitHub. {{license_breakdown_html}}</p>"
+        },
+        {
+          "open": false,
+          "question": "What fonts does this website use?",
+          "answerHtml": "<p>This website loads zero external font CDNs. Display, UI, and command fonts are self-hosted locally under the SIL Open Font License 1.1: <a class=\"inline-link\" href=\"/assets/fonts/LICENSES/BarlowCondensed-OFL.txt\">Barlow Condensed (OFL)</a>, <a class=\"inline-link\" href=\"/assets/fonts/LICENSES/ChakraPetch-OFL.txt\">Chakra Petch (OFL)</a>, and <a class=\"inline-link\" href=\"/assets/fonts/LICENSES/JetBrainsMono-OFL.txt\">JetBrains Mono (OFL)</a>, paired with native system sans-serif body typography.</p>"
+        }
+      ]
+    }
+  ]
+}
