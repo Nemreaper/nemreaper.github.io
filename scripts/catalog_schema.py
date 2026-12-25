@@ -180,6 +180,11 @@ def validate_catalog_spec(spec: dict[str, Any]) -> list[dict[str, Any]]:
         _validate_media_gallery(item.get("mediaGallery"), label)
         _validate_slash_commands(item.get("slashCommands"), label)
 
+        if item.get("video") is not None:
+            raise CatalogValidationError(
+                f"{label} must not define a non-null 'video' field (video slots are not supported)."
+            )
+
         if category == "wow-addon":
             if not _is_non_empty_str(item.get("curseforgeUrl")):
                 raise CatalogValidationError(f"{label} missing curseforgeUrl.")

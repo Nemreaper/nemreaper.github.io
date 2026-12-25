@@ -567,40 +567,6 @@ code {
   color: var(--ink);
 }
 
-/* Reusable Video Component (omitted unless product.video is configured) */
-.video-slot {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: var(--bg-obsidian);
-  border: 1px solid var(--border-strong);
-  overflow: hidden;
-  clip-path: var(--chamfer-md);
-}
-.video-slot img.video-poster {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.video-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 14px 16px;
-  background: linear-gradient(180deg, rgba(6, 9, 16, 0.55) 0%, rgba(6, 9, 16, 0.2) 45%, rgba(6, 9, 16, 0.88) 100%);
-}
-.video-play-btn {
-  align-self: center;
-  padding: 11px 20px;
-  background: #FF6A00;
-  border: 2px solid #FF6A00;
-  color: #0B101A;
-  font-family: var(--font-ui);
-  font-weight: 700;
-  clip-path: var(--chamfer-sm);
-}
-
 /* Sections */
 .section {
   padding: 48px 0;

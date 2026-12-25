@@ -246,7 +246,14 @@ def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, expec
 
 
 def test_build_and_data_sources_have_no_hardcoded_13() -> None:
-    for rel in ("scripts/build.py", "scripts/generate_data.py", "data/guides.json", "data/faq.json"):
+    for rel in (
+        "scripts/build.py",
+        "scripts/site_context.py",
+        "scripts/html_renderer.py",
+        "scripts/generate_data.py",
+        "data/guides.json",
+        "data/faq.json",
+    ):
         text = (SITE_ROOT / rel).read_text(encoding="utf-8")
         assert not re.search(r"\b13\b", text), f"Hardcoded 13 found in {rel}"
 
@@ -417,3 +424,84 @@ def test_synced_guide_copy_in_rendered_html(live_dist: Path) -> None:
     assert "Shaman and Warlock" in keybinds_html
     assert "Shift+Y" in keybinds_html
     assert "overflow" in keybinds_html
+
+
+def test_site_context_builds_template_tokens_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    import site_context
+
+    config = json.loads((SITE_ROOT / "config.json").read_text(encoding="utf-8"))
+    data = _load_live_products()
+    guides_doc = json.loads((SITE_ROOT / "data" / "guides.json").read_text(encoding="utf-8"))
+    faq_doc = json.loads((SITE_ROOT / "data" / "faq.json").read_text(encoding="utf-8"))
+
+    calls = 0
+    orig = site_context.build_template_tokens
+
+    def _counting_tokens(*args: Any, **kwargs: Any) -> tuple[dict[str, str], dict[str, str]]:
+        nonlocal calls
+        calls += 1
+        return orig(*args, **kwargs)
+
+    monkeypatch.setattr(site_context, "build_template_tokens", _counting_tokens)
+    ctx = site_context.build_site_context(config, data, guides_doc, faq_doc, SITE_ROOT)
+    assert calls == 1
+    assert len(ctx.dev_tools) == 3
+
+
+def test_fourth_synthetic_dev_tool_and_non_mit_license_render_dynamically(tmp_path: Path) -> None:
+    doc = _make_n14_doc()
+    extra = doc["products"][-1]
+    extra["hasLicenseFile"] = True
+    extra["licenseLabel"] = "Apache-2.0"
+
+    data_file = tmp_path / "products_custom.json"
+    data_file.write_text(json.dumps(doc), encoding="utf-8")
+    out_dir = tmp_path / "dist_custom"
+
+    proc = _run_build(out_dir, data_file=data_file)
+    assert proc.returncode == 0, proc.stderr
+
+    home_html = (out_dir / "index.html").read_text(encoding="utf-8")
+    tools_html = (out_dir / "tools" / "index.html").read_text(encoding="utf-8")
+    extra_html = (out_dir / "tools" / "extra-tool" / "index.html").read_text(encoding="utf-8")
+
+    # 4th synthetic dev tool appears in both footers and homepage support buttons
+    home_footer = home_html.split('<footer class="footer">', 1)[1]
+    tools_footer = tools_html.split('<footer class="footer">', 1)[1]
+    assert 'href="/tools/extra-tool/">Nem Extra Tool</a>' in home_footer
+    assert 'href="/tools/extra-tool/">Nem Extra Tool</a>' in tools_footer
+    assert 'href="https://github.com/Nemreaper/Nem-Extra-Tool/issues"' in home_html
+
+    # Non-MIT licenseLabel renders verbatim instead of hardcoded MIT License
+    assert "<strong>License:</strong> Apache-2.0." in extra_html
+    assert "<strong>License:</strong> MIT License." not in extra_html
+
+
+def test_css_minifier_preserves_calc_and_quoted_strings_and_drops_video_styles() -> None:
+    import build as site_build
+
+    sample = (
+        "/* multiline\ncomment */\n"
+        '.box::after { content: "a + b /* keep */"; width: calc(100% + 8px); '
+        "height: calc(100% - 12px); }\n"
+        "div > p + span { margin: 0; }\n"
+    )
+    minified = site_build.minify_css(sample)
+    assert 'content:"a + b /* keep */"' in minified
+    assert "calc(100% + 8px)" in minified
+    assert "calc(100% - 12px)" in minified
+    assert "div>p+span{margin:0}" in minified
+    assert "multiline" not in minified
+
+    raw_styles = (SITE_ROOT / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
+    assert ".video-" not in raw_styles
+
+
+def test_catalog_spec_rejects_non_null_video() -> None:
+    spec_doc = json.loads((SITE_ROOT / "data" / "catalog_spec.json").read_text(encoding="utf-8"))
+    spec_doc["products"][0]["video"] = {
+        "embedUrl": "https://example.com/embed",
+        "poster": "/assets/img/cover-ui-swap.webp",
+    }
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_catalog_spec(spec_doc)
