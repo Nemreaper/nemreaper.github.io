@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import struct
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -32,6 +33,30 @@ TOKEN_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
 def e(text: Any) -> str:
     """HTML-escape any value with quote escaping enabled."""
     return html.escape(str(text), quote=True)
+
+
+def read_image_dimensions(path: Path) -> tuple[int, int]:
+    """Read pixel (width, height) from PNG or WebP headers using stdlib only."""
+    raw = path.read_bytes()
+    if len(raw) >= 24 and raw[:8] == b"\x89PNG\r\n\x1a\n":
+        width, height = struct.unpack(">II", raw[16:24])
+        return width, height
+    if len(raw) >= 30 and raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        chunk = raw[12:16]
+        if chunk == b"VP8X":
+            return (
+                1 + int.from_bytes(raw[24:27], "little"),
+                1 + int.from_bytes(raw[27:30], "little"),
+            )
+        if chunk == b"VP8 " and raw[23:26] == b"\x9d\x01\x2a":
+            return (
+                struct.unpack("<H", raw[26:28])[0] & 0x3FFF,
+                struct.unpack("<H", raw[28:30])[0] & 0x3FFF,
+            )
+        if chunk == b"VP8L" and raw[20] == 0x2F:
+            bits = struct.unpack("<I", raw[21:25])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    raise CatalogValidationError(f"Could not read PNG/WebP pixel dimensions from '{path}'.")
 
 
 def compute_catalog_counts(products: list[dict[str, Any]]) -> dict[str, int]:
@@ -251,6 +276,7 @@ class SiteContext:
     raw_tokens: dict[str, str]
     guides: tuple[dict[str, Any], ...]
     faq_sections: tuple[dict[str, Any], ...]
+    image_dimensions: dict[str, tuple[int, int]]
     generated_at: str
 
 
@@ -282,6 +308,12 @@ def build_site_context(
     guides = prepare_guides(raw_guides, tokens, raw_tokens)
     dev_tools = tuple(p for p in products if p["category"] == "dev-tool")
     products_by_slug = {p["slug"]: p for p in products}
+    image_dimensions: dict[str, tuple[int, int]] = {}
+    for prod in products:
+        for item in prod.get("mediaGallery") or []:
+            src = item["src"]
+            if src not in image_dimensions:
+                image_dimensions[src] = read_image_dimensions(root / src.lstrip("/"))
 
     return SiteContext(
         config=config,
@@ -293,5 +325,6 @@ def build_site_context(
         raw_tokens=raw_tokens,
         guides=guides,
         faq_sections=tuple(faq_sections),
+        image_dimensions=image_dimensions,
         generated_at=str(data.get("generatedAt", "")),
     )

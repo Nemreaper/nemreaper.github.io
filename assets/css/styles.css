@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'Barlow Condensed';
-  src: url('/assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');
+  src: url('/assets/fonts/BarlowCondensed-ExtraBold.woff2') format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: 'Chakra Petch';
-  src: url('/assets/fonts/ChakraPetch-SemiBold.ttf') format('truetype');
+  src: url('/assets/fonts/ChakraPetch-SemiBold.woff2') format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -18,7 +18,7 @@
 
 @font-face {
   font-family: 'Chakra Petch';
-  src: url('/assets/fonts/ChakraPetch-Bold.ttf') format('truetype');
+  src: url('/assets/fonts/ChakraPetch-Bold.woff2') format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('/assets/fonts/JetBrainsMono-Variable.ttf') format('truetype');
+  src: url('/assets/fonts/JetBrainsMono-Variable.woff2') format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;

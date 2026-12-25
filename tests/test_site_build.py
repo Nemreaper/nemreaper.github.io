@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import struct
 import subprocess
 import sys
 from html.parser import HTMLParser
@@ -505,3 +506,93 @@ def test_catalog_spec_rejects_non_null_video() -> None:
     }
     with pytest.raises(schema.CatalogValidationError):
         schema.validate_catalog_spec(spec_doc)
+
+
+def _read_image_dims_stdlib(path: Path) -> tuple[int, int]:
+    raw = path.read_bytes()
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", raw[16:24])
+        return w, h
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        chunk = raw[12:16]
+        if chunk == b"VP8X":
+            return 1 + int.from_bytes(raw[24:27], "little"), 1 + int.from_bytes(raw[27:30], "little")
+        if chunk == b"VP8 " and raw[23:26] == b"\x9d\x01\x2a":
+            return struct.unpack("<H", raw[26:28])[0] & 0x3FFF, struct.unpack("<H", raw[28:30])[0] & 0x3FFF
+        if chunk == b"VP8L" and raw[20] == 0x2F:
+            bits = struct.unpack("<I", raw[21:25])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    raise AssertionError(f"Unsupported image format for {path}")
+
+
+class _ImgTagInspector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.imgs: list[dict[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "img":
+            self.imgs.append({k: (v or "") for k, v in attrs})
+
+
+def test_woff2_fonts_present_no_ttf_and_payload_shrunk(live_dist: Path) -> None:
+    expected_fonts = {
+        "BarlowCondensed-ExtraBold.woff2",
+        "ChakraPetch-Bold.woff2",
+        "ChakraPetch-SemiBold.woff2",
+        "JetBrainsMono-Variable.woff2",
+    }
+    fonts_dir = SITE_ROOT / "assets" / "fonts"
+    dist_fonts_dir = live_dist / "assets" / "fonts"
+
+    assert not list(fonts_dir.glob("*.ttf"))
+    assert not list(dist_fonts_dir.glob("*.ttf"))
+
+    found_fonts = {p.name for p in fonts_dir.glob("*.woff2")}
+    assert found_fonts == expected_fonts
+    assert {p.name for p in dist_fonts_dir.glob("*.woff2")} == expected_fonts
+
+    licenses_dir = fonts_dir / "LICENSES"
+    assert sorted(p.name for p in licenses_dir.glob("*.txt")) == [
+        "BarlowCondensed-OFL.txt",
+        "ChakraPetch-OFL.txt",
+        "JetBrainsMono-OFL.txt",
+    ]
+
+    total_woff2_bytes = sum(p.stat().st_size for p in fonts_dir.glob("*.woff2"))
+    assert total_woff2_bytes <= 454492 // 2, f"Expected >=50% shrink from 454492 bytes, got {total_woff2_bytes}"
+
+    raw_css = (SITE_ROOT / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
+    min_css = (live_dist / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
+    for css_text in (raw_css, min_css):
+        assert ".ttf" not in css_text
+        assert 'format("woff2")' in css_text
+        for fname in expected_fonts:
+            assert fname in css_text
+
+    for hf in live_dist.rglob("*.html"):
+        assert ".ttf" not in hf.read_text(encoding="utf-8")
+
+
+def test_all_capture_imgs_have_exact_header_dimensions(live_dist: Path) -> None:
+    capture_imgs: list[tuple[str, dict[str, str]]] = []
+    for hf in sorted(live_dist.rglob("*.html")):
+        inspector = _ImgTagInspector()
+        inspector.feed(hf.read_text(encoding="utf-8"))
+        rel = hf.relative_to(live_dist).as_posix()
+        for img in inspector.imgs:
+            assert img.get("width", "").isdigit() and img.get("height", "").isdigit(), (
+                f"{rel}: <img> missing integer width/height: {img}"
+            )
+            if "/capture-" in img.get("src", ""):
+                capture_imgs.append((rel, img))
+
+    assert len(capture_imgs) == 6
+    distinct_srcs = {img["src"] for _, img in capture_imgs}
+    assert len(distinct_srcs) == 5
+
+    for rel, img in capture_imgs:
+        asset_path = live_dist / img["src"].lstrip("/")
+        expected_w, expected_h = _read_image_dims_stdlib(asset_path)
+        assert int(img["width"]) == expected_w, f"{rel}: width mismatch for {img['src']}"
+        assert int(img["height"]) == expected_h, f"{rel}: height mismatch for {img['src']}"

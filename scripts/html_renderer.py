@@ -563,9 +563,10 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
     if media_items:
         cards = []
         for item in media_items:
+            img_w, img_h = ctx.image_dimensions[item["src"]]
             cards.append(f"""
             <figure class="media-card">
-              <img src="{e(item['src'])}" alt="{e(item['alt'])}" loading="lazy">
+              <img src="{e(item['src'])}" alt="{e(item['alt'])}" width="{img_w}" height="{img_h}" loading="lazy">
               <figcaption class="media-card-cap">
                 <span>{e(item['caption'])}</span>
                 <span class="badge badge-accent">{e(item['badge'])}</span>
