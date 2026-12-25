@@ -35,26 +35,80 @@
       "locales": {
         "summary": "All 11 WoW locales (UI text; no voice audio cues)",
         "hasVoiceAudio": false,
-        "codes": ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"],
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
         "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
         "detail": "UI strings ship for all 11 WoW client locales across 9 languages (enGB falls back to enUS). Nem: UI Swap is a UI manager and ships 0 audio files."
       },
       "slashPrimary": "/nemui",
-      "slashAliases": ["/nemswap", "/nus", "/NemPvE", "/NemPvP", "/nemaddons", "/nemset", "/nemsetup", "/nemuiinstaller"],
+      "slashAliases": [
+        "/nemswap",
+        "/nus",
+        "/NemPvE",
+        "/NemPvP",
+        "/nemaddons",
+        "/nemset",
+        "/nemsetup",
+        "/nemuiinstaller"
+      ],
       "slashCommands": [
-        { "cmd": "/nemui", "desc": "Open Nem: UI Swap options window (aliases: /nemswap, /nus)" },
-        { "cmd": "/nemui swap", "desc": "Flip between PvE and PvP mode (alias: /nemui toggle)" },
-        { "cmd": "/NemPvE", "desc": "Switch directly to your PvE addon set, layout, and CVars" },
-        { "cmd": "/NemPvP", "desc": "Switch directly to your PvP addon set, layout, and CVars" },
-        { "cmd": "/nemaddons", "desc": "Open the built-in Addon Manager (alias: /nemset)" },
-        { "cmd": "/nemsetup", "desc": "Open the optional NemUI Installer (alias: /nemuiinstaller)" },
-        { "cmd": "/nemui restore", "desc": "Restore the last-good addon state and reload UI" },
-        { "cmd": "/nemui undo", "desc": "Undo a staged swap before reload" },
-        { "cmd": "/nemui minimap | masque", "desc": "Toggle minimap button or Masque class-colored borders" },
-        { "cmd": "/nemui status | diag", "desc": "Print current mode status or open diagnostics log" }
+        {
+          "cmd": "/nemui",
+          "desc": "Open Nem: UI Swap options window (aliases: /nemswap, /nus)"
+        },
+        {
+          "cmd": "/nemui swap",
+          "desc": "Flip between PvE and PvP mode (alias: /nemui toggle)"
+        },
+        {
+          "cmd": "/NemPvE",
+          "desc": "Switch directly to your PvE addon set, layout, and CVars"
+        },
+        {
+          "cmd": "/NemPvP",
+          "desc": "Switch directly to your PvP addon set, layout, and CVars"
+        },
+        {
+          "cmd": "/nemaddons",
+          "desc": "Open the built-in Addon Manager (alias: /nemset)"
+        },
+        {
+          "cmd": "/nemsetup",
+          "desc": "Open the optional NemUI Installer (alias: /nemuiinstaller)"
+        },
+        {
+          "cmd": "/nemui restore",
+          "desc": "Restore the last-good addon state and reload UI"
+        },
+        {
+          "cmd": "/nemui undo",
+          "desc": "Undo a staged swap before reload"
+        },
+        {
+          "cmd": "/nemui minimap | masque",
+          "desc": "Toggle minimap button or Masque class-colored borders"
+        },
+        {
+          "cmd": "/nemui status | diag",
+          "desc": "Print current mode status or open diagnostics log"
+        }
       ],
       "specsSummary": "All Classes & Specs",
-      "tocFiles": ["NemUISwap.toc", "NemUISwap_Camelot.toc"],
+      "tocFiles": [
+        "NemUISwap.toc",
+        "NemUISwap_Camelot.toc"
+      ],
       "luaSlashFile": "NemUISwap.lua",
       "relatedGuide": "/guides/ui-swap-setup/",
       "video": null
@@ -91,25 +145,70 @@
       "locales": {
         "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
         "hasVoiceAudio": true,
-        "codes": ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"],
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
         "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
         "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
       },
       "slashPrimary": "/nta",
-      "slashAliases": ["/nemtank", "/nemtankalerts"],
+      "slashAliases": [
+        "/nemtank",
+        "/nemtankalerts"
+      ],
       "slashCommands": [
-        { "cmd": "/nta", "desc": "Open Nem: Tank Alerts options window (aliases: /nemtank, /nemtankalerts)" },
-        { "cmd": "/nta test", "desc": "Toggle live visual and audio preview mode" },
-        { "cmd": "/nta unlock | lock", "desc": "Unlock or lock drag-and-drop alert frame mover" },
-        { "cmd": "/nta center", "desc": "Reset alert anchor to screen center" },
-        { "cmd": "/nta on | off | toggle", "desc": "Enable, disable, or toggle addon" },
-        { "cmd": "/nta status | version", "desc": "Show active spec status or addon version" },
-        { "cmd": "/nta debug", "desc": "Open diagnostics readout for troubleshooting" },
-        { "cmd": "/nta reset | resettext", "desc": "Reset current profile settings or clear custom alert text" },
-        { "cmd": "/nta help", "desc": "Print the full command list in chat" }
+        {
+          "cmd": "/nta",
+          "desc": "Open Nem: Tank Alerts options window (aliases: /nemtank, /nemtankalerts)"
+        },
+        {
+          "cmd": "/nta test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/nta unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/nta center",
+          "desc": "Reset alert anchor to screen center"
+        },
+        {
+          "cmd": "/nta on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/nta status | version",
+          "desc": "Show active spec status or addon version"
+        },
+        {
+          "cmd": "/nta debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/nta reset | resettext",
+          "desc": "Reset current profile settings or clear custom alert text"
+        },
+        {
+          "cmd": "/nta help",
+          "desc": "Print the full command list in chat"
+        }
       ],
       "specsSummary": "6 Retail + 3 Forever",
-      "tocFiles": ["NemTankAlerts.toc", "NemTankAlerts_Camelot.toc"],
+      "tocFiles": [
+        "NemTankAlerts.toc",
+        "NemTankAlerts_Camelot.toc"
+      ],
       "luaSlashFile": "NemTankAlerts.lua",
       "relatedGuide": "/guides/installing-nem-addons/",
       "video": null
@@ -129,7 +228,7 @@
       "features": [
         "Covers all 7 Retail healer specs plus 4 WoW Forever healer classes",
         "Tracks procs, key cooldowns, and missing buffs with text and pre-bundled voice cues across all 11 WoW locales",
-        "Includes Solo Delve support alongside raid, dungeon, and PvP play",
+        "Includes Solo Delve support, Disable in Town, and Mute Voice in Solo World controls alongside raid, dungeon, and PvP play",
         "Coordinates voice playback cleanly with the rest of the Nem alert suite",
         "Drag-and-drop movers, preview mode, and built-in diagnostics via /nha"
       ],
@@ -146,24 +245,65 @@
       "locales": {
         "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
         "hasVoiceAudio": true,
-        "codes": ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"],
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
         "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
         "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
       },
       "slashPrimary": "/nha",
-      "slashAliases": ["/healeralerts"],
+      "slashAliases": [
+        "/healeralerts"
+      ],
       "slashCommands": [
-        { "cmd": "/nha", "desc": "Open Nem: Healer Alerts options window (alias: /healeralerts)" },
-        { "cmd": "/nha test", "desc": "Toggle live visual and audio preview mode" },
-        { "cmd": "/nha unlock | lock", "desc": "Unlock or lock drag-and-drop alert frame mover" },
-        { "cmd": "/nha on | off | toggle", "desc": "Enable, disable, or toggle addon" },
-        { "cmd": "/nha status | version", "desc": "Show active class status or addon version" },
-        { "cmd": "/nha debug", "desc": "Open diagnostics readout for troubleshooting" },
-        { "cmd": "/nha reset | resettext", "desc": "Reset all settings or clear custom alert text" },
-        { "cmd": "/nha help", "desc": "Print the full command list in chat" }
+        {
+          "cmd": "/nha",
+          "desc": "Open Nem: Healer Alerts options window (alias: /healeralerts)"
+        },
+        {
+          "cmd": "/nha test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/nha unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/nha on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/nha status | version",
+          "desc": "Show active class status or addon version"
+        },
+        {
+          "cmd": "/nha debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/nha reset | resettext",
+          "desc": "Reset all settings or clear custom alert text"
+        },
+        {
+          "cmd": "/nha help",
+          "desc": "Print the full command list in chat"
+        }
       ],
       "specsSummary": "7 Retail + 4 Forever",
-      "tocFiles": ["NemHealerAlerts.toc", "NemHealerAlerts_Camelot.toc"],
+      "tocFiles": [
+        "NemHealerAlerts.toc",
+        "NemHealerAlerts_Camelot.toc"
+      ],
       "luaSlashFile": "NemHealerAlerts.lua",
       "relatedGuide": "/guides/installing-nem-addons/",
       "video": null
@@ -200,25 +340,70 @@
       "locales": {
         "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
         "hasVoiceAudio": true,
-        "codes": ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"],
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
         "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
         "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
       },
       "slashPrimary": "/nda",
-      "slashAliases": ["/nemdps", "/nemdpsalerts"],
+      "slashAliases": [
+        "/nemdps",
+        "/nemdpsalerts"
+      ],
       "slashCommands": [
-        { "cmd": "/nda", "desc": "Open Nem: DPS Alerts options window (aliases: /nemdps, /nemdpsalerts)" },
-        { "cmd": "/nda test", "desc": "Toggle live visual and audio preview mode" },
-        { "cmd": "/nda unlock | lock", "desc": "Unlock or lock drag-and-drop alert frame mover" },
-        { "cmd": "/nda center", "desc": "Reset alert anchor to screen center" },
-        { "cmd": "/nda on | off | toggle", "desc": "Enable, disable, or toggle addon" },
-        { "cmd": "/nda status | version", "desc": "Show active spec status or addon version" },
-        { "cmd": "/nda debug", "desc": "Open diagnostics readout for troubleshooting" },
-        { "cmd": "/nda reset | resettext", "desc": "Reset current profile settings or clear custom alert text" },
-        { "cmd": "/nda help", "desc": "Print the full command list in chat" }
+        {
+          "cmd": "/nda",
+          "desc": "Open Nem: DPS Alerts options window (aliases: /nemdps, /nemdpsalerts)"
+        },
+        {
+          "cmd": "/nda test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/nda unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/nda center",
+          "desc": "Reset alert anchor to screen center"
+        },
+        {
+          "cmd": "/nda on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/nda status | version",
+          "desc": "Show active spec status or addon version"
+        },
+        {
+          "cmd": "/nda debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/nda reset | resettext",
+          "desc": "Reset current profile settings or clear custom alert text"
+        },
+        {
+          "cmd": "/nda help",
+          "desc": "Print the full command list in chat"
+        }
       ],
       "specsSummary": "27 Retail + 9 Forever",
-      "tocFiles": ["NemDpsAlerts.toc", "NemDpsAlerts_Camelot.toc"],
+      "tocFiles": [
+        "NemDpsAlerts.toc",
+        "NemDpsAlerts_Camelot.toc"
+      ],
       "luaSlashFile": "NemDPSAlerts.lua",
       "relatedGuide": "/guides/installing-nem-addons/",
       "video": null
@@ -255,25 +440,69 @@
       "locales": {
         "summary": "All 11 WoW locales (UI text + pre-bundled voice cues)",
         "hasVoiceAudio": true,
-        "codes": ["enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"],
+        "codes": [
+          "enUS",
+          "deDE",
+          "esES",
+          "esMX",
+          "frFR",
+          "itIT",
+          "koKR",
+          "ptBR",
+          "ruRU",
+          "zhCN",
+          "zhTW"
+        ],
         "legend": "English (US / GB fallback), German, Spanish (Spain & Mexico), French, Italian, Korean, Portuguese (Brazil), Russian, Chinese (Simplified & Traditional).",
         "detail": "UI text and pre-bundled voice cues ship for all 11 WoW locales across 9 languages, including separate esES and esMX audio packs plus enUS (enGB falls back to enUS). No external voice pack required."
       },
       "slashPrimary": "/npa",
-      "slashAliases": ["/petalerts"],
+      "slashAliases": [
+        "/petalerts"
+      ],
       "slashCommands": [
-        { "cmd": "/npa", "desc": "Open Nem: Pet Alerts options window (alias: /petalerts)" },
-        { "cmd": "/npa test", "desc": "Toggle live visual and audio preview mode" },
-        { "cmd": "/npa unlock | lock", "desc": "Unlock or lock drag-and-drop alert frame mover" },
-        { "cmd": "/npa on | off | toggle", "desc": "Enable, disable, or toggle addon" },
-        { "cmd": "/npa status | version", "desc": "Show status, PetCC engine state, voice peers, or version" },
-        { "cmd": "/npa perf on | off", "desc": "Capture or report addon performance timings" },
-        { "cmd": "/npa debug", "desc": "Open diagnostics readout for troubleshooting" },
-        { "cmd": "/npa reset | resettext", "desc": "Reset all settings or clear custom alert text" },
-        { "cmd": "/npa help", "desc": "Print the full command list in chat" }
+        {
+          "cmd": "/npa",
+          "desc": "Open Nem: Pet Alerts options window (alias: /petalerts)"
+        },
+        {
+          "cmd": "/npa test",
+          "desc": "Toggle live visual and audio preview mode"
+        },
+        {
+          "cmd": "/npa unlock | lock",
+          "desc": "Unlock or lock drag-and-drop alert frame mover"
+        },
+        {
+          "cmd": "/npa on | off | toggle",
+          "desc": "Enable, disable, or toggle addon"
+        },
+        {
+          "cmd": "/npa status | version",
+          "desc": "Show status, PetCC engine state, voice peers, or version"
+        },
+        {
+          "cmd": "/npa perf on | off",
+          "desc": "Capture or report addon performance timings"
+        },
+        {
+          "cmd": "/npa debug",
+          "desc": "Open diagnostics readout for troubleshooting"
+        },
+        {
+          "cmd": "/npa reset | resettext",
+          "desc": "Reset all settings or clear custom alert text"
+        },
+        {
+          "cmd": "/npa help",
+          "desc": "Print the full command list in chat"
+        }
       ],
       "specsSummary": "8 Retail + 2 Forever",
-      "tocFiles": ["NemPetAlerts.toc", "NemPetAlerts_Camelot.toc"],
+      "tocFiles": [
+        "NemPetAlerts.toc",
+        "NemPetAlerts_Camelot.toc"
+      ],
       "luaSlashFile": "NemPetAlerts.lua",
       "relatedGuide": "/guides/installing-nem-addons/",
       "video": null
@@ -316,7 +545,10 @@
       "slashPrimary": "Desktop app",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "NemPvPLogger (bundled)", "desc": "Installs in one click from Settings and toggles combat logging automatically across 6 PvP modes (no slash command required)" }
+        {
+          "cmd": "NemPvPLogger (bundled)",
+          "desc": "Installs in one click from Settings and toggles combat logging automatically across 6 PvP modes (no slash command required)"
+        }
       ],
       "specsSummary": "Win x64 / macOS",
       "bundledAddonToc": "addon/NemPvPLogger/NemPvPLogger.toc",
@@ -338,6 +570,7 @@
       "features": [
         "Covers all 9 active Battleground Blitz maps for Retail Midnight",
         "Generates /bg pre-gate and assignment callouts strictly within WoW's 255-byte limit, plus 6 enemy-archetype counter callouts",
+        "Interactive Enemy Intel strip in Setup (manual Stealth and Knocks chips, imported enemy comp threat badges, and one-click Reset enemy) plus a slim Match view Enemy Intel banner",
         "Compact always-on-top Match view (M) with fast hotkeys (Space/Enter, 1 to 9, Ctrl/Cmd+N/V/Z)",
         "Copies /bg text to your clipboard for manual paste, with zero in-game automation",
         "Optional 1-click bundled NemBlitzBridge addon. The addon exports the comp as a short code. Enemy names are never included."
@@ -352,12 +585,26 @@
       "ogImage": "/assets/og/og-blitz-caller.jpg",
       "mediaGallery": [],
       "slashPrimary": "/nbc",
-      "slashAliases": ["/blitz"],
+      "slashAliases": [
+        "/blitz"
+      ],
       "slashCommands": [
-        { "cmd": "/nbc", "desc": "Toggle the NemBlitzBridge pre-gate comp export window in-game (alias: /blitz)" },
-        { "cmd": "/nbc test", "desc": "Open NemBlitzBridge with a sample Eye of the Storm comp preview" },
-        { "cmd": "M (App hotkey)", "desc": "Toggle compact always-on-top Match view in the desktop app" },
-        { "cmd": "1-9 / Space / Enter", "desc": "Copy map callouts to clipboard for manual /bg paste" }
+        {
+          "cmd": "/nbc",
+          "desc": "Toggle the NemBlitzBridge pre-gate comp export window in-game (alias: /blitz)"
+        },
+        {
+          "cmd": "/nbc test",
+          "desc": "Open NemBlitzBridge with a sample Eye of the Storm comp preview"
+        },
+        {
+          "cmd": "M (App hotkey)",
+          "desc": "Toggle compact always-on-top Match view in the desktop app"
+        },
+        {
+          "cmd": "1-9 / Space / Enter",
+          "desc": "Copy map callouts to clipboard for manual /bg paste"
+        }
       ],
       "specsSummary": "9 Blitz Maps · Win/Mac",
       "bundledAddonToc": "addon/NemBlitzBridge/NemBlitzBridge.toc",
@@ -407,7 +654,10 @@
       "slashPrimary": "/myslot",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "/myslot", "desc": "Open Myslot in-game to export a backup first, then paste and import your spec .txt profile" }
+        {
+          "cmd": "/myslot",
+          "desc": "Open Myslot in-game to export a backup first, then paste and import your spec .txt profile"
+        }
       ],
       "specsSummary": "40 Specs · 80 Profiles",
       "compatibilityStatic": "World of Warcraft Retail Midnight (12.1.7); install the Myslot addon from CurseForge for .txt import",
@@ -451,7 +701,10 @@
       "slashPrimary": "/myslot",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "/myslot", "desc": "Open Myslot in WoW Forever to export a backup first, then paste and import your spec .txt profile" }
+        {
+          "cmd": "/myslot",
+          "desc": "Open Myslot in WoW Forever to export a backup first, then paste and import your spec .txt profile"
+        }
       ],
       "specsSummary": "9 Classes · 28 PvE Profiles",
       "compatibilityStatic": "World of Warcraft: Forever (1.60.1, PvE only); install the Myslot addon for .txt import",
@@ -496,8 +749,14 @@
       "slashPrimary": "/simc",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "/simc", "desc": "Export your character string using the SimulationCraft addon from CurseForge and paste into Nem Sim Coach" },
-        { "cmd": "simcoach.exe", "desc": "Optional command-line runner bundled inside the Windows x64 release ZIP" }
+        {
+          "cmd": "/simc",
+          "desc": "Export your character string using the SimulationCraft addon from CurseForge and paste into Nem Sim Coach"
+        },
+        {
+          "cmd": "simcoach.exe",
+          "desc": "Optional command-line runner bundled inside the Windows x64 release ZIP"
+        }
       ],
       "specsSummary": "40 Specs · Win/Mac",
       "compatibilityStatic": "Windows x64 (portable ZIP + simcoach.exe CLI) and macOS Universal (Apple Silicon & Intel); Retail Midnight 40 specs",
@@ -535,10 +794,22 @@
       "slashPrimary": "orca plugin",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "orca plugin catalog add Nemreaper/Nem-Obsidian-Orca", "desc": "Register the plugin catalog in Orca" },
-        { "cmd": "orca plugin install nemreaper.nem-obsidian", "desc": "Install Nem Obsidian dark/light themes and 38 SVG icons" },
-        { "cmd": "Settings -> Appearance", "desc": "Choose Nem Obsidian or Nem Obsidian Light, then Nem Obsidian Icons" },
-        { "cmd": "orca plugin update nemreaper.nem-obsidian", "desc": "Update in place without resetting your active theme" }
+        {
+          "cmd": "orca plugin catalog add Nemreaper/Nem-Obsidian-Orca",
+          "desc": "Register the plugin catalog in Orca"
+        },
+        {
+          "cmd": "orca plugin install nemreaper.nem-obsidian",
+          "desc": "Install Nem Obsidian dark/light themes and 38 SVG icons"
+        },
+        {
+          "cmd": "Settings -> Appearance",
+          "desc": "Choose Nem Obsidian or Nem Obsidian Light, then Nem Obsidian Icons"
+        },
+        {
+          "cmd": "orca plugin update nemreaper.nem-obsidian",
+          "desc": "Update in place without resetting your active theme"
+        }
       ],
       "specsSummary": "38 SVG Icons · Orca",
       "manifestFile": "orca-plugin.json",
@@ -558,7 +829,7 @@
       "tagline": "Read Orca AI agent replies aloud on Windows with Microsoft Neural voices.",
       "whatItSolves": "When you are running long agent turns in Orca, you do not always want to stare at the chat pane waiting for a reply. Nem Voice speaks final agent responses aloud using edge-tts, with quick status bar controls and hotkeys to mute or stop playback anytime.",
       "features": [
-        "Reads final agent replies aloud via Microsoft edge-tts Neural voices (8 voices, 8 speech rates from -15% to +35%, default en-US-AndrewNeural at -10%)",
+        "Reads final agent replies aloud via Microsoft edge-tts Neural voices (8 voices, 8 speech rates from -15% to +35%, default en-US-AndrewNeural at -5% / 0.95x)",
         "Status bar toggle and stop controls plus Ctrl+Alt+V (toggle) and Ctrl+Alt+X (stop) hotkeys",
         "Automatically mutes background worker chatter so only your active conversation speaks",
         "Bundles standalone Python voice scripts (speak_response.py, voice.py, voice_sample.py) for easy Stop hook wiring"
@@ -575,9 +846,18 @@
       "slashPrimary": "Ctrl+Alt+V",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "Ctrl+Alt+V", "desc": "Toggle spoken agent readback on or off in Orca" },
-        { "cmd": "Ctrl+Alt+X", "desc": "Stop active speech playback immediately" },
-        { "cmd": "orca plugin install Nem-Orca-Voice-Plugin", "desc": "Install cloned repo into Orca (approve printed fingerprint)" }
+        {
+          "cmd": "Ctrl+Alt+V",
+          "desc": "Toggle spoken agent readback on or off in Orca"
+        },
+        {
+          "cmd": "Ctrl+Alt+X",
+          "desc": "Stop active speech playback immediately"
+        },
+        {
+          "cmd": "orca plugin install Nem-Orca-Voice-Plugin",
+          "desc": "Install cloned repo into Orca (approve printed fingerprint)"
+        }
       ],
       "specsSummary": "Windows · edge-tts",
       "manifestFile": "orca-plugin.json",
@@ -629,8 +909,14 @@
       "slashPrimary": "VS Code",
       "slashAliases": [],
       "slashCommands": [
-        { "cmd": "code --install-extension Nemreaper.nem-obsidian", "desc": "Install directly from VS Code Marketplace via CLI" },
-        { "cmd": "Ctrl+K Ctrl+T", "desc": "Open Color Theme picker in VS Code and choose Nem Obsidian or Nem Obsidian Light" }
+        {
+          "cmd": "code --install-extension Nemreaper.nem-obsidian",
+          "desc": "Install directly from VS Code Marketplace via CLI"
+        },
+        {
+          "cmd": "Ctrl+K Ctrl+T",
+          "desc": "Open Color Theme picker in VS Code and choose Nem Obsidian or Nem Obsidian Light"
+        }
       ],
       "specsSummary": "VS Code ^1.85.0",
       "manifestFile": "package.json",

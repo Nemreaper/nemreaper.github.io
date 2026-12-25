@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T13:10:35Z",
+  "generatedAt": "2026-12-25T15:16:56Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -14,12 +14,12 @@
       "shortName": "UI Swap",
       "accent": "#FF2E93",
       "themeClass": "theme-ui-swap",
-      "version": "12.1.32",
-      "tag": "v12.1.32",
-      "publishedAt": "2026-12-24",
+      "version": "12.1.33",
+      "tag": "v12.1.33",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/NemUISwap",
       "releaseUrl": "https://github.com/Nemreaper/NemUISwap/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemUISwap/releases/tag/v12.1.32",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemUISwap/releases/tag/v12.1.33",
       "issuesUrl": "https://github.com/Nemreaper/NemUISwap/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-ui-swap",
       "marketplaceUrl": null,
@@ -129,9 +129,9 @@
       "relatedGuide": "/guides/ui-swap-setup/",
       "assets": [
         {
-          "name": "NemUISwap-v12.1.32.zip",
-          "url": "https://github.com/Nemreaper/NemUISwap/releases/download/v12.1.32/NemUISwap-v12.1.32.zip",
-          "sizeBytes": 3002741
+          "name": "NemUISwap-v12.1.33.zip",
+          "url": "https://github.com/Nemreaper/NemUISwap/releases/download/v12.1.33/NemUISwap-v12.1.33.zip",
+          "sizeBytes": 3002722
         }
       ],
       "video": null
@@ -146,12 +146,12 @@
       "shortName": "Tank Alerts",
       "accent": "#2E8BFF",
       "themeClass": "theme-tank-alerts",
-      "version": "12.1.21",
-      "tag": "v12.1.21",
-      "publishedAt": "2026-12-24",
+      "version": "12.1.22",
+      "tag": "v12.1.22",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/NemTankAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/tag/v12.1.21",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/tag/v12.1.22",
       "issuesUrl": "https://github.com/Nemreaper/NemTankAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-tank-alerts",
       "marketplaceUrl": null,
@@ -250,9 +250,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemTankAlerts-v12.1.21.zip",
-          "url": "https://github.com/Nemreaper/NemTankAlerts/releases/download/v12.1.21/NemTankAlerts-v12.1.21.zip",
-          "sizeBytes": 14096808
+          "name": "NemTankAlerts-v12.1.22.zip",
+          "url": "https://github.com/Nemreaper/NemTankAlerts/releases/download/v12.1.22/NemTankAlerts-v12.1.22.zip",
+          "sizeBytes": 14102403
         }
       ],
       "video": null
@@ -267,12 +267,12 @@
       "shortName": "Healer Alerts",
       "accent": "#A3FF1E",
       "themeClass": "theme-healer-alerts",
-      "version": "12.1.30",
-      "tag": "v12.1.30",
-      "publishedAt": "2026-12-24",
+      "version": "12.1.31",
+      "tag": "v12.1.31",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/NemHealerAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/tag/v12.1.30",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/tag/v12.1.31",
       "issuesUrl": "https://github.com/Nemreaper/NemHealerAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-healer-alerts",
       "marketplaceUrl": null,
@@ -293,7 +293,7 @@
       "features": [
         "Covers all 7 Retail healer specs plus 4 WoW Forever healer classes",
         "Tracks procs, key cooldowns, and missing buffs with text and pre-bundled voice cues across all 11 WoW locales",
-        "Includes Solo Delve support alongside raid, dungeon, and PvP play",
+        "Includes Solo Delve support, Disable in Town, and Mute Voice in Solo World controls alongside raid, dungeon, and PvP play",
         "Coordinates voice playback cleanly with the rest of the Nem alert suite",
         "Drag-and-drop movers, preview mode, and built-in diagnostics via /nha"
       ],
@@ -366,9 +366,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemHealerAlerts-v12.1.30.zip",
-          "url": "https://github.com/Nemreaper/NemHealerAlerts/releases/download/v12.1.30/NemHealerAlerts-v12.1.30.zip",
-          "sizeBytes": 15257952
+          "name": "NemHealerAlerts-v12.1.31.zip",
+          "url": "https://github.com/Nemreaper/NemHealerAlerts/releases/download/v12.1.31/NemHealerAlerts-v12.1.31.zip",
+          "sizeBytes": 15264091
         }
       ],
       "video": null
@@ -383,12 +383,12 @@
       "shortName": "DPS Alerts",
       "accent": "#FF2E43",
       "themeClass": "theme-dps-alerts",
-      "version": "12.1.19",
-      "tag": "v12.1.19",
-      "publishedAt": "2026-12-24",
+      "version": "12.1.20",
+      "tag": "v12.1.20",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/NemDpsAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/tag/v12.1.19",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/tag/v12.1.20",
       "issuesUrl": "https://github.com/Nemreaper/NemDpsAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-dps-alerts",
       "marketplaceUrl": null,
@@ -487,9 +487,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemDpsAlerts-v12.1.19.zip",
-          "url": "https://github.com/Nemreaper/NemDpsAlerts/releases/download/v12.1.19/NemDpsAlerts-v12.1.19.zip",
-          "sizeBytes": 30222490
+          "name": "NemDpsAlerts-v12.1.20.zip",
+          "url": "https://github.com/Nemreaper/NemDpsAlerts/releases/download/v12.1.20/NemDpsAlerts-v12.1.20.zip",
+          "sizeBytes": 30217356
         }
       ],
       "video": null
@@ -504,12 +504,12 @@
       "shortName": "Pet Alerts",
       "accent": "#B54CFF",
       "themeClass": "theme-pet-alerts",
-      "version": "12.1.26",
-      "tag": "v12.1.26",
-      "publishedAt": "2026-12-24",
+      "version": "12.1.27",
+      "tag": "v12.1.27",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/NemPetAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/tag/v12.1.26",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/tag/v12.1.27",
       "issuesUrl": "https://github.com/Nemreaper/NemPetAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-pet-alerts",
       "marketplaceUrl": null,
@@ -607,9 +607,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemPetAlerts-v12.1.26.zip",
-          "url": "https://github.com/Nemreaper/NemPetAlerts/releases/download/v12.1.26/NemPetAlerts-v12.1.26.zip",
-          "sizeBytes": 11298679
+          "name": "NemPetAlerts-v12.1.27.zip",
+          "url": "https://github.com/Nemreaper/NemPetAlerts/releases/download/v12.1.27/NemPetAlerts-v12.1.27.zip",
+          "sizeBytes": 11296435
         }
       ],
       "video": null
@@ -624,12 +624,12 @@
       "shortName": "PvP Coach",
       "accent": "#F97316",
       "themeClass": "theme-pvp-coach",
-      "version": "0.9.3",
-      "tag": "v0.9.3",
-      "publishedAt": "2026-12-24",
+      "version": "0.9.4",
+      "tag": "v0.9.4",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-PvP-Coach",
       "releaseUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v0.9.3",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v0.9.4",
       "issuesUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -687,18 +687,18 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-PvP-Coach-v0.9.3-macos-universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.3/Nem-PvP-Coach-v0.9.3-macos-universal.zip",
-          "sizeBytes": 13108450
+          "name": "Nem-PvP-Coach-v0.9.4-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.4/Nem-PvP-Coach-v0.9.4-macos-universal.zip",
+          "sizeBytes": 13003028
         },
         {
-          "name": "Nem-PvP-Coach-v0.9.3-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.3/Nem-PvP-Coach-v0.9.3-windows-x64.zip",
-          "sizeBytes": 6539962
+          "name": "Nem-PvP-Coach-v0.9.4-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.4/Nem-PvP-Coach-v0.9.4-windows-x64.zip",
+          "sizeBytes": 6518751
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.3/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v0.9.4/SHA256SUMS.txt",
           "sizeBytes": 210
         }
       ],
@@ -714,12 +714,12 @@
       "shortName": "Blitz Caller",
       "accent": "#FFD426",
       "themeClass": "theme-blitz-caller",
-      "version": "0.8.2",
-      "tag": "v0.8.2",
-      "publishedAt": "2026-12-24",
+      "version": "0.9.1",
+      "tag": "v0.9.1",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v0.8.2",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v0.9.1",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -744,6 +744,7 @@
       "features": [
         "Covers all 9 active Battleground Blitz maps for Retail Midnight",
         "Generates /bg pre-gate and assignment callouts strictly within WoW's 255-byte limit, plus 6 enemy-archetype counter callouts",
+        "Interactive Enemy Intel strip in Setup (manual Stealth and Knocks chips, imported enemy comp threat badges, and one-click Reset enemy) plus a slim Match view Enemy Intel banner",
         "Compact always-on-top Match view (M) with fast hotkeys (Space/Enter, 1 to 9, Ctrl/Cmd+N/V/Z)",
         "Copies /bg text to your clipboard for manual paste, with zero in-game automation",
         "Optional 1-click bundled NemBlitzBridge addon. The addon exports the comp as a short code. Enemy names are never included."
@@ -784,22 +785,22 @@
       "assets": [
         {
           "name": "NemBlitzBridge-120107.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.2/NemBlitzBridge-120107.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.9.1/NemBlitzBridge-120107.zip",
           "sizeBytes": 6015
         },
         {
-          "name": "NemBlitzCaller-v0.8.2-macOS-Universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.2/NemBlitzCaller-v0.8.2-macOS-Universal.zip",
-          "sizeBytes": 8157472
+          "name": "NemBlitzCaller-v0.9.1-macOS-Universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.9.1/NemBlitzCaller-v0.9.1-macOS-Universal.zip",
+          "sizeBytes": 8196153
         },
         {
-          "name": "NemBlitzCaller-v0.8.2-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.2/NemBlitzCaller-v0.8.2-windows-x64.zip",
-          "sizeBytes": 4091795
+          "name": "NemBlitzCaller-v0.9.1-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.9.1/NemBlitzCaller-v0.9.1-windows-x64.zip",
+          "sizeBytes": 4102138
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.8.2/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v0.9.1/SHA256SUMS.txt",
           "sizeBytes": 304
         }
       ],
@@ -815,12 +816,12 @@
       "shortName": "WoW Keybinds",
       "accent": "#00E5FF",
       "themeClass": "theme-keybinds",
-      "version": "2.0.8",
-      "tag": "v2.0.8",
-      "publishedAt": "2026-12-24",
+      "version": "2.0.10",
+      "tag": "v2.0.10",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds",
       "releaseUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.8",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.10",
       "issuesUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -872,19 +873,19 @@
       "relatedGuide": "/guides/keybinds-myslot-import/",
       "assets": [
         {
-          "name": "Nem-WoW-Keybinds-v2.0.8-Myslot-Imports.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.8/Nem-WoW-Keybinds-v2.0.8-Myslot-Imports.zip",
-          "sizeBytes": 372427
+          "name": "Nem-WoW-Keybinds-v2.0.10-Myslot-Imports.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.10/Nem-WoW-Keybinds-v2.0.10-Myslot-Imports.zip",
+          "sizeBytes": 372177
         },
         {
-          "name": "Nem-WoW-Keybinds-v2.0.8.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.8/Nem-WoW-Keybinds-v2.0.8.zip",
-          "sizeBytes": 23603443
+          "name": "Nem-WoW-Keybinds-v2.0.10.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.10/Nem-WoW-Keybinds-v2.0.10.zip",
+          "sizeBytes": 22803817
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.8/SHA256SUMS.txt",
-          "sizeBytes": 203
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.10/SHA256SUMS.txt",
+          "sizeBytes": 205
         }
       ],
       "video": null
@@ -899,12 +900,12 @@
       "shortName": "Forever Keybinds",
       "accent": "#D9893F",
       "themeClass": "theme-forever-keybinds",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
-      "publishedAt": "2026-12-24",
+      "version": "1.0.1",
+      "tag": "v1.0.1",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds",
       "releaseUrl": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/tag/v1.0.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/tag/v1.0.1",
       "issuesUrl": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -950,18 +951,18 @@
       "relatedGuide": "/guides/keybinds-myslot-import/",
       "assets": [
         {
-          "name": "Nem-WoW-Forever-Keybinds-v1.0.0-Myslot-Imports.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/download/v1.0.0/Nem-WoW-Forever-Keybinds-v1.0.0-Myslot-Imports.zip",
+          "name": "Nem-WoW-Forever-Keybinds-v1.0.1-Myslot-Imports.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/download/v1.0.1/Nem-WoW-Forever-Keybinds-v1.0.1-Myslot-Imports.zip",
           "sizeBytes": 88498
         },
         {
-          "name": "Nem-WoW-Forever-Keybinds-v1.0.0.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/download/v1.0.0/Nem-WoW-Forever-Keybinds-v1.0.0.zip",
-          "sizeBytes": 797970
+          "name": "Nem-WoW-Forever-Keybinds-v1.0.1.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/download/v1.0.1/Nem-WoW-Forever-Keybinds-v1.0.1.zip",
+          "sizeBytes": 799515
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/download/v1.0.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/releases/download/v1.0.1/SHA256SUMS.txt",
           "sizeBytes": 219
         }
       ],
@@ -977,12 +978,12 @@
       "shortName": "Sim Coach",
       "accent": "#22D968",
       "themeClass": "theme-sim-coach",
-      "version": "0.7.2",
-      "tag": "v0.7.2",
-      "publishedAt": "2026-12-24",
+      "version": "0.7.3",
+      "tag": "v0.7.3",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-Sim-Coach",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v0.7.2",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v0.7.3",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -1034,18 +1035,18 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-Sim-Coach-v0.7.2-macos-universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.2/Nem-Sim-Coach-v0.7.2-macos-universal.zip",
-          "sizeBytes": 12160795
+          "name": "Nem-Sim-Coach-v0.7.3-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.3/Nem-Sim-Coach-v0.7.3-macos-universal.zip",
+          "sizeBytes": 12139961
         },
         {
-          "name": "Nem-Sim-Coach-v0.7.2-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.2/Nem-Sim-Coach-v0.7.2-windows-x64.zip",
-          "sizeBytes": 5905238
+          "name": "Nem-Sim-Coach-v0.7.3-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.3/Nem-Sim-Coach-v0.7.3-windows-x64.zip",
+          "sizeBytes": 5919126
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.2/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v0.7.3/SHA256SUMS.txt",
           "sizeBytes": 210
         }
       ],
@@ -1143,12 +1144,12 @@
       "shortName": "Orca Voice",
       "accent": "#14B8A6",
       "themeClass": "theme-orca-voice",
-      "version": "1.1.3",
-      "tag": "v1.1.3",
-      "publishedAt": "2026-12-24",
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/tag/v1.1.3",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/tag/v1.2.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -1165,7 +1166,7 @@
       "tagline": "Read Orca AI agent replies aloud on Windows with Microsoft Neural voices.",
       "whatItSolves": "When you are running long agent turns in Orca, you do not always want to stare at the chat pane waiting for a reply. Nem Voice speaks final agent responses aloud using edge-tts, with quick status bar controls and hotkeys to mute or stop playback anytime.",
       "features": [
-        "Reads final agent replies aloud via Microsoft edge-tts Neural voices (8 voices, 8 speech rates from -15% to +35%, default en-US-AndrewNeural at -10%)",
+        "Reads final agent replies aloud via Microsoft edge-tts Neural voices (8 voices, 8 speech rates from -15% to +35%, default en-US-AndrewNeural at -5% / 0.95x)",
         "Status bar toggle and stop controls plus Ctrl+Alt+V (toggle) and Ctrl+Alt+X (stop) hotkeys",
         "Automatically mutes background worker chatter so only your active conversation speaks",
         "Bundles standalone Python voice scripts (speak_response.py, voice.py, voice_sample.py) for easy Stop hook wiring"
@@ -1199,13 +1200,13 @@
       "relatedGuide": "/guides/orca-voice-setup/",
       "assets": [
         {
-          "name": "Nem-Orca-Voice-Plugin-v1.1.3.zip",
-          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.1.3/Nem-Orca-Voice-Plugin-v1.1.3.zip",
-          "sizeBytes": 198071
+          "name": "Nem-Orca-Voice-Plugin-v1.2.0.zip",
+          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.0/Nem-Orca-Voice-Plugin-v1.2.0.zip",
+          "sizeBytes": 208761
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.1.3/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.0/SHA256SUMS.txt",
           "sizeBytes": 99
         }
       ],
