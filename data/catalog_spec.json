@@ -861,6 +861,7 @@
       ],
       "specsSummary": "Windows · edge-tts",
       "manifestFile": "orca-plugin.json",
+      "compatibilityTemplate": "Windows only; Orca {engineVersion}, Python 3, edge-tts, and FFmpeg (ffplay)",
       "relatedGuide": "/guides/orca-voice-setup/",
       "video": null
     },

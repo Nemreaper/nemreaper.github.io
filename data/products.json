@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T15:16:56Z",
+  "generatedAt": "2026-12-25T22:48:17Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -816,12 +816,12 @@
       "shortName": "WoW Keybinds",
       "accent": "#00E5FF",
       "themeClass": "theme-keybinds",
-      "version": "2.0.10",
-      "tag": "v2.0.10",
+      "version": "2.0.11",
+      "tag": "v2.0.11",
       "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds",
       "releaseUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.10",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.11",
       "issuesUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -873,18 +873,18 @@
       "relatedGuide": "/guides/keybinds-myslot-import/",
       "assets": [
         {
-          "name": "Nem-WoW-Keybinds-v2.0.10-Myslot-Imports.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.10/Nem-WoW-Keybinds-v2.0.10-Myslot-Imports.zip",
-          "sizeBytes": 372177
+          "name": "Nem-WoW-Keybinds-v2.0.11-Myslot-Imports.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.11/Nem-WoW-Keybinds-v2.0.11-Myslot-Imports.zip",
+          "sizeBytes": 365695
         },
         {
-          "name": "Nem-WoW-Keybinds-v2.0.10.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.10/Nem-WoW-Keybinds-v2.0.10.zip",
-          "sizeBytes": 22803817
+          "name": "Nem-WoW-Keybinds-v2.0.11.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.11/Nem-WoW-Keybinds-v2.0.11.zip",
+          "sizeBytes": 22799605
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.10/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.11/SHA256SUMS.txt",
           "sizeBytes": 205
         }
       ],
@@ -1144,12 +1144,12 @@
       "shortName": "Orca Voice",
       "accent": "#14B8A6",
       "themeClass": "theme-orca-voice",
-      "version": "1.2.0",
-      "tag": "v1.2.0",
+      "version": "1.2.2",
+      "tag": "v1.2.2",
       "publishedAt": "2026-12-25",
       "repoUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/tag/v1.2.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/tag/v1.2.2",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -1200,13 +1200,13 @@
       "relatedGuide": "/guides/orca-voice-setup/",
       "assets": [
         {
-          "name": "Nem-Orca-Voice-Plugin-v1.2.0.zip",
-          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.0/Nem-Orca-Voice-Plugin-v1.2.0.zip",
-          "sizeBytes": 208761
+          "name": "Nem-Orca-Voice-Plugin-v1.2.2.zip",
+          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.2/Nem-Orca-Voice-Plugin-v1.2.2.zip",
+          "sizeBytes": 210850
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.2/SHA256SUMS.txt",
           "sizeBytes": 99
         }
       ],
