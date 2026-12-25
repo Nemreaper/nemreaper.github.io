@@ -27,6 +27,13 @@ python -m http.server 8080 --directory dist
 
 Then open `http://localhost:8080/` in a browser.
 
+## Linting & Tests
+
+```sh
+ruff check .
+pytest tests/
+```
+
 ## Post-Release Update Workflow
 
 GitHub Actions only runs `python scripts/build.py` from the committed `data/products.json`. After cutting a new public release on any catalog repository:

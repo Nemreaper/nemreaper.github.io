@@ -26,12 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
-
-from catalog_schema import (  # noqa: E402
+from catalog_schema import (
     CatalogValidationError,
     validate_catalog_spec,
     validate_config,
@@ -39,7 +34,7 @@ from catalog_schema import (  # noqa: E402
     validate_products_document,
 )
 
-
+SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 DEFAULT_CONFIG = ROOT / "config.json"
 DEFAULT_SPEC = ROOT / "data" / "catalog_spec.json"

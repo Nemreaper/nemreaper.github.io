@@ -7,18 +7,78 @@ import json
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+import catalog_schema as schema
 import pytest
-
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = SITE_ROOT / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
 
-import catalog_schema as schema  # noqa: E402
+EXPECTED_LIVE_ROUTES: list[str] = [
+    "/",
+    "/404.html",
+    "/downloads/",
+    "/faq/",
+    "/guides/",
+    "/guides/desktop-apps-first-launch/",
+    "/guides/installing-nem-addons/",
+    "/guides/keybinds-myslot-import/",
+    "/guides/orca-voice-setup/",
+    "/guides/ui-swap-setup/",
+    "/tools/",
+    "/tools/obsidian-orca/",
+    "/tools/obsidian-vscode/",
+    "/tools/orca-voice/",
+    "/wow/addons/",
+    "/wow/addons/dps-alerts/",
+    "/wow/addons/healer-alerts/",
+    "/wow/addons/pet-alerts/",
+    "/wow/addons/tank-alerts/",
+    "/wow/addons/ui-swap/",
+    "/wow/apps/",
+    "/wow/apps/blitz-caller/",
+    "/wow/apps/forever-keybinds/",
+    "/wow/apps/keybinds/",
+    "/wow/apps/pvp-coach/",
+    "/wow/apps/sim-coach/",
+]
+
+
+class _HtmlLinkInspector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: set[str] = set()
+        self.links: list[str] = []
+        self.asset_urls: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k: (v or "") for k, v in attrs}
+        if ad.get("id"):
+            self.ids.add(ad["id"])
+        if tag == "a" and ad.get("href"):
+            self.links.append(ad["href"])
+        if tag in ("img", "script") and ad.get("src"):
+            self.asset_urls.append(ad["src"])
+        if tag == "link" and ad.get("rel") != "canonical" and ad.get("href"):
+            self.asset_urls.append(ad["href"])
+
+
+def _run_build(out_dir: Path, data_file: Path | None = None) -> subprocess.CompletedProcess[str]:
+    cmd = [sys.executable, "-B", str(SCRIPTS_DIR / "build.py"), "--out", str(out_dir)]
+    if data_file is not None:
+        cmd.extend(["--data", str(data_file)])
+    return subprocess.run(cmd, capture_output=True, text=True, check=False)
+
+
+@pytest.fixture(scope="module")
+def live_dist(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out_dir = tmp_path_factory.mktemp("live_dist")
+    proc = _run_build(out_dir)
+    assert proc.returncode == 0, proc.stderr
+    return out_dir
 
 
 def _load_live_products() -> dict[str, Any]:
@@ -114,6 +174,7 @@ def test_generate_data_validate_only_accepts_n12_and_n14(tmp_path: Path) -> None
             [sys.executable, "-B", str(SCRIPTS_DIR / "generate_data.py"), "--validate-only", str(data_file)],
             capture_output=True,
             text=True,
+            check=False,
         )
         assert proc.returncode == 0, proc.stderr
         assert f"validated {expected_n} products" in proc.stdout
@@ -138,6 +199,7 @@ def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, expec
         ],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert proc.returncode == 0, proc.stderr
 
@@ -181,3 +243,87 @@ def test_build_and_data_sources_have_no_hardcoded_13() -> None:
     for rel in ("scripts/build.py", "scripts/generate_data.py", "data/guides.json", "data/faq.json"):
         text = (SITE_ROOT / rel).read_text(encoding="utf-8")
         assert not re.search(r"\b13\b", text), f"Hardcoded 13 found in {rel}"
+
+
+def test_built_site_internal_links_and_anchors_resolve(live_dist: Path) -> None:
+    html_files = sorted(live_dist.rglob("*.html"))
+    assert html_files
+    parsed: dict[str, _HtmlLinkInspector] = {}
+    for hf in html_files:
+        rel_route = "/" + hf.relative_to(live_dist).as_posix()
+        if rel_route.endswith("/index.html"):
+            rel_route = rel_route[:-10] or "/"
+        inspector = _HtmlLinkInspector()
+        inspector.feed(hf.read_text(encoding="utf-8"))
+        parsed[rel_route] = inspector
+
+    broken: list[str] = []
+    for route, inspector in parsed.items():
+        for src in inspector.asset_urls:
+            if src.startswith("/") and not (live_dist / src.lstrip("/")).is_file():
+                broken.append(f"{route}: missing asset {src}")
+        for href in inspector.links:
+            if href.startswith(("http://", "https://")):
+                continue
+            if href.startswith("#"):
+                if href[1:] not in inspector.ids:
+                    broken.append(f"{route}: missing anchor {href}")
+            elif href.startswith("/"):
+                path_part, _, frag = href.partition("#")
+                target = (
+                    (live_dist / path_part.lstrip("/") / "index.html")
+                    if path_part.endswith("/")
+                    else (live_dist / path_part.lstrip("/"))
+                )
+                if not target.is_file():
+                    broken.append(f"{route}: missing link {href}")
+                elif frag and path_part in parsed and frag not in parsed[path_part].ids:
+                    broken.append(f"{route}: missing target anchor {href}")
+    assert not broken, f"Broken internal links/anchors: {broken}"
+
+
+def test_dev_tool_pages_and_voice_guide_have_no_discord_links(live_dist: Path) -> None:
+    pages = sorted((live_dist / "tools").rglob("*.html"))
+    voice_guide = live_dist / "guides" / "orca-voice-setup" / "index.html"
+    assert voice_guide.is_file()
+    pages.append(voice_guide)
+    assert len(pages) >= 5
+    for page in pages:
+        content = page.read_text(encoding="utf-8").lower()
+        assert "discord.gg" not in content, f"Discord invite leaked on {page}"
+        assert "nem's nexus" not in content, f"WoW Discord label leaked on {page}"
+
+
+def test_html_escaping_prevents_xss_on_injected_fields(tmp_path: Path) -> None:
+    doc = _load_live_products()
+    payload = '<script>alert("x&y")</script>'
+    target = doc["products"][0]
+    target["displayName"] = f"Nem & {payload}"
+    target["tagline"] = f"Safe {payload}"
+    target["whatItSolves"] = f"Solves {payload}"
+    target["features"][0] = f"Feature {payload}"
+
+    data_file = tmp_path / "products_xss.json"
+    data_file.write_text(json.dumps(doc), encoding="utf-8")
+    out_dir = tmp_path / "dist_xss"
+
+    proc = _run_build(out_dir, data_file=data_file)
+    assert proc.returncode == 0, proc.stderr
+
+    escaped = "&lt;script&gt;alert(&quot;x&amp;y&quot;)&lt;/script&gt;"
+    home_html = (out_dir / "index.html").read_text(encoding="utf-8")
+    prod_html = (out_dir / target["route"].strip("/") / "index.html").read_text(encoding="utf-8")
+    for label, content in (("index.html", home_html), (target["route"], prod_html)):
+        assert payload not in content, f"Unescaped script payload in {label}"
+        assert escaped in content, f"Expected escaped payload in {label}"
+
+
+def test_built_site_exact_route_snapshot(live_dist: Path) -> None:
+    routes: list[str] = []
+    for hf in sorted(live_dist.rglob("*.html")):
+        rel_route = "/" + hf.relative_to(live_dist).as_posix()
+        if rel_route.endswith("/index.html"):
+            rel_route = rel_route[:-10] or "/"
+        routes.append(rel_route)
+    assert len(EXPECTED_LIVE_ROUTES) == 26
+    assert sorted(routes) == EXPECTED_LIVE_ROUTES

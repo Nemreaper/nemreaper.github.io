@@ -19,18 +19,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
-
-from catalog_schema import (  # noqa: E402
+from catalog_schema import (
     CatalogValidationError,
     validate_config,
     validate_products_document,
 )
 
-
+SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 DEFAULT_CONFIG = ROOT / "config.json"
 DEFAULT_DATA = ROOT / "data" / "products.json"
@@ -1407,7 +1402,7 @@ def main() -> None:
     products = validate_inputs(config, data)
     counts = compute_catalog_counts(products)
 
-    out_dir = args.out if args.out else (ROOT / config.get("outputDir", "dist"))
+    out_dir = args.out or (ROOT / config.get("outputDir", "dist"))
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1419,7 +1414,7 @@ def main() -> None:
     css_out = out_dir / "assets" / "css" / "styles.css"
     if css_out.is_file():
         raw_css = css_out.read_text(encoding="utf-8")
-        min_css = re.sub(r"/\*.*?\*/", "", raw_css, flags=re.S)
+        min_css = re.sub(r"/\*.*?\*/", "", raw_css, flags=re.DOTALL)
         min_css = re.sub(r"\s+", " ", min_css)
         min_css = re.sub(r"\s*([{}:;,>+~])\s*", r"\1", min_css)
         min_css = min_css.replace(";}", "}").strip()
