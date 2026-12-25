@@ -162,8 +162,14 @@ def test_schema_rejects_invalid_products() -> None:
 
     dup_doc = copy.deepcopy(base_doc)
     dup_doc["products"].append(copy.deepcopy(dup_doc["products"][0]))
+    dup_doc["productCount"] = len(dup_doc["products"])
     with pytest.raises(schema.CatalogValidationError):
         schema.validate_products_document(dup_doc)
+
+    bad_count_doc = copy.deepcopy(base_doc)
+    bad_count_doc["productCount"] = len(bad_count_doc["products"]) + 1
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_products_document(bad_count_doc)
 
 
 def test_generate_data_validate_only_accepts_n12_and_n14(tmp_path: Path) -> None:
@@ -327,3 +333,87 @@ def test_built_site_exact_route_snapshot(live_dist: Path) -> None:
         routes.append(rel_route)
     assert len(EXPECTED_LIVE_ROUTES) == 26
     assert sorted(routes) == EXPECTED_LIVE_ROUTES
+
+
+def test_schema_rejects_invalid_guides_faq_spec_and_assets(tmp_path: Path) -> None:
+    guides_doc = json.loads((SITE_ROOT / "data" / "guides.json").read_text(encoding="utf-8"))
+    faq_doc = json.loads((SITE_ROOT / "data" / "faq.json").read_text(encoding="utf-8"))
+    spec_doc = json.loads((SITE_ROOT / "data" / "catalog_spec.json").read_text(encoding="utf-8"))
+    products_doc = _load_live_products()
+
+    # Live docs pass deepened validators
+    guides = schema.validate_guides_document(guides_doc)
+    sections = schema.validate_faq_document(faq_doc)
+    assert len(guides) == 5
+    assert len(sections) == 4
+    schema.validate_asset_references(products_doc["products"], guides, SITE_ROOT)
+
+    # Invalid guides.json (empty sections, bad allowDiscord, broken TOC anchor)
+    bad_guides_empty = copy.deepcopy(guides_doc)
+    bad_guides_empty["guides"][0]["sections"] = []
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_guides_document(bad_guides_empty)
+
+    bad_guides_toc = copy.deepcopy(guides_doc)
+    bad_guides_toc["guides"][0]["toc"][0][0] = "#nonexistent-anchor"
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_guides_document(bad_guides_toc)
+
+    bad_guides_discord = copy.deepcopy(guides_doc)
+    voice_g = next(g for g in bad_guides_discord["guides"] if not g["allowDiscord"])
+    voice_g["summary"] = "Join https://discord.gg/example"
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_guides_document(bad_guides_discord)
+
+    # Invalid faq.json (empty items, missing question)
+    bad_faq = copy.deepcopy(faq_doc)
+    bad_faq["sections"][0]["items"][0]["question"] = ""
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_faq_document(bad_faq)
+
+    bad_faq_open = copy.deepcopy(faq_doc)
+    bad_faq_open["sections"][0]["items"][0]["open"] = "yes"
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_faq_document(bad_faq_open)
+
+    # Invalid catalog_spec.json (missing required keys)
+    bad_spec = copy.deepcopy(spec_doc)
+    del bad_spec["products"][0]["quickInstall"]
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_catalog_spec(bad_spec)
+
+    # Missing local asset references and bad relatedGuide route
+    bad_cover = copy.deepcopy(products_doc["products"])
+    bad_cover[0]["coverImage"] = "/assets/img/does-not-exist.webp"
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_asset_references(bad_cover, guides, SITE_ROOT)
+
+    bad_gallery = copy.deepcopy(products_doc["products"])
+    with_gallery = next(p for p in bad_gallery if p.get("mediaGallery"))
+    with_gallery["mediaGallery"][0]["src"] = "/assets/img/missing-shot.webp"
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_asset_references(bad_gallery, guides, SITE_ROOT)
+
+    bad_route = copy.deepcopy(products_doc["products"])
+    bad_route[0]["relatedGuide"] = "/guides/does-not-exist/"
+    with pytest.raises(schema.CatalogValidationError):
+        schema.validate_asset_references(bad_route, guides, SITE_ROOT)
+
+    # Build fails closed when productCount mismatches or guides/faq are invalid
+    bad_count_file = tmp_path / "bad_count.json"
+    bad_count_doc = copy.deepcopy(products_doc)
+    bad_count_doc["productCount"] = 99
+    bad_count_file.write_text(json.dumps(bad_count_doc), encoding="utf-8")
+    proc = _run_build(tmp_path / "dist_bad_count", data_file=bad_count_file)
+    assert proc.returncode != 0
+
+
+def test_synced_guide_copy_in_rendered_html(live_dist: Path) -> None:
+    voice_html = (live_dist / "guides" / "orca-voice-setup" / "index.html").read_text(encoding="utf-8")
+    assert "-5%" in voice_html
+    assert "-10%" not in voice_html
+
+    keybinds_html = (live_dist / "guides" / "keybinds-myslot-import" / "index.html").read_text(encoding="utf-8")
+    assert "Shaman and Warlock" in keybinds_html
+    assert "Shift+Y" in keybinds_html
+    assert "overflow" in keybinds_html

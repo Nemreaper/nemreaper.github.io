@@ -21,13 +21,18 @@ from typing import Any
 
 from catalog_schema import (
     CatalogValidationError,
+    validate_asset_references,
+    validate_catalog_spec,
     validate_config,
+    validate_faq_document,
+    validate_guides_document,
     validate_products_document,
 )
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 DEFAULT_CONFIG = ROOT / "config.json"
+DEFAULT_SPEC = ROOT / "data" / "catalog_spec.json"
 DEFAULT_DATA = ROOT / "data" / "products.json"
 DEFAULT_GUIDES = ROOT / "data" / "guides.json"
 DEFAULT_FAQ = ROOT / "data" / "faq.json"
@@ -73,10 +78,27 @@ def fmt_bytes(n: int) -> str:
     return f"{n} B"
 
 
-def validate_inputs(config: dict[str, Any], data: dict[str, Any]) -> list[dict[str, Any]]:
+def validate_inputs(
+    config: dict[str, Any],
+    data: dict[str, Any],
+    guides_doc: dict[str, Any],
+    faq_doc: dict[str, Any],
+    spec_doc: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     try:
         validate_config(config)
-        return validate_products_document(data)
+        if spec_doc is not None:
+            validate_catalog_spec(spec_doc)
+        products = validate_products_document(data)
+        guides = validate_guides_document(guides_doc)
+        validate_faq_document(faq_doc)
+        validate_asset_references(
+            products,
+            guides,
+            ROOT,
+            default_og_image=config.get("defaultOgImage"),
+        )
+        return products
     except CatalogValidationError as exc:
         fail(str(exc))
         raise AssertionError("unreachable")
@@ -1389,6 +1411,7 @@ def write_text(path: Path, content: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the Nemreaper static site for GitHub Pages.")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--spec", type=Path, default=DEFAULT_SPEC)
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--guides", type=Path, default=DEFAULT_GUIDES)
     parser.add_argument("--faq", type=Path, default=DEFAULT_FAQ)
@@ -1396,10 +1419,11 @@ def main() -> None:
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    spec_doc = json.loads(args.spec.read_text(encoding="utf-8")) if args.spec.is_file() else None
     data = json.loads(args.data.read_text(encoding="utf-8"))
     guides_doc = json.loads(args.guides.read_text(encoding="utf-8"))
     faq_doc = json.loads(args.faq.read_text(encoding="utf-8"))
-    products = validate_inputs(config, data)
+    products = validate_inputs(config, data, guides_doc, faq_doc, spec_doc=spec_doc)
     counts = compute_catalog_counts(products)
 
     out_dir = args.out or (ROOT / config.get("outputDir", "dist"))
