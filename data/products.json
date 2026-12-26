@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T19:30:26Z",
+  "generatedAt": "2026-12-26T20:25:54Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -736,7 +736,7 @@
           "interfaces": [
             "12.1.7"
           ],
-          "assetName": null
+          "assetName": "NemBlitzBridge-120107.zip"
         }
       },
       "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates and supports in-app SHA-256 verified self-updates. Every release ships SHA256SUMS.txt.",
@@ -790,24 +790,29 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
-          "sizeBytes": 0
-        },
-        {
-          "name": "NemBlitzCaller-v1.0.0-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-windows-x64.zip",
-          "sizeBytes": 0
+          "name": "NemBlitzBridge-120107.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzBridge-120107.zip",
+          "sizeBytes": 13734
         },
         {
           "name": "NemBlitzCaller-v1.0.0-macOS-Universal.zip",
           "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-macOS-Universal.zip",
-          "sizeBytes": 0
+          "sizeBytes": 8494303
+        },
+        {
+          "name": "NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
+          "sizeBytes": 5340969
+        },
+        {
+          "name": "NemBlitzCaller-v1.0.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-windows-x64.zip",
+          "sizeBytes": 4344924
         },
         {
           "name": "SHA256SUMS.txt",
           "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/SHA256SUMS.txt",
-          "sizeBytes": 0
+          "sizeBytes": 414
         }
       ],
       "video": null
