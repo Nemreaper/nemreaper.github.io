@@ -55,6 +55,40 @@ def primary_download_link(prod: dict[str, Any]) -> tuple[str, str]:
     return prod["releaseUrl"], "GitHub Releases"
 
 
+def find_windows_setup_asset(prod: dict[str, Any]) -> dict[str, Any] | None:
+    return next((a for a in prod["assets"] if a["name"].lower().endswith("-setup.exe")), None)
+
+
+def _asset_sort_key(asset: dict[str, Any]) -> tuple[int, str]:
+    name = asset["name"].lower()
+    if name.endswith("-setup.exe"):
+        return (0, name)
+    if "windows" in name and name.endswith(".zip"):
+        return (1, name)
+    if "macos" in name and name.endswith(".zip"):
+        return (2, name)
+    if name.startswith("sha256"):
+        return (9, name)
+    return (3, name)
+
+
+def _render_asset_badge(asset: dict[str, Any]) -> str:
+    name = asset["name"].lower()
+    size = int(asset.get("sizeBytes") or 0)
+    if name.endswith("-setup.exe"):
+        label = f"Recommended · {fmt_bytes(size)}" if size > 0 else "Recommended"
+        return f'<span class="badge badge-accent">{e(label)}</span>'
+    if size > 0:
+        return f'<span class="badge">{e(fmt_bytes(size))}</span>'
+    if "windows" in name and name.endswith(".zip"):
+        return '<span class="badge">Windows Portable ZIP</span>'
+    if "macos" in name and name.endswith(".zip"):
+        return '<span class="badge">macOS Universal ZIP</span>'
+    if name.startswith("sha256"):
+        return '<span class="badge">SHA-256</span>'
+    return '<span class="badge">Release File</span>'
+
+
 def _render_dev_tool_footer_items(ctx: SiteContext) -> str:
     return "\n            ".join(
         f'<li><a href="{e(tool["route"])}">{e(tool["displayName"])}</a></li>'
@@ -538,10 +572,19 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
     )
 
     dl_url, dl_label = primary_download_link(prod)
-    primary_cta_label = f"Get on {dl_label}" if dl_label != "GitHub Releases" else "GitHub Releases"
-    ctas = [f'<a href="{e(dl_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{e(primary_cta_label)}</a>']
+    setup_asset = find_windows_setup_asset(prod)
     if dl_label != "GitHub Releases":
-        ctas.append(f'<a href="{e(prod["releaseUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">GitHub Releases</a>')
+        ctas = [
+            f'<a href="{e(dl_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">{e(f"Get on {dl_label}")}</a>',
+            f'<a href="{e(prod["releaseUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">GitHub Releases</a>',
+        ]
+    elif setup_asset is not None:
+        ctas = [
+            f'<a href="{e(setup_asset["url"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Windows Setup.exe</a>',
+            f'<a href="{e(prod["releaseUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">GitHub Releases</a>',
+        ]
+    else:
+        ctas = [f'<a href="{e(dl_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Releases</a>']
     ctas.append(f'<a href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Issues</a>')
     if is_wow:
         ctas.append(f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WoW Discord</a>')
@@ -617,9 +660,10 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
     cmd_title = "Slash commands" if prod["category"] == "wow-addon" else "Commands &amp; Controls"
     cmd_heading = "Configure everything from chat" if prod["category"] == "wow-addon" else "Quick commands &amp; shortcuts"
 
+    sorted_assets = sorted(prod["assets"], key=_asset_sort_key)
     asset_items = "".join(
-        f'<li><a class="inline-link" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">{e(a["name"])}</a><span class="badge">{e(fmt_bytes(a.get("sizeBytes", 0)))}</span></li>'
-        for a in prod["assets"]
+        f'<li><a class="inline-link" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">{e(a["name"])}</a>{_render_asset_badge(a)}</li>'
+        for a in sorted_assets
     )
 
     license_sentence = (
@@ -937,6 +981,9 @@ def build_downloads_page(ctx: SiteContext) -> str:
             links.append(f'<a href="{e(p["curseforgeUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">CurseForge</a>')
         if p.get("marketplaceUrl"):
             links.append(f'<a href="{e(p["marketplaceUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">VS Code Marketplace</a>')
+        setup_asset = find_windows_setup_asset(p)
+        if setup_asset:
+            links.append(f'<a href="{e(setup_asset["url"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Windows Setup</a>')
         links.append(f'<a href="{e(p["releaseUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub Releases</a>')
         sha_asset = next((a for a in p["assets"] if a["name"].upper().startswith("SHA256")), None)
         if sha_asset:

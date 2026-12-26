@@ -43,7 +43,7 @@
         {
           "open": false,
           "question": "Why do Windows SmartScreen or macOS Gatekeeper warn me on first launch?",
-          "answerHtml": "<p>The desktop apps are unsigned community builds without paid Windows code-signing or Apple notarization certificates. On Windows, click <strong>More info</strong> then <strong>Run anyway</strong>. On macOS, right-click the app and choose <strong>Open</strong> (on macOS Sequoia: <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>), or run <code>xattr -cr \"/Applications/&lt;App&gt;.app\"</code>. Every release includes a <code>SHA256SUMS.txt</code> file so you can check the download. See the <a class=\"inline-link\" href=\"/guides/desktop-apps-first-launch/\">First-Launch Guide</a>.</p>"
+          "answerHtml": "<p>The desktop apps are unsigned community builds without paid Windows code-signing or Apple notarization certificates. On Windows, use the zero-UAC per-user <code>Setup.exe</code> installer (recommended) or the portable ZIP, and click <strong>More info</strong> then <strong>Run anyway</strong> if SmartScreen prompts. On macOS, right-click the app and choose <strong>Open</strong> (on macOS Sequoia: <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>), or run <code>xattr -cr \"/Applications/&lt;App&gt;.app\"</code>. All three apps support in-app SHA-256 verified self-updates and ship <code>SHA256SUMS.txt</code>. See the <a class=\"inline-link\" href=\"/guides/desktop-apps-first-launch/\">First-Launch Guide</a>.</p>"
         },
         {
           "open": false,

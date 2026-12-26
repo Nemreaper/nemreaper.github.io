@@ -176,7 +176,20 @@ def test_verify_app_or_tool_compatibility_and_template() -> None:
         source,
     )
     assert "bundled Nem Bridge v1.0.2 (Retail 12.1.7)" in compat_app
+    assert "Windows x64 (portable ZIP)" in compat_app
     assert meta_app["bundledAddon"]["assetName"] == "NemBridge-120107.zip"
+
+    compat_app_setup, _ = gen.verify_app_or_tool_compatibility(
+        "Nemreaper",
+        {"repo": "Nem-App", "bundledAddonToc": "addon/Bridge/Bridge.toc"},
+        "1.0.0",
+        [
+            {"name": "Nem-App-v1.0.0-windows-x64-setup.exe", "url": "https://example.com/s.exe", "sizeBytes": 456},
+            {"name": "Nem-App-v1.0.0-windows-x64.zip", "url": "https://example.com/w.zip", "sizeBytes": 400},
+        ],
+        source,
+    )
+    assert "Windows x64 (Setup.exe installer or portable ZIP)" in compat_app_setup
 
     # Data-driven compatibilityTemplate from spec replaces hardcoded repo check
     compat_voice, meta_voice = gen.verify_app_or_tool_compatibility(

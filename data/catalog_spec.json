@@ -522,12 +522,12 @@
       "features": [
         "Auto-imports 2v2, 3v3, Solo Shuffle, RBG, Battleground Blitz, and unrated BG logs into local SQLite with zero data uploads (checks GitHub for updates)",
         "Interactive match timelines and 5-second death recaps across all 13 classes and 40 specs (including Devourer Demon Hunter)",
-        "13 new coaching checks covering DR and immunity tracking, CC wakeups, wasted burst, and dispel checks, plus Fair/Not fair calibration",
-        "Old and new scoring are charted separately.",
+        "RULE_VERSION 7 mistake coaching with BG gate, consolidated per-death saves, impact sorting, confidence badges, per-rule muting, and Fair/Not fair calibration",
+        "Zero-UAC per-user Windows Setup.exe installer (recommended) alongside portable Windows x64 and macOS Universal ZIPs, with in-app SHA-256 verified self-updates",
         "One-click bundled NemPvPLogger addon install (6 mode toggles) and one-click ZIP match export for Discord #log-submissions"
       ],
-      "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates. Every release ships SHA256SUMS.txt.",
-      "quickInstall": "Download the Windows x64 or macOS Universal ZIP from GitHub Releases, extract and launch the app, point it to your WoW folder with Browse WoW folder, and click once to install the bundled NemPvPLogger addon.",
+      "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates and supports in-app SHA-256 verified self-updates. Every release ships SHA256SUMS.txt.",
+      "quickInstall": "On Windows (recommended), run the per-user Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP; on macOS, download the macOS Universal ZIP from GitHub Releases. Launch the app, point it to your WoW folder with Browse WoW folder, and click once to install the bundled NemPvPLogger addon.",
       "supportChannel": "wow-discord-and-github",
       "coverImage": "/assets/img/cover-pvp-coach.webp",
       "coverLabel": "Cover image",
@@ -573,10 +573,11 @@
         "Interactive Enemy Intel strip in Setup (manual Stealth and Knocks chips, imported enemy comp threat badges, and one-click Reset enemy) plus a slim Match view Enemy Intel banner",
         "Compact always-on-top Match view (M) with fast hotkeys (Space/Enter, 1 to 9, Ctrl/Cmd+N/V/Z)",
         "Copies /bg text to your clipboard for manual paste, with zero in-game automation",
+        "Zero-UAC per-user Windows Setup.exe installer (recommended) alongside portable Windows x64 and macOS Universal ZIPs, with in-app SHA-256 verified self-updates",
         "Optional 1-click bundled NemBlitzBridge addon. The addon exports the comp as a short code. Enemy names are never included."
       ],
-      "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates. Every release ships SHA256SUMS.txt.",
-      "quickInstall": "Download the Windows x64 or macOS Universal ZIP from GitHub Releases, launch the app, and optionally click Install addon in Setup view (or extract the NemBlitzBridge release ZIP into Interface/AddOns/). Never use GitHub's green Code button for the addon. In Blitz, open /nbc pre-gate and copy the string into the app or enable Watch mode.",
+      "requirementsExtra": "Unsigned community build: use Windows SmartScreen 'Run anyway' or macOS Gatekeeper right-click Open / xattr -cr (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Checks GitHub for updates and supports in-app SHA-256 verified self-updates. Every release ships SHA256SUMS.txt.",
+      "quickInstall": "On Windows (recommended), run the per-user Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP; on macOS, download the macOS Universal ZIP from GitHub Releases. Launch the app and optionally click Install addon in Setup view (or extract the NemBlitzBridge release ZIP into Interface/AddOns/). Never use GitHub's green Code button for the addon. In Blitz, open /nbc pre-gate and copy the string into the app or enable Watch mode.",
       "supportChannel": "wow-discord-and-github",
       "coverImage": "/assets/img/cover-blitz-caller.webp",
       "coverLabel": "Cover image",
@@ -728,10 +729,11 @@
         "Auto-detects or installs official GPL-3.0 simc from simulationcraft.org and downloads Raidbots static item data on demand over HTTPS",
         "Ranks M+, Raid, and Both upgrades with error ranges and noise flags (calling out deltas under 2x combined error)",
         "Groups dungeon and raid Farm Targets and generates KeystoneLoot v3 import strings",
-        "Handles all 40 specs (including Devourer DH), 2H/off-hand safety, embellishment caps, and unique-equipped limits, plus an optional simcoach.exe CLI"
+        "Handles all 40 specs (including Devourer DH), 2H/off-hand safety, embellishment caps, and unique-equipped limits, plus an optional simcoach.exe CLI",
+        "Zero-UAC per-user Windows Setup.exe installer (recommended) alongside portable Windows x64 and macOS Universal ZIPs, with lockstep in-app self-updates (NemSimCoach.exe + simcoach.exe)"
       ],
-      "requirementsExtra": "MIT licensed (official simc is downloaded separately under GPL-3.0). Install the SimulationCraft addon from CurseForge so /simc works in-game. Checks GitHub for updates and downloads game data from Raidbots and simulationcraft.org. Unsigned community build (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Ships SHA256SUMS.txt.",
-      "quickInstall": "Install the SimulationCraft addon from CurseForge so you can export your character with /simc in-game. Download the Windows x64 or macOS Universal ZIP from GitHub Releases, extract and launch the app, let it detect or install simc and fetch Raidbots static data, then paste your /simc export or a public Raidbots report URL.",
+      "requirementsExtra": "MIT licensed (official simc is downloaded separately under GPL-3.0). Install the SimulationCraft addon from CurseForge so /simc works in-game. Checks GitHub for updates (with lockstep in-app self-updates) and downloads game data from Raidbots and simulationcraft.org. Unsigned community build (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Ships SHA256SUMS.txt.",
+      "quickInstall": "Install the SimulationCraft addon from CurseForge so you can export your character with /simc in-game. On Windows (recommended), run the per-user Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP; on macOS, download the macOS Universal ZIP from GitHub Releases. Launch the app, let it detect or install simc and fetch Raidbots static data, then paste your /simc export or a public Raidbots report URL.",
       "supportChannel": "wow-discord-and-github",
       "coverImage": "/assets/img/cover-sim-coach.webp",
       "coverLabel": "Cover image",
@@ -755,11 +757,11 @@
         },
         {
           "cmd": "simcoach.exe",
-          "desc": "Optional command-line runner bundled inside the Windows x64 release ZIP"
+          "desc": "Optional command-line runner included with the Windows x64 Setup.exe installer and portable ZIP (updated in lockstep with NemSimCoach.exe)"
         }
       ],
       "specsSummary": "40 Specs · Win/Mac",
-      "compatibilityStatic": "Windows x64 (portable ZIP + simcoach.exe CLI) and macOS Universal (Apple Silicon & Intel); Retail Midnight 40 specs",
+      "compatibilityStatic": "Windows x64 (Setup.exe installer or portable ZIP + simcoach.exe CLI) and macOS Universal (Apple Silicon & Intel); Retail Midnight 40 specs",
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "video": null
     },

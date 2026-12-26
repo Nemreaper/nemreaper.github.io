@@ -129,8 +129,11 @@ def build_template_tokens(
     voice_details = voice.get("details") or {}
 
     pvp_win_asset = next(
+        (a["name"] for a in pvp["assets"] if a["name"].lower().endswith("-setup.exe")),
+        None,
+    ) or next(
         (a["name"] for a in pvp["assets"] if "windows" in a["name"].lower()),
-        f"Nem-PvP-Coach-v{pvp['version']}-windows-x64.zip",
+        f"Nem-PvP-Coach-v{pvp['version']}-windows-x64-setup.exe",
     )
     pvp_mac_asset = next(
         (a["name"] for a in pvp["assets"] if "macos" in a["name"].lower()),

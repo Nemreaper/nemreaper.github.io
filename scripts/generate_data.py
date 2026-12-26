@@ -240,8 +240,10 @@ def verify_app_or_tool_compatibility(
             "interfaces": ifaces,
             "assetName": bridge_asset,
         }
+        has_win_setup = any(a["name"].lower().endswith("-setup.exe") for a in assets)
+        win_pkg = "Setup.exe installer or portable ZIP" if has_win_setup else "portable ZIP"
         return (
-            f"Windows x64 (portable ZIP) and macOS Universal (Apple Silicon & Intel); bundled {addon_title} v{addon_ver} (Retail {iface_str})",
+            f"Windows x64 ({win_pkg}) and macOS Universal (Apple Silicon & Intel); bundled {addon_title} v{addon_ver} (Retail {iface_str})",
             meta,
         )
 

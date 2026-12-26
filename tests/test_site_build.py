@@ -596,3 +596,43 @@ def test_all_capture_imgs_have_exact_header_dimensions(live_dist: Path) -> None:
         expected_w, expected_h = _read_image_dims_stdlib(asset_path)
         assert int(img["width"]) == expected_w, f"{rel}: width mismatch for {img['src']}"
         assert int(img["height"]) == expected_h, f"{rel}: height mismatch for {img['src']}"
+
+
+def test_desktop_apps_v1_0_0_and_windows_setup_installers(live_dist: Path) -> None:
+    expected_apps = (
+        (
+            "blitz-caller",
+            "NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
+            "NemBlitzCaller-v1.0.0-windows-x64.zip",
+            "NemBlitzCaller-v1.0.0-macOS-Universal.zip",
+        ),
+        (
+            "pvp-coach",
+            "Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe",
+            "Nem-PvP-Coach-v1.0.0-windows-x64.zip",
+            "Nem-PvP-Coach-v1.0.0-macos-universal.zip",
+        ),
+        (
+            "sim-coach",
+            "Nem-Sim-Coach-v1.0.0-windows-x64-setup.exe",
+            "Nem-Sim-Coach-v1.0.0-windows-x64.zip",
+            "Nem-Sim-Coach-v1.0.0-macos-universal.zip",
+        ),
+    )
+
+    downloads_html = (live_dist / "downloads" / "index.html").read_text(encoding="utf-8")
+    for slug, setup_exe, win_zip, mac_zip in expected_apps:
+        page_html = (live_dist / "wow" / "apps" / slug / "index.html").read_text(encoding="utf-8")
+        assert "v1.0.0" in page_html
+        assert setup_exe in page_html
+        assert win_zip in page_html
+        assert mac_zip in page_html
+        assert "SHA256SUMS.txt" in page_html
+        assert ">Windows Setup.exe</a>" in page_html
+        assert "Recommended" in page_html
+        assert ">0 B<" not in page_html
+        assert setup_exe in downloads_html
+
+    guide_html = (live_dist / "guides" / "desktop-apps-first-launch" / "index.html").read_text(encoding="utf-8")
+    assert "Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe" in guide_html
+    assert "Setup.exe" in guide_html
