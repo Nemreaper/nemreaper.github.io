@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T20:25:54Z",
+  "generatedAt": "2026-12-26T22:12:11Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -14,12 +14,12 @@
       "shortName": "UI Swap",
       "accent": "#FF2E93",
       "themeClass": "theme-ui-swap",
-      "version": "12.1.34",
-      "tag": "v12.1.34",
+      "version": "12.1.35",
+      "tag": "v12.1.35",
       "publishedAt": "2026-12-26",
       "repoUrl": "https://github.com/Nemreaper/NemUISwap",
       "releaseUrl": "https://github.com/Nemreaper/NemUISwap/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemUISwap/releases/tag/v12.1.34",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemUISwap/releases/tag/v12.1.35",
       "issuesUrl": "https://github.com/Nemreaper/NemUISwap/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-ui-swap",
       "marketplaceUrl": null,
@@ -129,9 +129,9 @@
       "relatedGuide": "/guides/ui-swap-setup/",
       "assets": [
         {
-          "name": "NemUISwap-v12.1.34.zip",
-          "url": "https://github.com/Nemreaper/NemUISwap/releases/download/v12.1.34/NemUISwap-v12.1.34.zip",
-          "sizeBytes": 3003517
+          "name": "NemUISwap-v12.1.35.zip",
+          "url": "https://github.com/Nemreaper/NemUISwap/releases/download/v12.1.35/NemUISwap-v12.1.35.zip",
+          "sizeBytes": 3026076
         }
       ],
       "video": null
@@ -146,12 +146,12 @@
       "shortName": "Tank Alerts",
       "accent": "#2E8BFF",
       "themeClass": "theme-tank-alerts",
-      "version": "12.1.23",
-      "tag": "v12.1.23",
+      "version": "12.1.24",
+      "tag": "v12.1.24",
       "publishedAt": "2026-12-26",
       "repoUrl": "https://github.com/Nemreaper/NemTankAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/tag/v12.1.23",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemTankAlerts/releases/tag/v12.1.24",
       "issuesUrl": "https://github.com/Nemreaper/NemTankAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-tank-alerts",
       "marketplaceUrl": null,
@@ -250,9 +250,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemTankAlerts-v12.1.23.zip",
-          "url": "https://github.com/Nemreaper/NemTankAlerts/releases/download/v12.1.23/NemTankAlerts-v12.1.23.zip",
-          "sizeBytes": 14103141
+          "name": "NemTankAlerts-v12.1.24.zip",
+          "url": "https://github.com/Nemreaper/NemTankAlerts/releases/download/v12.1.24/NemTankAlerts-v12.1.24.zip",
+          "sizeBytes": 14120904
         }
       ],
       "video": null
@@ -267,12 +267,12 @@
       "shortName": "Healer Alerts",
       "accent": "#A3FF1E",
       "themeClass": "theme-healer-alerts",
-      "version": "12.1.32",
-      "tag": "v12.1.32",
+      "version": "12.1.33",
+      "tag": "v12.1.33",
       "publishedAt": "2026-12-26",
       "repoUrl": "https://github.com/Nemreaper/NemHealerAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/tag/v12.1.32",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemHealerAlerts/releases/tag/v12.1.33",
       "issuesUrl": "https://github.com/Nemreaper/NemHealerAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-healer-alerts",
       "marketplaceUrl": null,
@@ -366,9 +366,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemHealerAlerts-v12.1.32.zip",
-          "url": "https://github.com/Nemreaper/NemHealerAlerts/releases/download/v12.1.32/NemHealerAlerts-v12.1.32.zip",
-          "sizeBytes": 15265877
+          "name": "NemHealerAlerts-v12.1.33.zip",
+          "url": "https://github.com/Nemreaper/NemHealerAlerts/releases/download/v12.1.33/NemHealerAlerts-v12.1.33.zip",
+          "sizeBytes": 15283361
         }
       ],
       "video": null
@@ -383,12 +383,12 @@
       "shortName": "DPS Alerts",
       "accent": "#FF2E43",
       "themeClass": "theme-dps-alerts",
-      "version": "12.1.21",
-      "tag": "v12.1.21",
+      "version": "12.1.22",
+      "tag": "v12.1.22",
       "publishedAt": "2026-12-26",
       "repoUrl": "https://github.com/Nemreaper/NemDpsAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/tag/v12.1.21",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemDpsAlerts/releases/tag/v12.1.22",
       "issuesUrl": "https://github.com/Nemreaper/NemDpsAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-dps-alerts",
       "marketplaceUrl": null,
@@ -487,9 +487,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemDpsAlerts-v12.1.21.zip",
-          "url": "https://github.com/Nemreaper/NemDpsAlerts/releases/download/v12.1.21/NemDpsAlerts-v12.1.21.zip",
-          "sizeBytes": 30219193
+          "name": "NemDpsAlerts-v12.1.22.zip",
+          "url": "https://github.com/Nemreaper/NemDpsAlerts/releases/download/v12.1.22/NemDpsAlerts-v12.1.22.zip",
+          "sizeBytes": 30237874
         }
       ],
       "video": null
@@ -504,12 +504,12 @@
       "shortName": "Pet Alerts",
       "accent": "#B54CFF",
       "themeClass": "theme-pet-alerts",
-      "version": "12.1.28",
-      "tag": "v12.1.28",
+      "version": "12.1.29",
+      "tag": "v12.1.29",
       "publishedAt": "2026-12-26",
       "repoUrl": "https://github.com/Nemreaper/NemPetAlerts",
       "releaseUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/tag/v12.1.28",
+      "releaseTagUrl": "https://github.com/Nemreaper/NemPetAlerts/releases/tag/v12.1.29",
       "issuesUrl": "https://github.com/Nemreaper/NemPetAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-pet-alerts",
       "marketplaceUrl": null,
@@ -607,9 +607,9 @@
       "relatedGuide": "/guides/installing-nem-addons/",
       "assets": [
         {
-          "name": "NemPetAlerts-v12.1.28.zip",
-          "url": "https://github.com/Nemreaper/NemPetAlerts/releases/download/v12.1.28/NemPetAlerts-v12.1.28.zip",
-          "sizeBytes": 11297543
+          "name": "NemPetAlerts-v12.1.29.zip",
+          "url": "https://github.com/Nemreaper/NemPetAlerts/releases/download/v12.1.29/NemPetAlerts-v12.1.29.zip",
+          "sizeBytes": 11318609
         }
       ],
       "video": null
