@@ -1,0 +1,1339 @@
+{
+  "bundleVersion": "867c757e2c00",
+  "classes": [
+    {
+      "color": "#C69B6D",
+      "name": "Warrior",
+      "slug": "warrior",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "9890babbf3359c3fab8509dba64c8333faf75fbd5f8113cf42a09672df7509f8",
+              "crc32Hex": "77042b74",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 9,
+                "nonBarBinds": 8,
+                "slots": 72,
+                "totalMacros": 32
+              }
+            },
+            "pvp": {
+              "base64Sha256": "4cb7f5107f7327cd74c16251d679712855620409a181664262595b935ae91fb4",
+              "crc32Hex": "5be3a34e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 15,
+                "nonBarBinds": 14,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Arms",
+          "slug": "arms"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "9890babbf3359c3fab8509dba64c8333faf75fbd5f8113cf42a09672df7509f8",
+              "crc32Hex": "77042b74",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 9,
+                "nonBarBinds": 8,
+                "slots": 72,
+                "totalMacros": 32
+              }
+            },
+            "pvp": {
+              "base64Sha256": "4cb7f5107f7327cd74c16251d679712855620409a181664262595b935ae91fb4",
+              "crc32Hex": "5be3a34e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 15,
+                "nonBarBinds": 14,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Fury",
+          "slug": "fury"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "e35a80fbce828ae938b3c6ff7915bd0a9d71f465491674beb2817dfba2b20339",
+              "crc32Hex": "5b5b1807",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 9,
+                "nonBarBinds": 8,
+                "slots": 72,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "997cf71f72ac41d43f514b2a05d87f13e9212664f46befd63a760c90c3139ba3",
+              "crc32Hex": "573a9136",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 15,
+                "nonBarBinds": 14,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Protection",
+          "slug": "protection"
+        }
+      ]
+    },
+    {
+      "color": "#AAD372",
+      "name": "Hunter",
+      "slug": "hunter",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "327dbb8975fd93eb2e2a9ce66b481a1a3605a9a5f64b7b1b4b850fd6503ae7bb",
+              "crc32Hex": "5ee271c1",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 18,
+                "generalMacros": 8,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 26
+              }
+            },
+            "pvp": {
+              "base64Sha256": "d22fbbfc1faf7c9dda28a99fd6233a7b6b3806f34c0ce7f33cc7c1dc9c213c73",
+              "crc32Hex": "d7dc4acf",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 20,
+                "generalMacros": 14,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 34
+              }
+            }
+          },
+          "name": "Beast Mastery",
+          "slug": "beast-mastery"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "fe3cd76432d9034444b50a0805c2511033cf45d46cf9713522e27cd93be06158",
+              "crc32Hex": "6d75a96c",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 21,
+                "generalMacros": 8,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 29
+              }
+            },
+            "pvp": {
+              "base64Sha256": "b47a3402f6e32583cf19350430c4b850022a23668d57fb4e010ab2fb7344623f",
+              "crc32Hex": "b74c146c",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 22,
+                "generalMacros": 14,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 36
+              }
+            }
+          },
+          "name": "Marksmanship",
+          "slug": "marksmanship"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "13da948792dfe618ea075f02df235c8fdbae76a3e46db5d4ab0d6a3b2a594613",
+              "crc32Hex": "afd5b78f",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 20,
+                "generalMacros": 8,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 28
+              }
+            },
+            "pvp": {
+              "base64Sha256": "069918a0d9b0c5844dcebb89eb9824b89064bb4b5d85a8e6487a6af539ef6da6",
+              "crc32Hex": "af60c0b0",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 21,
+                "generalMacros": 14,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            }
+          },
+          "name": "Survival",
+          "slug": "survival"
+        }
+      ]
+    },
+    {
+      "color": "#3FC7EB",
+      "name": "Mage",
+      "slug": "mage",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "aec61d893abe0a14d43858171c075cdfd3db4a0e0209abf18b5a7036320af40f",
+              "crc32Hex": "f8727859",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            },
+            "pvp": {
+              "base64Sha256": "77d806aaf7d5c95d36fd475d767ab04a7ecd941f06dbc25e19b760c238c906f5",
+              "crc32Hex": "0a849980",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 41
+              }
+            }
+          },
+          "name": "Arcane",
+          "slug": "arcane"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "aec61d893abe0a14d43858171c075cdfd3db4a0e0209abf18b5a7036320af40f",
+              "crc32Hex": "f8727859",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            },
+            "pvp": {
+              "base64Sha256": "77d806aaf7d5c95d36fd475d767ab04a7ecd941f06dbc25e19b760c238c906f5",
+              "crc32Hex": "0a849980",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 41
+              }
+            }
+          },
+          "name": "Fire",
+          "slug": "fire"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "135e29c52ec583bda50ddfaccd4d51ff4e01c4bc269a30450ecfb6f6bc8b4139",
+              "crc32Hex": "f72f6d42",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 8,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            },
+            "pvp": {
+              "base64Sha256": "bfdb4020602a54070a6fec8f537a50f158bdec8b44adcff95c68084f5065cd50",
+              "crc32Hex": "1e4a9d2a",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 14,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 41
+              }
+            }
+          },
+          "name": "Frost",
+          "slug": "frost"
+        }
+      ]
+    },
+    {
+      "color": "#FFF468",
+      "name": "Rogue",
+      "slug": "rogue",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "f5aa645e140af4ca7559d4df9789a182bb4a49229eff65fe5823053508990411",
+              "crc32Hex": "77e5b15e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 8,
+                "nonBarBinds": 7,
+                "slots": 84,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "46dbf7f7c54aab8a8058c90beb5599de1ba0b7a49654371bf3cc6b7d741738ef",
+              "crc32Hex": "0ee3ca3e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 14,
+                "nonBarBinds": 13,
+                "slots": 84,
+                "totalMacros": 38
+              }
+            }
+          },
+          "name": "Assassination",
+          "slug": "assassination"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "72e55c6b9e746756336953356e5b8bea314bb61487e17fa211ab24503e9510ec",
+              "crc32Hex": "54d6fa85",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 8,
+                "nonBarBinds": 7,
+                "slots": 84,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "1c033729b6cddf4f743aae9a026233424911ae450e6ddc27cae3b8746e85f30d",
+              "crc32Hex": "4c3239d2",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 14,
+                "nonBarBinds": 13,
+                "slots": 84,
+                "totalMacros": 38
+              }
+            }
+          },
+          "name": "Outlaw",
+          "slug": "outlaw"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "1fdc73abfd5b8ef7e4b6952ea72bb276f2c622f9796e26e113547a3211a4a182",
+              "crc32Hex": "c53b1fac",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 8,
+                "nonBarBinds": 7,
+                "slots": 84,
+                "totalMacros": 31
+              }
+            },
+            "pvp": {
+              "base64Sha256": "be6155c3095046838d195501779b378ed8fc2b5961608dea7f9e9eef5181a25c",
+              "crc32Hex": "c4e47ab6",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 21,
+                "generalMacros": 14,
+                "nonBarBinds": 13,
+                "slots": 84,
+                "totalMacros": 35
+              }
+            }
+          },
+          "name": "Subtlety",
+          "slug": "subtlety"
+        }
+      ]
+    },
+    {
+      "color": "#9EB4D1",
+      "name": "Priest",
+      "slug": "priest",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "ab3686089790c17220ace2bf5fca3a088ef7d4f000846f02f6d4bdaeaff18fdf",
+              "crc32Hex": "0a1cc804",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 22,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 31
+              }
+            },
+            "pvp": {
+              "base64Sha256": "6d5e92451f96021a7ddee0c3dd2cd6a8f61fcb09cbac81659bc38c87637f5278",
+              "crc32Hex": "9321b2d5",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 38
+              }
+            }
+          },
+          "name": "Discipline",
+          "slug": "discipline"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "8685c77f8cd11b849a9f45368c1c12ee28aaca11a4a5b3ff2ac939f6760066c5",
+              "crc32Hex": "1cf881a1",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 22,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 31
+              }
+            },
+            "pvp": {
+              "base64Sha256": "b9224d97dd31683bbca2d30d27c55957f840954141b44c1bdb9868ceef71cbab",
+              "crc32Hex": "b442f820",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 22,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 37
+              }
+            }
+          },
+          "name": "Holy",
+          "slug": "holy"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "996aee1661a2b37cba5e2bd225c7884b3d4785206a30b330776c9ef15444c9c3",
+              "crc32Hex": "d8a7b1f2",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 9,
+                "nonBarBinds": 7,
+                "slots": 72,
+                "totalMacros": 32
+              }
+            },
+            "pvp": {
+              "base64Sha256": "575201b9ee0efe58e0e31a799090b635014800b080e687ba4f73ebbccfac8135",
+              "crc32Hex": "fa900ce7",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 15,
+                "nonBarBinds": 13,
+                "slots": 72,
+                "totalMacros": 40
+              }
+            }
+          },
+          "name": "Shadow",
+          "slug": "shadow"
+        }
+      ]
+    },
+    {
+      "color": "#8788EE",
+      "name": "Warlock",
+      "slug": "warlock",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "7fb474de22fdd6208da795c2fdf911ec42913be88b2a9b4b880a9b1f1f338bcf",
+              "crc32Hex": "14767bc9",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 7,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 30
+              }
+            },
+            "pvp": {
+              "base64Sha256": "ecbd4489e6339203be8b0e3d97e72858d71f933dbd45d9862fe147d87314f39c",
+              "crc32Hex": "4a39222a",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 13,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 37
+              }
+            }
+          },
+          "name": "Affliction",
+          "slug": "affliction"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "7fb474de22fdd6208da795c2fdf911ec42913be88b2a9b4b880a9b1f1f338bcf",
+              "crc32Hex": "14767bc9",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 7,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 30
+              }
+            },
+            "pvp": {
+              "base64Sha256": "ecbd4489e6339203be8b0e3d97e72858d71f933dbd45d9862fe147d87314f39c",
+              "crc32Hex": "4a39222a",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 13,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 37
+              }
+            }
+          },
+          "name": "Demonology",
+          "slug": "demonology"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "8b0ca8e7073de3adb54b338ed6f48716468dfa53f55a84135a4f67e68d047665",
+              "crc32Hex": "4303ecda",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 7,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 31
+              }
+            },
+            "pvp": {
+              "base64Sha256": "8ed988272fbef2c0e8c45517a9ecc2b87ed45c24b19cdc1d5f010148fccabca3",
+              "crc32Hex": "6b7357a9",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 13,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 38
+              }
+            }
+          },
+          "name": "Destruction",
+          "slug": "destruction"
+        }
+      ]
+    },
+    {
+      "color": "#F48CBA",
+      "name": "Paladin",
+      "slug": "paladin",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "d84bcb817831ad1e4494b6a5c6af9c3dfd8f261b9014ce4fa2336e2ac21f8312",
+              "crc32Hex": "c96bb49f",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 8,
+                "nonBarBinds": 9,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            },
+            "pvp": {
+              "base64Sha256": "c7c86aaeb234e465df4e4923ac93b0f81479972ae20ef109a9c53b8dfe9f7ca8",
+              "crc32Hex": "7a6e6a39",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 11,
+                "nonBarBinds": 15,
+                "slots": 72,
+                "totalMacros": 38
+              }
+            }
+          },
+          "name": "Holy",
+          "slug": "holy"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "73d8feacd47b9d6734a9dce619622893c767296a5d42c03020543bac8abba7e0",
+              "crc32Hex": "98869f39",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 8,
+                "nonBarBinds": 9,
+                "slots": 72,
+                "totalMacros": 32
+              }
+            },
+            "pvp": {
+              "base64Sha256": "2488b904a1cca6d91d1e57b6b258248c17861667496b8dbff4ccc4a8c1f41d9d",
+              "crc32Hex": "61feab62",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 14,
+                "nonBarBinds": 15,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Protection",
+          "slug": "protection"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "69fdb16cccb8f8e3fc7d46bd8a218a0608dcd1f00d0cfd05dda7624f833cb239",
+              "crc32Hex": "35fd1131",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 8,
+                "nonBarBinds": 9,
+                "slots": 72,
+                "totalMacros": 31
+              }
+            },
+            "pvp": {
+              "base64Sha256": "d5eefb4ee51ac6682af1b4b304e4fb11c590b21cc811c80f53d56414b06a0c69",
+              "crc32Hex": "d36ff98e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 14,
+                "nonBarBinds": 15,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Retribution",
+          "slug": "retribution"
+        }
+      ]
+    },
+    {
+      "color": "#C41E3A",
+      "name": "Death Knight",
+      "slug": "death-knight",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "cc7d6ce598725119dc777810f9332962f66be6426bc2898b1d042bf1d78ffcdb",
+              "crc32Hex": "8102096a",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 34
+              }
+            },
+            "pvp": {
+              "base64Sha256": "4ff90a2ae0a10a1cf89a5401ad5d55a64cf72088cf68ede5997746bf5b1033b9",
+              "crc32Hex": "4cb15808",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 41
+              }
+            }
+          },
+          "name": "Blood",
+          "slug": "blood"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "1e80febdd2cba7b3dbca6d5b06acfd575bbcbe89eb4506314e67554454c3cac6",
+              "crc32Hex": "271d5786",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 34
+              }
+            },
+            "pvp": {
+              "base64Sha256": "ee044eb8b5cbb195065ec8165c85072d62f02c7349008c68670ee9fa5fb5002b",
+              "crc32Hex": "0f280bdb",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Frost",
+          "slug": "frost"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "7650f25a591631d7f96c1924ccff585ccac2c7cd5ab263b9d1f55de52b765fea",
+              "crc32Hex": "c874bf9f",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 8,
+                "nonBarBinds": 16,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            },
+            "pvp": {
+              "base64Sha256": "3c711ea84fc536c5b902675a3a849bd949ad64e7a6768611eebffd28f4d759e5",
+              "crc32Hex": "eb309e35",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 14,
+                "nonBarBinds": 22,
+                "slots": 72,
+                "totalMacros": 41
+              }
+            }
+          },
+          "name": "Unholy",
+          "slug": "unholy"
+        }
+      ]
+    },
+    {
+      "color": "#A330C9",
+      "name": "Demon Hunter",
+      "slug": "demon-hunter",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "1c4a20add3f2e43ec310daa3989e39ef1eb480cebdfe6224f8c30d7c90f13038",
+              "crc32Hex": "ceff243a",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "f6795f6ce8c07a2ea26ffdf049c87b4cfad6e618f0dc0e773478f753b34c839d",
+              "crc32Hex": "78d49ab2",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Havoc",
+          "slug": "havoc"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "ca30d8547c7a946e4df0a0a81715c86c7a0fea9ff4d98f4a684fc917fdf97c9d",
+              "crc32Hex": "62679de1",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "4c8461691ac102cd5ef3b0685d01a07beb0fd3e4be8c34b46c9975cc2709f6d7",
+              "crc32Hex": "99e54dd6",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Vengeance",
+          "slug": "vengeance"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "e1c816b8adf2500eaeb35d2e4ed3a808384d42578fd7552eabea83a3f50e168c",
+              "crc32Hex": "dc1e22ce",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "1796e23740cf3873a951771d87cc0bce81165879a72994423e49cf56fa0cf570",
+              "crc32Hex": "de58f277",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 24,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Devourer",
+          "slug": "devourer"
+        }
+      ]
+    },
+    {
+      "color": "#FF7C0A",
+      "name": "Druid",
+      "slug": "druid",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "488a637230f936c3bffabf91c5b6df2b289cbebd51e8552ce076dfe4d2e15199",
+              "crc32Hex": "f4e98abb",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 120,
+                "totalMacros": 34
+              }
+            },
+            "pvp": {
+              "base64Sha256": "507757ec54c46624a3a5e639365b079b11d71990fa56fc54b1e26bc3c53ce552",
+              "crc32Hex": "60154dbc",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 120,
+                "totalMacros": 40
+              }
+            }
+          },
+          "name": "Balance",
+          "slug": "balance"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "e139149da1fe11b57041dd8128d9ba357aa88349285a9c254beb2ebf4ff3ce0b",
+              "crc32Hex": "dee53532",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 120,
+                "totalMacros": 34
+              }
+            },
+            "pvp": {
+              "base64Sha256": "1a90a85d72667c28692cbd7949f46597f1a96c3017c8e104897b810ea9a058b7",
+              "crc32Hex": "24965d43",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 120,
+                "totalMacros": 40
+              }
+            }
+          },
+          "name": "Feral",
+          "slug": "feral"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "4f03d34338eba91623afa62e6ceaa668bcf3b7d61188eae830c3a8eff1ad1cc0",
+              "crc32Hex": "7aae070b",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 120,
+                "totalMacros": 34
+              }
+            },
+            "pvp": {
+              "base64Sha256": "87bc6668af0f55980da9e68960cdfa3109d406b044e144cc94774a1dec4890a9",
+              "crc32Hex": "703e3d7e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 28,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 120,
+                "totalMacros": 42
+              }
+            }
+          },
+          "name": "Guardian",
+          "slug": "guardian"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "eab854d9791f8d17f74172366ace832666e1c2c555dddfc6d0a55b24f865e9e8",
+              "crc32Hex": "9e71a998",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 8,
+                "nonBarBinds": 6,
+                "slots": 120,
+                "totalMacros": 35
+              }
+            },
+            "pvp": {
+              "base64Sha256": "201dbe19b5806d8b5dfe3678b0d1033ca143eb4f04ae03b482a9cf04e64827f1",
+              "crc32Hex": "e7276a22",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 28,
+                "generalMacros": 14,
+                "nonBarBinds": 12,
+                "slots": 120,
+                "totalMacros": 42
+              }
+            }
+          },
+          "name": "Restoration",
+          "slug": "restoration"
+        }
+      ]
+    },
+    {
+      "color": "#33937F",
+      "name": "Evoker",
+      "slug": "evoker",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "317e35abe75954d59578405f7526a3b0f82ff5ff325fd521c2073a564aebef8c",
+              "crc32Hex": "b14052f4",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 36
+              }
+            },
+            "pvp": {
+              "base64Sha256": "ec63a7cf7dcb2f61c769a215d0acdbc0aeaf98a0addd22fd10e9b62d35bbc4ab",
+              "crc32Hex": "40f9fd4b",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 42
+              }
+            }
+          },
+          "name": "Devastation",
+          "slug": "devastation"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "a8d6f446dab49c073d0987badff717ded3c0b599e4ad6e4d366a4f41ae2d5245",
+              "crc32Hex": "809bf460",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 36
+              }
+            },
+            "pvp": {
+              "base64Sha256": "8ff99623bd5ddb03bf5efd0c799376e99890a9505e7cb57c07b253118583321a",
+              "crc32Hex": "132dab99",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 12,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 39
+              }
+            }
+          },
+          "name": "Preservation",
+          "slug": "preservation"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "faf785ef8ce32bf55cb3da5174b8af0a83c1df3b4c1ca030cf5e4f55a6af3ae3",
+              "crc32Hex": "ac81fde4",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 9,
+                "nonBarBinds": 8,
+                "slots": 72,
+                "totalMacros": 36
+              }
+            },
+            "pvp": {
+              "base64Sha256": "9c52ca142899cd9712c9f591e33995fd69932a79c8a09af2b891d0e738fd6143",
+              "crc32Hex": "56fec940",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 15,
+                "nonBarBinds": 14,
+                "slots": 72,
+                "totalMacros": 42
+              }
+            }
+          },
+          "name": "Augmentation",
+          "slug": "augmentation"
+        }
+      ]
+    },
+    {
+      "color": "#00FF98",
+      "name": "Monk",
+      "slug": "monk",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "9e7789c11de44ad4ca69eb64161e8348e832eac62880328751a31f9a6cdc30ed",
+              "crc32Hex": "a327db51",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 32
+              }
+            },
+            "pvp": {
+              "base64Sha256": "d60909cfb6944337a84f5340f5192c456af0b1718d585ca583f2b785a8a62234",
+              "crc32Hex": "5467829d",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 25,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 40
+              }
+            }
+          },
+          "name": "Brewmaster",
+          "slug": "brewmaster"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "bf50eac1404a55337bb295ee5a23d26bcf224b93bf5cf459054a3b720f4cc7b0",
+              "crc32Hex": "3061d655",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 22,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 31
+              }
+            },
+            "pvp": {
+              "base64Sha256": "be8fef7be0d39ea31c2ff546075e54a72e9caf5333355c0eae09f2b99f09b7f1",
+              "crc32Hex": "c6a07395",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 12,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 35
+              }
+            }
+          },
+          "name": "Mistweaver",
+          "slug": "mistweaver"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "62accfb853a6f1387057920029f2a2b8ac0f2ff01792715845ab984426fa3a1f",
+              "crc32Hex": "627c9f65",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 9,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 32
+              }
+            },
+            "pvp": {
+              "base64Sha256": "2976bd20aa4a1b06693cd1d558db325789ac6b89b7746f11defab4a7231f4324",
+              "crc32Hex": "79060cf7",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 23,
+                "generalMacros": 15,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 38
+              }
+            }
+          },
+          "name": "Windwalker",
+          "slug": "windwalker"
+        }
+      ]
+    },
+    {
+      "color": "#0070DD",
+      "name": "Shaman",
+      "slug": "shaman",
+      "specs": [
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "12240843ca64ad13688b1f1cce889463ad74add0817829a6b78a698a0b837d13",
+              "crc32Hex": "26a052fc",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 7,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "81b070f1c1a0cf87626c61ed49d884777a7c8c2ccd11a0b4a2ee2c0ebb3258cd",
+              "crc32Hex": "c3524daf",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 13,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 40
+              }
+            }
+          },
+          "name": "Elemental",
+          "slug": "elemental"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "6b428c1ff224ac766a450ab00c63194d5026374c1d5fd1ea348fb63a0a699389",
+              "crc32Hex": "6be467e1",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 7,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 34
+              }
+            },
+            "pvp": {
+              "base64Sha256": "59ed5ac4af994599e1a912ffc133e528ec37abc5fe592e5ca582b87c9b102729",
+              "crc32Hex": "ce05f570",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 28,
+                "generalMacros": 13,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 41
+              }
+            }
+          },
+          "name": "Enhancement",
+          "slug": "enhancement"
+        },
+        {
+          "modes": {
+            "pve": {
+              "base64Sha256": "b527f26ba461330666e03e32c4511ef4f2b001c7cc403a649166e5e6f31f630a",
+              "crc32Hex": "3adeca07",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 26,
+                "generalMacros": 7,
+                "nonBarBinds": 6,
+                "slots": 72,
+                "totalMacros": 33
+              }
+            },
+            "pvp": {
+              "base64Sha256": "b7b62f829c2b20446762d94fc306fb4bfe09cdf0071eae398c532abcbb562775",
+              "crc32Hex": "508c656e",
+              "kitCounts": {
+                "barBinds": 60,
+                "characterMacros": 27,
+                "generalMacros": 13,
+                "nonBarBinds": 12,
+                "slots": 72,
+                "totalMacros": 40
+              }
+            }
+          },
+          "name": "Restoration",
+          "slug": "restoration"
+        }
+      ]
+    }
+  ],
+  "contentHash": "279e1b53c345",
+  "dualShiftBaseSlots": [
+    {
+      "baseKey": "Z",
+      "command": "ACTIONBUTTON7",
+      "slot": 7
+    },
+    {
+      "baseKey": "X",
+      "command": "ACTIONBUTTON8",
+      "slot": 8
+    },
+    {
+      "baseKey": "BUTTON4",
+      "command": "MULTIACTIONBAR2BUTTON7",
+      "slot": 55
+    },
+    {
+      "baseKey": "BUTTON5",
+      "command": "MULTIACTIONBAR2BUTTON8",
+      "slot": 56
+    },
+    {
+      "baseKey": "MOUSEWHEELUP",
+      "command": "MULTIACTIONBAR1BUTTON7",
+      "slot": 67
+    },
+    {
+      "baseKey": "MOUSEWHEELDOWN",
+      "command": "MULTIACTIONBAR1BUTTON8",
+      "slot": 68
+    }
+  ],
+  "mirrorFormPagesClasses": [
+    "Druid"
+  ],
+  "schemaVersion": 1,
+  "sourceCommit": "867c757e2c007fb332b6acbb7002c22e88ebb705",
+  "wowVersion": "12.1.7",
+  "ySyOverflowClasses": [
+    "Shaman",
+    "Warlock"
+  ]
+}
