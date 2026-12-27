@@ -692,9 +692,11 @@ def test_keybinds_route_strict_csp_and_cache_busting(live_dist: Path) -> None:
     auditor.feed(kb_html)
     assert not auditor.violations, f"CSP HTML violations on /keybinds/: {auditor.violations}"
 
-    # Automated JS strict CSP & XSS audit
+    # Automated JS strict CSP & XSS audit (F7: includes document.write and setAttribute("style",...))
     forbidden_js_patterns = (
         (r"\.style\.", "JS .style. mutation"),
+        (r"""setAttribute\s*\(\s*['"]style['"]""", 'setAttribute("style", ...)'),
+        (r"\bdocument\.write\b", "document.write() sink"),
         (r"\binnerHTML\b", "innerHTML sink"),
         (r"\bouterHTML\b", "outerHTML sink"),
         (r"\binsertAdjacentHTML\b", "insertAdjacentHTML sink"),

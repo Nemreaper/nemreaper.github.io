@@ -176,14 +176,80 @@ test("Exact 960/960 Rev 3 preset matrix: 0 duplicates, 0 OS binds, 0 Check A fli
   const reaches = ["standard", "compact", "wide"];
   const shiftNumpadDigitRe = /^SHIFT-NUMPAD[0-9]$/;
 
-  // Verify exact Rev 3 hardware table key fixes
-  assert.equal(codec.HARDWARE_PRESETS.side2.MULTIACTIONBAR3BUTTON3, "ALT-X");
-  assert.equal(codec.HARDWARE_PRESETS.side2.MULTIACTIONBAR3BUTTON5, "ALT-4");
-  assert.equal(codec.HARDWARE_PRESETS.std2.MULTIACTIONBAR3BUTTON3, "ALT-X");
-  assert.equal(codec.HARDWARE_PRESETS.std2.MULTIACTIONBAR3BUTTON5, "ALT-4");
-  assert.equal(codec.HARDWARE_PRESETS.std2.MULTIACTIONBAR2BUTTON7, "BUTTON3");
-  assert.equal(codec.HARDWARE_PRESETS.std2.MULTIACTIONBAR2BUTTON8, "U");
-  for (const [cmd, key] of Object.entries(codec.HARDWARE_PRESETS.mmo_num)) {
+  // Hard-coded expected Rev 3 preset tables (F7: never self-compare codec output against itself)
+  const EXPECTED_REACH = {
+    standard: {},
+    compact: {
+      ACTIONBUTTON5: "ALT-S",
+      ACTIONBUTTON6: "ALT-D",
+      MULTIACTIONBAR1BUTTON5: "SHIFT-S",
+      MULTIACTIONBAR1BUTTON6: "SHIFT-SPACE",
+    },
+    wide: {
+      MULTIACTIONBAR4BUTTON2: "7",
+      MULTIACTIONBAR4BUTTON3: "8",
+      MULTIACTIONBAR4BUTTON8: "9",
+      MULTIACTIONBAR4BUTTON11: "0",
+    },
+  };
+  const EXPECTED_SIDE2 = {
+    MULTIACTIONBAR3BUTTON1: "ALT-Q",
+    MULTIACTIONBAR3BUTTON2: "ALT-E",
+    MULTIACTIONBAR3BUTTON3: "ALT-X",
+    MULTIACTIONBAR3BUTTON4: "ALT-F",
+    MULTIACTIONBAR3BUTTON5: "ALT-4",
+    MULTIACTIONBAR3BUTTON6: "ALT-V",
+    MULTIACTIONBAR3BUTTON7: "CTRL-Q",
+    MULTIACTIONBAR3BUTTON8: "CTRL-E",
+    MULTIACTIONBAR3BUTTON9: "CTRL-X",
+    MULTIACTIONBAR3BUTTON10: "UNBOUND",
+    MULTIACTIONBAR3BUTTON11: "UNBOUND",
+    MULTIACTIONBAR3BUTTON12: "UNBOUND",
+    TARGETARENA1: "ALT-F1",
+    TARGETARENA2: "ALT-F2",
+    TARGETARENA3: "ALT-F3",
+    FOCUSARENA1: "UNBOUND",
+    FOCUSARENA2: "UNBOUND",
+    FOCUSARENA3: "UNBOUND",
+  };
+  const EXPECTED_HW = {
+    mmo_f: {},
+    mmo_num: {
+      TARGETSELF: "NUMPAD1",
+      TARGETPARTYMEMBER1: "NUMPAD2",
+      TARGETPARTYMEMBER2: "NUMPAD3",
+      TARGETPET: "CTRL-NUMPAD1",
+      TARGETPARTYPET1: "CTRL-NUMPAD2",
+      TARGETPARTYPET2: "CTRL-NUMPAD3",
+      MULTIACTIONBAR3BUTTON1: "NUMPAD4",
+      MULTIACTIONBAR3BUTTON2: "NUMPAD5",
+      MULTIACTIONBAR3BUTTON3: "NUMPAD6",
+      MULTIACTIONBAR3BUTTON4: "CTRL-NUMPAD4",
+      MULTIACTIONBAR3BUTTON5: "CTRL-NUMPAD5",
+      MULTIACTIONBAR3BUTTON6: "CTRL-NUMPAD6",
+      TARGETARENA1: "NUMPAD7",
+      TARGETARENA2: "NUMPAD8",
+      TARGETARENA3: "NUMPAD9",
+      FOCUSARENA1: "CTRL-NUMPAD7",
+      FOCUSARENA2: "CTRL-NUMPAD8",
+      FOCUSARENA3: "CTRL-NUMPAD9",
+      MULTIACTIONBAR3BUTTON7: "NUMPAD0",
+      MULTIACTIONBAR3BUTTON8: "NUMPADMINUS",
+      MULTIACTIONBAR3BUTTON9: "NUMPADPLUS",
+      MULTIACTIONBAR3BUTTON10: "CTRL-" + "NUMPAD0",
+      MULTIACTIONBAR3BUTTON11: "SHIFT-NUMPADMINUS",
+      MULTIACTIONBAR3BUTTON12: "SHIFT-NUMPADPLUS",
+    },
+    side2: EXPECTED_SIDE2,
+    std2: {
+      ...EXPECTED_SIDE2,
+      MULTIACTIONBAR2BUTTON7: "BUTTON3",
+      MULTIACTIONBAR2BUTTON8: "U",
+    },
+  };
+  assert.deepEqual(codec.REACH_PRESETS, EXPECTED_REACH);
+  assert.deepEqual(codec.HARDWARE_PRESETS, EXPECTED_HW);
+  for (const [cmd, key] of Object.entries(EXPECTED_HW.mmo_num)) {
     assert.equal(
       shiftNumpadDigitRe.test(key),
       false,
@@ -231,9 +297,9 @@ test("Exact 960/960 Rev 3 preset matrix: 0 duplicates, 0 OS binds, 0 Check A fli
               );
             }
 
-            // Verify exact precedence: hardware > reach > base
-            const hwTable = codec.HARDWARE_PRESETS[hardware];
-            const reachTable = codec.REACH_PRESETS[reach];
+            // Verify exact precedence against hard-coded Rev 3 tables: hardware > reach > base
+            const hwTable = EXPECTED_HW[hardware];
+            const reachTable = EXPECTED_REACH[reach];
             for (const [cmd, expectedKey] of Object.entries(hwTable)) {
               if (cmd in built.effectiveBinds) {
                 assert.equal(built.effectiveBinds[cmd], expectedKey);
@@ -654,4 +720,114 @@ test("State & preset schema validation: 64 KiB cap, __proto__, required fields (
   );
   assert.deepEqual(clearedCommands, ["MULTIACTIONBAR3BUTTON1"]);
   assert.deepEqual(nextOverrides, { MULTIACTIONBAR4BUTTON1: "ALT-7" });
+});
+
+test("F1: Reject swaps involving omitted slots (46, 43, 121-126) and dangling macro references", () => {
+  const hunterPvp = getProfile("hunter", "marksmanship", "pvp");
+
+  // Slot 46 (zLeave) omitted by default on non-overflow class
+  const res46 = codec.buildAndValidateProfile(hunterPvp, CODES, {
+    includeZLeave: false,
+    spellSwaps: { "1": 46, "46": 1 },
+    classSlug: "hunter",
+    mode: "pvp",
+  });
+  assert.equal(res46.ok, false);
+  assert.ok(res46.errors.some((e) => e.includes("Cannot swap omitted slot")));
+
+  // Slot 43 (Trinket) omitted when includeTrinket=false
+  const res43 = codec.buildAndValidateProfile(hunterPvp, CODES, {
+    includeTrinket: false,
+    spellSwaps: { "1": 43, "43": 1 },
+    classSlug: "hunter",
+    mode: "pvp",
+  });
+  assert.equal(res43.ok, false);
+  assert.ok(res43.errors.some((e) => e.includes("Cannot swap omitted slot")));
+
+  // Slots 121-126 (Skyriding) omitted when includeSkyriding=false
+  const res121 = codec.buildAndValidateProfile(hunterPvp, CODES, {
+    includeSkyriding: false,
+    spellSwaps: { "1": 121, "121": 1 },
+    classSlug: "hunter",
+    mode: "pvp",
+  });
+  assert.equal(res121.ok, false);
+  assert.ok(res121.errors.some((e) => e.includes("Cannot swap omitted slot")));
+
+  // Pre-encode dangling macro-reference invariant
+  const brokenMacroProfile = structuredClone(hunterPvp);
+  brokenMacroProfile.slot[0] = { id: 1, type: 3, index: 999 };
+  const danglingRes = codec.buildAndValidateProfile(brokenMacroProfile, CODES, {
+    classSlug: "hunter",
+    mode: "pvp",
+  });
+  assert.equal(danglingRes.ok, false);
+  assert.ok(danglingRes.errors.some((e) => e.includes("missing macro ID 999")));
+});
+
+test("F5: Druid form-page swap after Bar 1 swap preserves valid permutation and swaps displayed spells", () => {
+  const druidPvp = getProfile("druid", "balance", "pvp");
+  const opts = { mirrorFormPages: true, classSlug: "druid", mode: "pvp" };
+
+  // Step 1: Swap Bar 1 slots 1 <-> 2
+  const afterBar1 = codec.computeNextSpellSwaps(druidPvp, {}, 1, 2, opts);
+  assert.deepEqual(afterBar1, { "1": 2, "2": 1 });
+
+  // Step 2: Swap Cat Form slots 73 <-> 74 (currently mirroring 2 and 1)
+  const afterForm = codec.computeNextSpellSwaps(druidPvp, afterBar1, 73, 74, opts);
+  const applied = codec.applySpellSwaps(druidPvp, afterForm, opts);
+  const sMap = new Map(applied.slots.map((s) => [s.id, s]));
+  // Bar 1 still has 1=orig(2), 2=orig(1)
+  assert.equal(sMap.get(1).index, druidPvp.slot.find((s) => s.id === 2).index);
+  assert.equal(sMap.get(2).index, druidPvp.slot.find((s) => s.id === 1).index);
+  // Cat Form 73 and 74 swapped back to 73=orig(73)=orig(1), 74=orig(74)=orig(2)!
+  assert.equal(sMap.get(73).index, druidPvp.slot.find((s) => s.id === 73).index);
+  assert.equal(sMap.get(74).index, druidPvp.slot.find((s) => s.id === 74).index);
+
+  // Must pass strict preset permutation validation (D5)
+  const preset = makeBasePreset({
+    activeClass: "druid",
+    activeSpec: "balance",
+    mode: "pvp",
+    spellSwaps: { "druid/balance/pvp": afterForm },
+  });
+  assert.equal(
+    codec.validatePreset(preset, { index: INDEX, codes: CODES, profile: druidPvp }).ok,
+    true
+  );
+});
+
+test("F6 + F7: validatePreset rejects absent profile slots and Mage 66 -> 1 Check A flip", () => {
+  // F6: Warrior has no slot 80; swap cycle referencing absent slot 80 must be rejected
+  const warriorPvp = getProfile("warrior", "arms", "pvp");
+  const absentSlotPreset = makeBasePreset({
+    activeClass: "warrior",
+    activeSpec: "arms",
+    mode: "pvp",
+    spellSwaps: { "warrior/arms/pvp": { "1": 80, "80": 1 } },
+  });
+  const absentRes = codec.validatePreset(absentSlotPreset, {
+    index: INDEX,
+    codes: CODES,
+    profile: warriorPvp,
+  });
+  assert.equal(absentRes.ok, false);
+  assert.ok(absentRes.errors.some((e) => e.includes("absent from profile")));
+
+  // F7: Mage slot 66 -> 1 Check A flip rejected directly through validatePreset
+  const magePvp = getProfile("mage", "arcane", "pvp");
+  const mageBadPreset = makeBasePreset({
+    activeClass: "mage",
+    activeSpec: "arcane",
+    mode: "pvp",
+    spellSwaps: { "mage/arcane/pvp": { "1": 66, "66": 1 } },
+  });
+  const mageRes = codec.validatePreset(mageBadPreset, {
+    index: INDEX,
+    codes: CODES,
+    profile: magePvp,
+  });
+  assert.equal(mageRes.ok, false);
+  assert.ok(mageRes.errors.some((e) => e.includes("Check A macro-modifier flip")));
 });

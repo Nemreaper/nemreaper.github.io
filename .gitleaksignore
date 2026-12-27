@@ -1,0 +1,2 @@
+# Verified false positive: WoW keybind test string "CTRL-NUMPAD0" (not a secret)
+3684ccc27d94235b15d206c6fe09e5296768a4d1:tests/test_keybind_codec.mjs:generic-api-key:496

@@ -265,11 +265,7 @@
     OSRight: true,
   });
 
-  var FORBIDDEN_OBJECT_KEYS = Object.freeze({
-    __proto__: true,
-    constructor: true,
-    prototype: true,
-  });
+  var FORBIDDEN_OBJECT_KEY_SET = new Set(["__proto__", "constructor", "prototype"]);
 
   var PRESET_REQUIRED_KEYS = Object.freeze([
     "schema",
@@ -1040,6 +1036,69 @@
     );
   }
 
+  function isOmittedSlotId(slotId, opts) {
+    var o = opts || {};
+    var includeZLeave = o.includeZLeave === true;
+    var includeSkyriding = o.includeSkyriding !== false;
+    var includeTrinket = o.includeTrinket !== false;
+    var isYSyOverflow = o.isYSyOverflow === true;
+    if (!includeZLeave && !isYSyOverflow && slotId === 46) return true;
+    if (!includeTrinket && slotId === 43) return true;
+    if (!includeSkyriding && slotId >= 121 && slotId <= 126) return true;
+    return false;
+  }
+
+  function computeNextSpellSwaps(profile, currentSwaps, slotA, slotB, options) {
+    var opts = options || {};
+    var next = Object.assign({}, currentSwaps && typeof currentSwaps === "object" ? currentSwaps : {});
+
+    // Materialize mirrored Druid form-page cycles before swapping a form-page slot (F5)
+    if (opts.mirrorFormPages === true) {
+      var pages = [];
+      if (slotA >= 73 && slotA <= 120) pages.push(Math.floor((slotA - 73) / 12) * 12 + 73);
+      if (slotB >= 73 && slotB <= 120) {
+        var pb = Math.floor((slotB - 73) / 12) * 12 + 73;
+        if (pages.indexOf(pb) === -1) pages.push(pb);
+      }
+      for (var pi = 0; pi < pages.length; pi++) {
+        var pageStart = pages[pi];
+        for (var k = 1; k <= 12; k++) {
+          var baseKey = String(k);
+          var pageSlot = pageStart + k - 1;
+          var pageKey = String(pageSlot);
+          if (
+            Object.prototype.hasOwnProperty.call(next, baseKey) &&
+            !Object.prototype.hasOwnProperty.call(next, pageKey)
+          ) {
+            var baseSrc = Number(next[baseKey]);
+            if (baseSrc >= 1 && baseSrc <= 12) {
+              next[pageKey] = pageStart + baseSrc - 1;
+            }
+          }
+        }
+      }
+    }
+
+    var keyA = String(slotA);
+    var keyB = String(slotB);
+    var srcA = Object.prototype.hasOwnProperty.call(next, keyA) ? Number(next[keyA]) : slotA;
+    var srcB = Object.prototype.hasOwnProperty.call(next, keyB) ? Number(next[keyB]) : slotB;
+
+    next[keyA] = srcB;
+    next[keyB] = srcA;
+
+    // Prune identity entries ONLY when they are not explicitly overriding a Bar 1 mirror
+    var isMirroredFormSlot = function (sid) {
+      if (opts.mirrorFormPages !== true || sid < 73 || sid > 120) return false;
+      var bId = ((sid - 73) % 12) + 1;
+      return Object.prototype.hasOwnProperty.call(next, String(bId));
+    };
+    if (next[keyA] === slotA && !isMirroredFormSlot(slotA)) delete next[keyA];
+    if (next[keyB] === slotB && !isMirroredFormSlot(slotB)) delete next[keyB];
+
+    return next;
+  }
+
   function applySpellSwaps(profile, spellSwaps, options) {
     var opts = options || {};
     var swaps = spellSwaps && typeof spellSwaps === "object" ? spellSwaps : {};
@@ -1463,11 +1522,33 @@
       }
     }
 
-    // 4. Assemble slots (with swaps + toggles)
+    // 4. Validate spellSwaps against profile existence (F6) and omitted slots (F1)
+    var profileSlotIds = new Set();
+    var origSlots = Array.isArray(profile.slot) ? profile.slot : [];
+    for (var ps = 0; ps < origSlots.length; ps++) {
+      profileSlotIds.add(origSlots[ps].id);
+    }
+    var swapKeys = Object.keys(spellSwaps);
+    for (var sk = 0; sk < swapKeys.length; sk++) {
+      var destId = Number(swapKeys[sk]);
+      var srcId = Number(spellSwaps[swapKeys[sk]]);
+      if (!profileSlotIds.has(destId) || !profileSlotIds.has(srcId)) {
+        errors.push(
+          "spellSwaps references slot ID absent from profile: " + destId + " -> " + srcId
+        );
+      }
+      if (isOmittedSlotId(destId, opts) || isOmittedSlotId(srcId, opts)) {
+        errors.push(
+          "Cannot swap omitted slot (" + destId + " <-> " + srcId + "): enable the slot toggle first"
+        );
+      }
+    }
+
+    // 5. Assemble slots (with swaps + toggles)
     var swapped = applySpellSwaps(profile, spellSwaps, opts);
     var zLeaveMacroId = null;
     if (!includeZLeave && !isYSyOverflow) {
-      var origSlot46 = (profile.slot || []).find(function (s) {
+      var origSlot46 = origSlots.find(function (s) {
         return s.id === 46;
       });
       if (origSlot46 && origSlot46.type === 3) {
@@ -1481,9 +1562,7 @@
     var finalSlots = [];
     for (var si = 0; si < swapped.slots.length; si++) {
       var sl = swapped.slots[si];
-      if (!includeZLeave && !isYSyOverflow && sl.id === 46) continue;
-      if (!includeSkyriding && sl.id >= 121 && sl.id <= 126) continue;
-      if (!includeTrinket && sl.id === 43) continue;
+      if (isOmittedSlotId(sl.id, opts)) continue;
       finalSlots.push(sl);
     }
 
@@ -1554,6 +1633,22 @@
 
     if (charMacroCount > MAX_CHARACTER_MACROS) {
       errors.push("Character macro count exceeds 30: " + charMacroCount);
+    }
+
+    // Pre-encode invariant (F1): every exported macro slot must reference an exported macro ID
+    var exportedMacroIds = new Set();
+    for (var em = 0; em < finalMacros.length; em++) {
+      exportedMacroIds.add(finalMacros[em].id);
+    }
+    for (var fs = 0; fs < finalSlots.length; fs++) {
+      if (finalSlots[fs].type === 3 && !exportedMacroIds.has(finalSlots[fs].index)) {
+        errors.push(
+          "Slot " +
+            finalSlots[fs].id +
+            " references omitted or missing macro ID " +
+            finalSlots[fs].index
+        );
+      }
     }
 
     var msg = {
@@ -1658,9 +1753,9 @@
 
   function hasForbiddenKeys(obj) {
     if (!obj || typeof obj !== "object") return false;
-    var keys = Object.keys(obj);
+    var keys = Object.getOwnPropertyNames(obj);
     for (var i = 0; i < keys.length; i++) {
-      if (Object.prototype.hasOwnProperty.call(FORBIDDEN_OBJECT_KEYS, keys[i])) {
+      if (FORBIDDEN_OBJECT_KEY_SET.has(keys[i])) {
         return keys[i];
       }
     }
@@ -2060,6 +2155,8 @@
     slotIdToCommand: slotIdToCommand,
     extractBaseBinds: extractBaseBinds,
     resolveEffectiveBinds: resolveEffectiveBinds,
+    isOmittedSlotId: isOmittedSlotId,
+    computeNextSpellSwaps: computeNextSpellSwaps,
     applySpellSwaps: applySpellSwaps,
     parseMacroModConditionals: parseMacroModConditionals,
     evaluateMacroModifierImpact: evaluateMacroModifierImpact,

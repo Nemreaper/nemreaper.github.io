@@ -550,12 +550,28 @@
     }
   }
 
+  function isSlotOmitted(slotId) {
+    var doc = getActiveClassDoc();
+    return codec.isOmittedSlotId(slotId, {
+      includeZLeave: state.includeZLeave,
+      includeSkyriding: state.includeSkyriding,
+      includeTrinket: state.includeTrinket,
+      isYSyOverflow: Boolean(doc && doc.ySyOverflow),
+    });
+  }
+
   function handleSlotClick(slotId, command) {
     stopCapture();
     if (state.swapSourceSlotId !== null) {
       if (state.swapSourceSlotId === slotId) {
         state.swapSourceSlotId = null;
         showToast("Spell swap cancelled.");
+        renderAll();
+        return;
+      }
+      if (isSlotOmitted(slotId)) {
+        state.swapSourceSlotId = null;
+        showToast("Cannot swap with an omitted slot (enable its toggle first).");
         renderAll();
         return;
       }
@@ -569,31 +585,31 @@
   function attemptSpellSwap(slotA, slotB) {
     var profile = getActiveProfile();
     if (!profile) return;
+    if (isSlotOmitted(slotA) || isSlotOmitted(slotB)) {
+      state.swapSourceSlotId = null;
+      showToast("Cannot swap omitted slots (enable the slot toggle first).");
+      renderAll();
+      return;
+    }
+
     var scopeKey = getScopeKey();
-    var currentSwaps = Object.assign({}, state.spellSwaps[scopeKey] || {});
-
-    var srcA = Object.prototype.hasOwnProperty.call(currentSwaps, String(slotA))
-      ? currentSwaps[String(slotA)]
-      : slotA;
-    var srcB = Object.prototype.hasOwnProperty.call(currentSwaps, String(slotB))
-      ? currentSwaps[String(slotB)]
-      : slotB;
-
-    currentSwaps[String(slotA)] = srcB;
-    currentSwaps[String(slotB)] = srcA;
-
-    // Prune identity entries so map stays minimal & valid permutation
-    if (currentSwaps[String(slotA)] === slotA) delete currentSwaps[String(slotA)];
-    if (currentSwaps[String(slotB)] === slotB) delete currentSwaps[String(slotB)];
+    var prevSwaps = state.spellSwaps[scopeKey] || {};
+    var curOpts = getBuildOptions();
+    var beforeBuilt = codec.buildAndValidateProfile(profile, codesDoc, curOpts);
+    var currentSwaps = codec.computeNextSpellSwaps(profile, prevSwaps, slotA, slotB, curOpts);
 
     var testOpts = getBuildOptions();
     testOpts.spellSwaps = currentSwaps;
-    var built = codec.buildAndValidateProfile(profile, codesDoc, testOpts);
+    var afterBuilt = codec.buildAndValidateProfile(profile, codesDoc, testOpts);
     state.swapSourceSlotId = null;
 
-    if (!built.ok) {
-      showToast("Swap blocked: " + built.errors[0]);
-      renderAlertBanner(built.errors);
+    var isUndo = Object.keys(currentSwaps).length < Object.keys(prevSwaps).length;
+    var beforeSet = new Set(beforeBuilt.errors);
+    var newErrors = afterBuilt.errors.filter(function (err) { return !beforeSet.has(err); });
+
+    if (!isUndo && newErrors.length > 0) {
+      showToast("Swap blocked: " + newErrors[0]);
+      renderAlertBanner(newErrors);
       renderAll();
       return;
     }
@@ -603,6 +619,7 @@
     } else {
       state.spellSwaps[scopeKey] = currentSwaps;
     }
+    renderAlertBanner(afterBuilt.ok ? [] : afterBuilt.errors);
     showToast("Swapped slots " + slotA + " and " + slotB + " for " + scopeKey + ".");
     renderAll();
   }
@@ -618,17 +635,24 @@
       nextOverrides[command] = newKey;
     }
 
+    var beforeBuilt = codec.buildAndValidateProfile(profile, codesDoc, getBuildOptions());
     var testOpts = getBuildOptions();
     testOpts.keyOverrides = nextOverrides;
-    var built = codec.buildAndValidateProfile(profile, codesDoc, testOpts);
-    if (!built.ok) {
-      showToast("Bind rejected: " + built.errors[0]);
-      renderAlertBanner(built.errors);
-      return;
+    var afterBuilt = codec.buildAndValidateProfile(profile, codesDoc, testOpts);
+
+    // Always allow Reset Key (null) and Omit Bind ("UNBOUND") so multi-conflict deadlocks cannot happen (F4)
+    if (newKey !== null && newKey !== "UNBOUND") {
+      var beforeSet = new Set(beforeBuilt.errors);
+      var newErrors = afterBuilt.errors.filter(function (err) { return !beforeSet.has(err); });
+      if (newErrors.length > 0) {
+        showToast("Bind rejected: " + newErrors[0]);
+        renderAlertBanner(newErrors);
+        return;
+      }
     }
 
     state.keyOverrides = nextOverrides;
-    renderAlertBanner([]);
+    renderAlertBanner(afterBuilt.ok ? [] : afterBuilt.errors);
     showToast(
       newKey === null
         ? "Reset " + command + " to preset default."
@@ -639,7 +663,38 @@
     renderAll();
   }
 
-  // --- Key Capture (normalizeInputEvent) ---
+  // --- Key Capture (normalizeInputEvent + F3 Mouse Button 4/5 navigation guard) ---
+
+  var pendingMouseSuppressBtn = null;
+  var pendingMouseSuppressTimer = null;
+
+  function clearMouseNavSuppression() {
+    if (pendingMouseSuppressTimer) {
+      clearTimeout(pendingMouseSuppressTimer);
+      pendingMouseSuppressTimer = null;
+    }
+    pendingMouseSuppressBtn = null;
+    window.removeEventListener("mouseup", onSuppressMouseNav, true);
+    window.removeEventListener("auxclick", onSuppressMouseNav, true);
+  }
+
+  function onSuppressMouseNav(ev) {
+    if (ev.button !== 3 && ev.button !== 4) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.type === "mouseup" && (pendingMouseSuppressBtn === null || ev.button === pendingMouseSuppressBtn)) {
+      // Keep auxclick suppressed for this tick, then clean up
+      setTimeout(clearMouseNavSuppression, 50);
+    }
+  }
+
+  function armMouseNavSuppression(buttonNum) {
+    clearMouseNavSuppression();
+    pendingMouseSuppressBtn = buttonNum;
+    window.addEventListener("mouseup", onSuppressMouseNav, true);
+    window.addEventListener("auxclick", onSuppressMouseNav, true);
+    pendingMouseSuppressTimer = setTimeout(clearMouseNavSuppression, 1500);
+  }
 
   function onCaptureKey(ev) {
     if (!state.capturing) return;
@@ -658,6 +713,11 @@
 
   function onCaptureMouseOrWheel(ev) {
     if (!state.capturing) return;
+    if (ev.type === "mousedown" && (ev.button === 3 || ev.button === 4)) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      armMouseNavSuppression(ev.button);
+    }
     var norm = codec.normalizeInputEvent(ev);
     if (norm === null) return;
     ev.preventDefault();
@@ -751,9 +811,14 @@
         macroWrap.hidden = true;
         macroBody.textContent = "";
       }
-      swapBtn.disabled = false;
-      swapBtn.setAttribute("aria-pressed", state.swapSourceSlotId !== null ? "true" : "false");
-      swapBtn.textContent = state.swapSourceSlotId !== null ? "Click Target Slot (Cancel)" : "Swap Two Spells";
+      var omitted = isSlotOmitted(sid);
+      swapBtn.disabled = omitted;
+      swapBtn.setAttribute("aria-pressed", !omitted && state.swapSourceSlotId !== null ? "true" : "false");
+      swapBtn.textContent = omitted
+        ? "Swap Disabled (Omitted)"
+        : state.swapSourceSlotId !== null
+          ? "Click Target Slot (Cancel)"
+          : "Swap Two Spells";
     } else {
       var nmeta = (profile.nonBarMeta && profile.nonBarMeta[cmd]) || {};
       titleEl.textContent = nmeta.label || cmd;
@@ -832,7 +897,7 @@
     sel.value = state.compareClass + "/" + state.compareSpec;
   }
 
-  function renderMatrix(activeProfile, effectiveBinds) {
+  function renderMatrix(activeProfile, swapped, effectiveBinds) {
     populateCompareSelect();
     var compareProfile = getCompareProfile();
     var tbody = document.getElementById("kbMatrixBody");
@@ -848,16 +913,18 @@
     document.getElementById("kbMatrixCompareCol").textContent =
       (cmpCls ? cmpCls.name : state.compareClass) + " " + (cmpSpec ? cmpSpec.name : state.compareSpec) + " (" + state.mode.toUpperCase() + ")";
 
-    // Group bar slots 1..72 by zone
+    // Group bar slots 1..72 by zone (reading swapped.slotOrigins per F2)
     var zoneGroups = new Map();
     for (var sid = 1; sid <= 72; sid++) {
       if (sid >= 13 && sid <= 24) continue;
-      var meta = activeProfile.slotMeta[String(sid)];
-      if (!meta) continue;
-      if (state.onlyDiffs && !meta.modeDiff) continue;
-      var z = meta.zone || "Other";
+      var slotMeta = activeProfile.slotMeta[String(sid)];
+      if (!slotMeta) continue;
+      var originId = swapped && swapped.slotOrigins ? (swapped.slotOrigins.get(sid) || sid) : sid;
+      var displayMeta = activeProfile.slotMeta[String(originId)] || slotMeta;
+      if (state.onlyDiffs && !displayMeta.modeDiff) continue;
+      var z = slotMeta.zone || "Other";
       if (!zoneGroups.has(z)) zoneGroups.set(z, []);
-      zoneGroups.get(z).push({ sid: sid, meta: meta });
+      zoneGroups.get(z).push({ sid: sid, slotMeta: slotMeta, displayMeta: displayMeta });
     }
 
     zoneGroups.forEach(function (items, zoneName) {
@@ -869,13 +936,19 @@
 
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        var cmd = it.meta.command;
-        var key = Object.prototype.hasOwnProperty.call(effectiveBinds, cmd) ? effectiveBinds[cmd] : "UNBOUND";
+        var cmd = it.slotMeta.command;
+        var omitted = isSlotOmitted(it.sid);
+        var key = omitted
+          ? "OMITTED"
+          : Object.prototype.hasOwnProperty.call(effectiveBinds, cmd)
+            ? effectiveBinds[cmd]
+            : "UNBOUND";
         var cmpMeta = compareProfile && compareProfile.slotMeta[String(it.sid)];
-        var tr = el("tr", it.meta.modeDiff ? "kb-matrix-diff" : "");
-        tr.appendChild(el("td", "", it.meta.bucket || it.meta.category || "Slot " + it.sid));
+        var tr = el("tr", it.displayMeta.modeDiff ? "kb-matrix-diff" : "");
+        tr.appendChild(el("td", "", it.slotMeta.bucket || it.slotMeta.category || "Slot " + it.sid));
         tr.appendChild(el("td", "mono", key === "UNBOUND" ? "OMITTED" : key));
-        tr.appendChild(el("td", "", it.meta.spellName || "—"));
+        var activeName = it.displayMeta.spellName || "—";
+        tr.appendChild(el("td", "", omitted ? activeName + " [OMITTED — cleared in game]" : activeName));
         tr.appendChild(el("td", "", cmpMeta ? cmpMeta.spellName || "—" : "Loading..."));
         tbody.appendChild(tr);
       }
@@ -978,10 +1051,10 @@
         renderNonBarBinds(profile, built.effectiveBinds);
         renderInspector(profile, swapped, built.effectiveBinds, built);
       } else {
-        renderMatrix(profile, built.effectiveBinds);
+        renderMatrix(profile, swapped, built.effectiveBinds);
       }
     } else if (state.step === 3) {
-      renderStep3(classDoc, profile, built, opts);
+      renderStep3(classDoc, profile, swapped, built, opts);
     }
   }
 
@@ -1052,7 +1125,7 @@
     if (backdrop) backdrop.hidden = true;
   }
 
-  function openCheatSheetModal(classDoc, profile, effectiveBinds) {
+  function openCheatSheetModal(classDoc, profile, swapped, effectiveBinds) {
     var spMeta = classDoc.specs[state.activeSpec];
     var title =
       classDoc.name +
@@ -1082,18 +1155,43 @@
       var tbody = el("tbody");
       for (var sid = 1; sid <= 72; sid++) {
         if (sid >= 13 && sid <= 24) continue;
-        var meta = profile.slotMeta[String(sid)];
-        if (!meta) continue;
-        var key = Object.prototype.hasOwnProperty.call(effectiveBinds, meta.command)
-          ? effectiveBinds[meta.command]
-          : "UNBOUND";
+        var slotMeta = profile.slotMeta[String(sid)];
+        if (!slotMeta) continue;
+        var originId = swapped && swapped.slotOrigins ? (swapped.slotOrigins.get(sid) || sid) : sid;
+        var displayMeta = profile.slotMeta[String(originId)] || slotMeta;
+        var omitted = isSlotOmitted(sid);
+        var key = omitted
+          ? "OMITTED"
+          : Object.prototype.hasOwnProperty.call(effectiveBinds, slotMeta.command)
+            ? effectiveBinds[slotMeta.command]
+            : "UNBOUND";
         var tr = el("tr");
-        tr.appendChild(el("td", "", meta.zone || "Other"));
+        tr.setAttribute("data-cheat-slot", String(sid));
+        tr.appendChild(el("td", "", slotMeta.zone || "Other"));
         tr.appendChild(el("td", "mono", key === "UNBOUND" ? "OMITTED" : key));
-        tr.appendChild(el("td", "", meta.bucket || meta.category || ""));
-        tr.appendChild(el("td", "", meta.spellName || "—"));
+        tr.appendChild(el("td", "", slotMeta.bucket || slotMeta.category || ""));
+        var spellLabel = displayMeta.spellName || "—";
+        tr.appendChild(el("td", "", omitted ? spellLabel + " [OMITTED — cleared in game]" : spellLabel));
         tbody.appendChild(tr);
       }
+
+      // Include Dynamic Non-Bar Binds in Printable Cheat Sheet (F2)
+      var nonBarCmds = Object.keys(profile.nonBarMeta || {});
+      for (var nb = 0; nb < nonBarCmds.length; nb++) {
+        var cmd = nonBarCmds[nb];
+        var nbMeta = profile.nonBarMeta[cmd];
+        var nbKey = Object.prototype.hasOwnProperty.call(effectiveBinds, cmd)
+          ? effectiveBinds[cmd]
+          : "UNBOUND";
+        var ntr = el("tr");
+        ntr.setAttribute("data-cheat-nonbar", cmd);
+        ntr.appendChild(el("td", "", nbMeta.zone || "Non-Bar Binds"));
+        ntr.appendChild(el("td", "mono", nbKey === "UNBOUND" ? "OMITTED" : nbKey));
+        ntr.appendChild(el("td", "", nbMeta.bucket || "Non-Bar"));
+        ntr.appendChild(el("td", "", nbMeta.label || cmd));
+        tbody.appendChild(ntr);
+      }
+
       table.appendChild(tbody);
       bodyEl.appendChild(table);
     });
@@ -1164,7 +1262,7 @@
     });
   }
 
-  function renderStep3(classDoc, profile, built, opts) {
+  function renderStep3(classDoc, profile, swapped, built, opts) {
     var mount = document.getElementById("kbStep3Mount");
     clearChildren(mount);
 
@@ -1210,6 +1308,8 @@
     addStat(String(built.message.macro.length), "Macros");
     leftPlate.appendChild(statRow);
 
+    var actions = el("div", "kb-export-actions");
+
     if (!built.ok || encodeErr) {
       var errDiv = el("div", "kb-safety-err");
       errDiv.id = "kbExportError";
@@ -1223,7 +1323,6 @@
       area.value = encoded.text;
       leftPlate.appendChild(area);
 
-      var actions = el("div", "kb-export-actions");
       var copyBtn = el("button", "btn btn-primary btn-sm", "Copy Import String");
       copyBtn.id = "kbCopyImportBtn";
       copyBtn.type = "button";
@@ -1240,32 +1339,33 @@
         downloadMyslotTxt(encoded.text, fname);
       });
       actions.appendChild(dlBtn);
-
-      var cheatBtn = el("button", "btn btn-sm", "Printable Cheat Sheet");
-      cheatBtn.id = "kbCheatSheetBtn";
-      cheatBtn.type = "button";
-      cheatBtn.addEventListener("click", function () {
-        openCheatSheetModal(classDoc, profile, built.effectiveBinds);
-      });
-      actions.appendChild(cheatBtn);
-
-      var copyPresetBtn = el("button", "btn btn-ghost btn-sm", "Copy JSON Preset");
-      copyPresetBtn.id = "kbCopyPresetBtn";
-      copyPresetBtn.type = "button";
-      copyPresetBtn.addEventListener("click", function () {
-        var presetJson = JSON.stringify(buildPortablePreset(), null, 2);
-        copyTextToClipboard(presetJson, null, "Copied nem-keybind-preset-v1 JSON.");
-      });
-      actions.appendChild(copyPresetBtn);
-
-      var importPresetBtn = el("button", "btn btn-ghost btn-sm", "Import JSON Preset");
-      importPresetBtn.id = "kbImportPresetBtn";
-      importPresetBtn.type = "button";
-      importPresetBtn.addEventListener("click", openImportPresetModal);
-      actions.appendChild(importPresetBtn);
-
-      leftPlate.appendChild(actions);
     }
+
+    // Always keep Cheat Sheet & JSON Preset buttons accessible even when export is blocked (F4)
+    var cheatBtn = el("button", "btn btn-sm", "Printable Cheat Sheet");
+    cheatBtn.id = "kbCheatSheetBtn";
+    cheatBtn.type = "button";
+    cheatBtn.addEventListener("click", function () {
+      openCheatSheetModal(classDoc, profile, swapped, built.effectiveBinds);
+    });
+    actions.appendChild(cheatBtn);
+
+    var copyPresetBtn = el("button", "btn btn-ghost btn-sm", "Copy JSON Preset");
+    copyPresetBtn.id = "kbCopyPresetBtn";
+    copyPresetBtn.type = "button";
+    copyPresetBtn.addEventListener("click", function () {
+      var presetJson = JSON.stringify(buildPortablePreset(), null, 2);
+      copyTextToClipboard(presetJson, null, "Copied nem-keybind-preset-v1 JSON.");
+    });
+    actions.appendChild(copyPresetBtn);
+
+    var importPresetBtn = el("button", "btn btn-ghost btn-sm", "Import JSON Preset");
+    importPresetBtn.id = "kbImportPresetBtn";
+    importPresetBtn.type = "button";
+    importPresetBtn.addEventListener("click", openImportPresetModal);
+    actions.appendChild(importPresetBtn);
+
+    leftPlate.appendChild(actions);
 
     // Right column: Honest Backup-First /myslot Checklist (KB-F2)
     var rightPlate = el("div", "kb-plate");
