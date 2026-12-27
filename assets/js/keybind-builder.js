@@ -964,6 +964,7 @@
     renderStateStrip(built);
     renderStep1();
     renderToggles(classDoc);
+    saveState();
 
     if (state.step === 2) {
       if (state.view === "hud") {
@@ -979,6 +980,400 @@
       } else {
         renderMatrix(profile, built.effectiveBinds);
       }
+    } else if (state.step === 3) {
+      renderStep3(classDoc, profile, built, opts);
+    }
+  }
+
+  // --- Step 3 Export, Checklist, Printable Cheat Sheet & JSON Preset ---
+
+  function buildPortablePreset() {
+    return {
+      schema: codec.PRESET_SCHEMA,
+      activeClass: state.activeClass,
+      activeSpec: state.activeSpec,
+      mode: state.mode,
+      hardware: state.hardware,
+      reach: state.reach,
+      includeSkyriding: state.includeSkyriding,
+      includeTrinket: state.includeTrinket,
+      includeZLeave: state.includeZLeave,
+      keyOverrides: state.keyOverrides,
+      spellSwaps: state.spellSwaps,
+    };
+  }
+
+  function copyTextToClipboard(text, fallbackTextarea, successMsg) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(successMsg); },
+        function () {
+          if (fallbackTextarea) {
+            fallbackTextarea.focus();
+            fallbackTextarea.select();
+          }
+          showToast(successMsg + " (select & copy from box if clipboard permission blocked).");
+        }
+      );
+    } else {
+      if (fallbackTextarea) {
+        fallbackTextarea.focus();
+        fallbackTextarea.select();
+      }
+      showToast(successMsg);
+    }
+  }
+
+  function downloadMyslotTxt(text, filename) {
+    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("Downloaded " + filename);
+  }
+
+  function openModal(title, bodyBuilder) {
+    var backdrop = document.getElementById("kbModalBackdrop");
+    var titleEl = document.getElementById("kbModalTitle");
+    var bodyEl = document.getElementById("kbModalBody");
+    titleEl.textContent = title;
+    clearChildren(bodyEl);
+    bodyBuilder(bodyEl);
+    backdrop.hidden = false;
+  }
+
+  function closeModal() {
+    var backdrop = document.getElementById("kbModalBackdrop");
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  function openCheatSheetModal(classDoc, profile, effectiveBinds) {
+    var spMeta = classDoc.specs[state.activeSpec];
+    var title =
+      classDoc.name +
+      " — " +
+      (spMeta ? spMeta.name : state.activeSpec) +
+      " (" +
+      state.mode.toUpperCase() +
+      ") 9-Zone Cheat Sheet";
+    openModal(title, function (bodyEl) {
+      var topActions = el("div", "kb-export-actions kb-no-print");
+      var printBtn = el("button", "btn btn-primary btn-sm", "Print Cheat Sheet");
+      printBtn.type = "button";
+      printBtn.addEventListener("click", function () { window.print(); });
+      topActions.appendChild(printBtn);
+      bodyEl.appendChild(topActions);
+
+      var table = el("table", "kb-cheat-table");
+      var thead = el("thead");
+      var hr = el("tr");
+      hr.appendChild(el("th", "", "Zone"));
+      hr.appendChild(el("th", "", "Key"));
+      hr.appendChild(el("th", "", "Role"));
+      hr.appendChild(el("th", "", "Spell / Macro"));
+      thead.appendChild(hr);
+      table.appendChild(thead);
+
+      var tbody = el("tbody");
+      for (var sid = 1; sid <= 72; sid++) {
+        if (sid >= 13 && sid <= 24) continue;
+        var meta = profile.slotMeta[String(sid)];
+        if (!meta) continue;
+        var key = Object.prototype.hasOwnProperty.call(effectiveBinds, meta.command)
+          ? effectiveBinds[meta.command]
+          : "UNBOUND";
+        var tr = el("tr");
+        tr.appendChild(el("td", "", meta.zone || "Other"));
+        tr.appendChild(el("td", "mono", key === "UNBOUND" ? "OMITTED" : key));
+        tr.appendChild(el("td", "", meta.bucket || meta.category || ""));
+        tr.appendChild(el("td", "", meta.spellName || "—"));
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      bodyEl.appendChild(table);
+    });
+  }
+
+  function openImportPresetModal() {
+    openModal("Import JSON Preset (nem-keybind-preset-v1)", function (bodyEl) {
+      bodyEl.appendChild(
+        el(
+          "p",
+          "",
+          "Paste a portable nem-keybind-preset-v1 JSON preset (max 64 KiB). Unknown keys, prototype keys, duplicate overrides, non-permutation swaps, OS binds, and macro-modifier flips are rejected."
+        )
+      );
+      var area = el("textarea", "kb-export-textarea");
+      area.id = "kbPresetImportArea";
+      area.setAttribute("aria-label", "JSON preset input");
+      area.setAttribute("placeholder", '{"schema":"nem-keybind-preset-v1",...}');
+      bodyEl.appendChild(area);
+
+      var errEl = el("div", "kb-insp-safety");
+      errEl.id = "kbPresetImportError";
+      bodyEl.appendChild(errEl);
+
+      var actions = el("div", "kb-export-actions");
+      var applyBtn = el("button", "btn btn-primary btn-sm", "Validate & Apply Preset");
+      applyBtn.id = "kbPresetApplyBtn";
+      applyBtn.type = "button";
+      applyBtn.addEventListener("click", function () {
+        clearChildren(errEl);
+        var raw = area.value;
+        var preCheck = codec.validatePreset(raw, { index: indexDoc, codes: codesDoc });
+        if (!preCheck.ok) {
+          errEl.appendChild(el("div", "kb-safety-err", preCheck.errors.join(" | ")));
+          return;
+        }
+        var target = preCheck.value;
+        ensureClassLoaded(target.activeClass).then(function (clsDoc) {
+          var targetProfile = clsDoc.specs[target.activeSpec].modes[target.mode];
+          var fullCheck = codec.validatePreset(raw, {
+            index: indexDoc,
+            codes: codesDoc,
+            profile: targetProfile,
+          });
+          if (!fullCheck.ok) {
+            errEl.appendChild(el("div", "kb-safety-err", fullCheck.errors.join(" | ")));
+            return;
+          }
+          state.activeClass = target.activeClass;
+          state.activeSpec = target.activeSpec;
+          state.mode = target.mode;
+          state.hardware = target.hardware;
+          state.reach = target.reach;
+          state.includeSkyriding = target.includeSkyriding;
+          state.includeTrinket = target.includeTrinket;
+          state.includeZLeave = target.includeZLeave;
+          state.keyOverrides = Object.assign({}, target.keyOverrides);
+          state.spellSwaps = JSON.parse(JSON.stringify(target.spellSwaps));
+          state.bar1Page = "normal";
+          closeModal();
+          renderAlertBanner([]);
+          showToast("Imported JSON preset for " + target.activeClass + "/" + target.activeSpec + ".");
+          renderAll();
+        });
+      });
+      actions.appendChild(applyBtn);
+      bodyEl.appendChild(actions);
+    });
+  }
+
+  function renderStep3(classDoc, profile, built, opts) {
+    var mount = document.getElementById("kbStep3Mount");
+    clearChildren(mount);
+
+    var leftPlate = el("div", "kb-plate");
+    var head = el("div", "kb-plate-head");
+    head.appendChild(el("h2", "", "Myslot v42 Import String"));
+    var backBtn = el("button", "btn btn-ghost btn-sm", "Back to Editor");
+    backBtn.type = "button";
+    backBtn.addEventListener("click", function () { setStep(2); });
+    head.appendChild(backBtn);
+    leftPlate.appendChild(head);
+
+    var encoded = null;
+    var encodeErr = null;
+    if (built.ok) {
+      try {
+        var spMeta = classDoc.specs[state.activeSpec];
+        encoded = codec.encodeProfile(
+          profile,
+          codesDoc,
+          Object.assign({}, opts, {
+            headerComments: [
+              "Nem WoW Keybinds Builder (" + classDoc.name + " " + (spMeta ? spMeta.name : state.activeSpec) + " " + state.mode.toUpperCase() + ")",
+              "Hardware: " + state.hardware + " | Reach: " + state.reach,
+            ],
+          })
+        );
+      } catch (e) {
+        encodeErr = e.message;
+      }
+    }
+
+    var statRow = el("div", "kb-stat-row");
+    function addStat(val, lbl) {
+      var box = el("div", "kb-stat-box");
+      box.appendChild(el("span", "kb-stat-val", val));
+      box.appendChild(el("span", "kb-stat-lbl", lbl));
+      statRow.appendChild(box);
+    }
+    addStat(encoded ? encoded.crc32Hex : "BLOCKED", "CRC-32");
+    addStat(String(built.message.slot.length), "Slots");
+    addStat(String(built.message.bind.length), "Binds");
+    addStat(String(built.message.macro.length), "Macros");
+    leftPlate.appendChild(statRow);
+
+    if (!built.ok || encodeErr) {
+      var errDiv = el("div", "kb-safety-err");
+      errDiv.id = "kbExportError";
+      errDiv.textContent = "Export blocked (fail-closed): " + (encodeErr || built.errors.join(" | "));
+      leftPlate.appendChild(errDiv);
+    } else {
+      var area = el("textarea", "kb-export-textarea");
+      area.id = "kbExportText";
+      area.readOnly = true;
+      area.setAttribute("aria-label", "Myslot v42 import string");
+      area.value = encoded.text;
+      leftPlate.appendChild(area);
+
+      var actions = el("div", "kb-export-actions");
+      var copyBtn = el("button", "btn btn-primary btn-sm", "Copy Import String");
+      copyBtn.id = "kbCopyImportBtn";
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", function () {
+        copyTextToClipboard(encoded.text, area, "Copied Myslot v42 import string.");
+      });
+      actions.appendChild(copyBtn);
+
+      var dlBtn = el("button", "btn btn-sm", "Download .txt");
+      dlBtn.id = "kbDownloadTxtBtn";
+      dlBtn.type = "button";
+      dlBtn.addEventListener("click", function () {
+        var fname = state.activeSpec + "-" + state.activeClass + "-" + state.mode + "-myslot.txt";
+        downloadMyslotTxt(encoded.text, fname);
+      });
+      actions.appendChild(dlBtn);
+
+      var cheatBtn = el("button", "btn btn-sm", "Printable Cheat Sheet");
+      cheatBtn.id = "kbCheatSheetBtn";
+      cheatBtn.type = "button";
+      cheatBtn.addEventListener("click", function () {
+        openCheatSheetModal(classDoc, profile, built.effectiveBinds);
+      });
+      actions.appendChild(cheatBtn);
+
+      var copyPresetBtn = el("button", "btn btn-ghost btn-sm", "Copy JSON Preset");
+      copyPresetBtn.id = "kbCopyPresetBtn";
+      copyPresetBtn.type = "button";
+      copyPresetBtn.addEventListener("click", function () {
+        var presetJson = JSON.stringify(buildPortablePreset(), null, 2);
+        copyTextToClipboard(presetJson, null, "Copied nem-keybind-preset-v1 JSON.");
+      });
+      actions.appendChild(copyPresetBtn);
+
+      var importPresetBtn = el("button", "btn btn-ghost btn-sm", "Import JSON Preset");
+      importPresetBtn.id = "kbImportPresetBtn";
+      importPresetBtn.type = "button";
+      importPresetBtn.addEventListener("click", openImportPresetModal);
+      actions.appendChild(importPresetBtn);
+
+      leftPlate.appendChild(actions);
+    }
+
+    // Right column: Honest Backup-First /myslot Checklist (KB-F2)
+    var rightPlate = el("div", "kb-plate");
+    var rHead = el("div", "kb-plate-head");
+    rHead.appendChild(el("h2", "", "Safe /myslot Import Checklist"));
+    rHead.appendChild(el("span", "kb-tag kb-tag-orange", "Myslot 6.3.4"));
+    rightPlate.appendChild(rHead);
+
+    var ol = el("ol", "kb-checklist");
+
+    var li1 = el("li");
+    li1.appendChild(el("strong", "", "Back up first: "));
+    li1.appendChild(
+      document.createTextNode(
+        "Type /myslot in World of Warcraft, click Export, and save your current profile text somewhere safe before importing."
+      )
+    );
+    ol.appendChild(li1);
+
+    var li2 = el("li");
+    li2.appendChild(el("strong", "", "Omitted / UNBOUND binds keep their old key: "));
+    li2.appendChild(
+      document.createTextNode(
+        "Myslot SetBinding only adds bindings. Any command omitted here (such as Focus Arena under 2-Side-Button or Standard 2-Button mouse presets) keeps its previous in-game key until you unbind it manually in WoW Options -> Keybindings."
+      )
+    );
+    ol.appendChild(li2);
+
+    var li3 = el("li");
+    li3.appendChild(el("strong", "", "Toggled-off slots are cleared in game: "));
+    li3.appendChild(
+      document.createTextNode(
+        "Under Myslot 6.3.4, omitting an action slot clears it in game unless its entire 12-slot bar is unchecked. Turning OFF Include zLeave (default on 11 classes), Include Skyriding (slots 121-126), or Include Trinket (slot 43) clears those slots. Shaman and Warlock preserve slot 46."
+      )
+    );
+    ol.appendChild(li3);
+    rightPlate.appendChild(ol);
+
+    var adv = el("details", "kb-adv-details");
+    adv.appendChild(el("summary", "", "Optional Advanced Warning: Myslot CLEAR before Import"));
+    adv.appendChild(
+      el(
+        "p",
+        "",
+        "Do not use this by default: Myslot CLEAR wipes EVERY keybinding in World of Warcraft including movement (WASD), jump, chat, and map. If you specifically want a full wipe first, enable off-by-default \"Allow CLEAR before Import\" in Myslot Options, click the Import dropdown arrow, and choose \"CLEAR before Import\" -> \"Key Binding\". Recovery: re-import your /myslot Export backup or click Reset to Default in WoW Keybindings."
+      )
+    );
+    rightPlate.appendChild(adv);
+
+    mount.appendChild(leftPlate);
+    mount.appendChild(rightPlate);
+  }
+
+  // --- Versioned localStorage Persistence (KB-F8) ---
+
+  function saveState() {
+    try {
+      var payload = {
+        schemaVersion: 1,
+        activeClass: state.activeClass,
+        activeSpec: state.activeSpec,
+        compareClass: state.compareClass,
+        compareSpec: state.compareSpec,
+        mode: state.mode,
+        hardware: state.hardware,
+        reach: state.reach,
+        includeSkyriding: state.includeSkyriding,
+        includeTrinket: state.includeTrinket,
+        includeZLeave: state.includeZLeave,
+        keyOverrides: state.keyOverrides,
+        spellSwaps: state.spellSwaps,
+        bar1Page: state.bar1Page,
+        zoneFilter: state.zoneFilter,
+        onlyDiffs: state.onlyDiffs,
+        showSecondaryBars: state.showSecondaryBars,
+      };
+      window.localStorage.setItem(codec.STORAGE_KEY, JSON.stringify(payload));
+    } catch (_err) {
+      // Ignore storage quota / private mode failures cleanly
+    }
+  }
+
+  function loadPersistedState() {
+    try {
+      var raw = window.localStorage.getItem(codec.STORAGE_KEY);
+      if (!raw) return false;
+      var checked = codec.validateBuilderState(raw, { index: indexDoc, codes: codesDoc });
+      if (!checked.ok || !checked.value) return false;
+      var v = checked.value;
+      state.activeClass = v.activeClass;
+      state.activeSpec = v.activeSpec;
+      state.compareClass = v.compareClass;
+      state.compareSpec = v.compareSpec;
+      state.mode = v.mode;
+      state.hardware = v.hardware;
+      state.reach = v.reach;
+      state.includeSkyriding = v.includeSkyriding;
+      state.includeTrinket = v.includeTrinket;
+      state.includeZLeave = v.includeZLeave;
+      state.keyOverrides = Object.assign({}, v.keyOverrides);
+      state.spellSwaps = JSON.parse(JSON.stringify(v.spellSwaps));
+      if (typeof v.bar1Page === "string") state.bar1Page = v.bar1Page;
+      if (typeof v.zoneFilter === "string") state.zoneFilter = v.zoneFilter;
+      if (typeof v.onlyDiffs === "boolean") state.onlyDiffs = v.onlyDiffs;
+      if (typeof v.showSecondaryBars === "boolean") state.showSecondaryBars = v.showSecondaryBars;
+      return true;
+    } catch (_err) {
+      return false;
     }
   }
 
@@ -1094,13 +1489,24 @@
       state.spellSwaps = {};
       state.bar1Page = "normal";
       state.swapSourceSlotId = null;
+      try {
+        window.localStorage.removeItem(codec.STORAGE_KEY);
+      } catch (_err) {
+        // Ignore storage errors
+      }
       renderAlertBanner([]);
       showToast("Reset all keybinds, swaps, and toggles to defaults.");
       renderAll();
     });
 
-    document.getElementById("kbModalCloseBtn").addEventListener("click", function () {
-      document.getElementById("kbModalBackdrop").hidden = true;
+    document.getElementById("kbModalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("kbModalBackdrop").addEventListener("click", function (ev) {
+      if (ev.target === this) closeModal();
+    });
+    window.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !state.capturing) {
+        closeModal();
+      }
     });
   }
 
@@ -1112,10 +1518,14 @@
       codesDoc = results[1];
       codesLookup = codec.buildCodesLookup(codesDoc);
       wireEvents();
-      return ensureClassLoaded(state.activeClass);
-    })
-    .then(function () {
-      renderAll();
+      var restored = loadPersistedState();
+      return ensureClassLoaded(state.activeClass).then(function () {
+        if (restored) {
+          setStep(2);
+        } else {
+          renderAll();
+        }
+      });
     })
     .catch(function (err) {
       renderAlertBanner(["Failed to initialize Keybind Builder: " + err.message]);

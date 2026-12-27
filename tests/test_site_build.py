@@ -638,3 +638,70 @@ def test_desktop_apps_v1_0_0_and_windows_setup_installers(live_dist: Path) -> No
     guide_html = (live_dist / "guides" / "desktop-apps-first-launch" / "index.html").read_text(encoding="utf-8")
     assert "Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe" in guide_html
     assert "Setup.exe" in guide_html
+
+
+class _CspHtmlAuditParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.violations: list[str] = []
+        self._in_script = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k.lower(): (v or "") for k, v in attrs}
+        if tag == "style":
+            self.violations.append("Inline <style> tag found")
+        if tag == "form":
+            self.violations.append("<form> element found (forbidden under form-action 'none')")
+        if tag == "script":
+            self._in_script = True
+            if not ad.get("src"):
+                self.violations.append("Inline <script> without src found")
+        for attr_name in ad:
+            if attr_name.startswith("on"):
+                self.violations.append(f"Inline event handler attribute '{attr_name}' on <{tag}>")
+            if attr_name == "style":
+                self.violations.append(f"Inline style attribute on <{tag}>")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script":
+            self._in_script = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_script and data.strip():
+            self.violations.append("Non-empty inline <script> body found")
+
+
+def test_keybinds_route_strict_csp_and_cache_busting(live_dist: Path) -> None:
+    kb_html_path = live_dist / "keybinds" / "index.html"
+    assert kb_html_path.is_file()
+    kb_html = kb_html_path.read_text(encoding="utf-8")
+
+    # Verify cache-busting ?v= query strings on CSS and JS assets (KB-N8, D7)
+    assert re.search(r'/assets/css/keybind-builder\.css\?v=[0-9a-f-]+', kb_html)
+    assert re.search(r'/assets/js/myslot-codec\.js\?v=[0-9a-f-]+', kb_html)
+    assert re.search(r'/assets/js/keybind-builder\.js\?v=[0-9a-f-]+', kb_html)
+
+    # Verify cross-links to /keybinds/
+    kb_prod_html = (live_dist / "wow" / "apps" / "keybinds" / "index.html").read_text(encoding="utf-8")
+    kb_guide_html = (live_dist / "guides" / "keybinds-myslot-import" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/keybinds/"' in kb_prod_html
+    assert 'href="/keybinds/"' in kb_guide_html
+
+    # Automated HTML strict CSP & XSS audit
+    auditor = _CspHtmlAuditParser()
+    auditor.feed(kb_html)
+    assert not auditor.violations, f"CSP HTML violations on /keybinds/: {auditor.violations}"
+
+    # Automated JS strict CSP & XSS audit
+    forbidden_js_patterns = (
+        (r"\.style\.", "JS .style. mutation"),
+        (r"\binnerHTML\b", "innerHTML sink"),
+        (r"\bouterHTML\b", "outerHTML sink"),
+        (r"\binsertAdjacentHTML\b", "insertAdjacentHTML sink"),
+        (r"\beval\s*\(", "eval() call"),
+        (r"\bnew\s+Function\b", "Function constructor"),
+    )
+    for rel_js in ("assets/js/myslot-codec.js", "assets/js/keybind-builder.js"):
+        js_text = (SITE_ROOT / rel_js).read_text(encoding="utf-8")
+        for pat, desc in forbidden_js_patterns:
+            assert not re.search(pat, js_text), f"CSP JS violation ({desc}) in {rel_js}"
