@@ -27,6 +27,7 @@ CSP_CONTENT = (
 NAV_ITEMS: tuple[tuple[str, str, str], ...] = (
     ("WoW Addons", "/wow/addons/", "addons"),
     ("WoW Apps", "/wow/apps/", "apps"),
+    ("Keybind Builder", "/keybinds/", "keybinds"),
     ("Dev Tools", "/tools/", "tools"),
     ("Guides", "/guides/", "guides"),
     ("Downloads", "/downloads/", "downloads"),
@@ -108,6 +109,8 @@ def render_page(
     theme_class: str = "",
     allow_discord: bool = True,
     noindex: bool = False,
+    extra_css: tuple[str, ...] = (),
+    extra_js: tuple[str, ...] = (),
 ) -> str:
     config = ctx.config
     counts = ctx.counts
@@ -137,6 +140,8 @@ def render_page(
 
     body_cls = f' class="{e(theme_class)}"' if theme_class else ""
     robots_meta = '\n  <meta name="robots" content="noindex">' if noindex else ""
+    extra_css_html = "".join(f'\n  <link rel="stylesheet" href="{e(href)}">' for href in extra_css)
+    extra_js_html = "".join(f'\n  <script src="{e(src)}" defer></script>' for src in extra_js)
     dev_tool_links_html = _render_dev_tool_footer_items(ctx)
 
     if allow_discord:
@@ -228,7 +233,7 @@ def render_page(
   <meta name="twitter:image" content="{e(og_image_abs)}">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">{extra_css_html}
 </head>
 <body{body_cls}>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -274,7 +279,7 @@ def render_page(
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>{extra_js_html}
 </body>
 </html>
 """
@@ -585,6 +590,8 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         ]
     else:
         ctas = [f'<a href="{e(dl_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Releases</a>']
+    if prod["slug"] == "keybinds":
+        ctas.insert(0, '<a href="/keybinds/" class="btn btn-primary">Open Interactive Keybind Builder</a>')
     ctas.append(f'<a href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Issues</a>')
     if is_wow:
         ctas.append(f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WoW Discord</a>')
@@ -1112,6 +1119,270 @@ def build_faq_page(ctx: SiteContext) -> str:
     )
 
 
+def build_keybind_builder_page(ctx: SiteContext) -> str:
+    versions = ctx.keybind_asset_versions
+    bundle_ver = ctx.keybind_bundle_version
+    data_ver = versions["data"]
+    css_href = f'/assets/css/keybind-builder.css?v={versions["css"]}'
+    codec_src = f'/assets/js/myslot-codec.js?v={versions["codec"]}'
+    app_src = f'/assets/js/keybind-builder.js?v={versions["app"]}'
+
+    body = f"""
+    <section class="kb-hero">
+      <div class="container">
+        <div class="kb-hero-top">
+          <div>
+            <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/wow/apps/">WoW Apps &amp; Keybinds</a><span>/</span><span>Keybind Builder</span></div>
+            <div class="eyebrow">Retail Midnight · 40 Specs · Zero Backend · Pure-JS Myslot v42</div>
+            <h1>Interactive Keybind Builder</h1>
+            <p class="kb-hero-lead">Adapt Nem WoW Keybinds to your mouse and hand reach, inspect bars or the 9-zone cross-spec matrix, and export a verified Myslot v42 import string locally in your browser.</p>
+          </div>
+          <div class="kb-hero-actions">
+            <a href="/guides/keybinds-myslot-import/" class="btn btn-sm">Import Guide</a>
+            <button type="button" id="kbResetAllBtn" class="btn btn-ghost btn-sm">Reset Defaults</button>
+          </div>
+        </div>
+
+        <nav class="kb-stepper" role="tablist" aria-label="Keybind Builder steps">
+          <button type="button" id="kbTabStep1" class="kb-step-tab active" role="tab" aria-selected="true" aria-controls="kbStep1" data-step="1">
+            <span class="kb-step-num">1</span>
+            <span class="kb-step-label">Spec &amp; Hardware</span>
+          </button>
+          <button type="button" id="kbTabStep2" class="kb-step-tab" role="tab" aria-selected="false" aria-controls="kbStep2" data-step="2">
+            <span class="kb-step-num">2</span>
+            <span class="kb-step-label">Bars &amp; Matrix</span>
+          </button>
+          <button type="button" id="kbTabStep3" class="kb-step-tab" role="tab" aria-selected="false" aria-controls="kbStep3" data-step="3">
+            <span class="kb-step-num">3</span>
+            <span class="kb-step-label">Export &amp; Checklist</span>
+          </button>
+        </nav>
+
+        <div id="kbStateStrip" class="kb-state-strip" aria-live="polite">
+          <div class="kb-state-items" id="kbStateSummary">Loading keybind data bundle...</div>
+          <div class="kb-state-badges" id="kbStateBadges"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="kbApp" class="kb-app container" data-bundle-version="{e(bundle_ver)}" data-data-version="{e(data_ver)}">
+      <div id="kbAlertBanner" class="kb-alert-banner" role="alert" hidden></div>
+
+      <section id="kbStep1" class="kb-step-panel" role="tabpanel" aria-labelledby="kbTabStep1">
+        <div class="kb-grid-2">
+          <div class="kb-plate">
+            <div class="kb-plate-head">
+              <h2>1. Choose Class, Spec &amp; Mode</h2>
+              <div class="kb-seg" role="group" aria-label="Content mode">
+                <button type="button" id="kbModePvp" class="kb-seg-btn active" data-mode="pvp" aria-pressed="true">PvP Arena</button>
+                <button type="button" id="kbModePve" class="kb-seg-btn" data-mode="pve" aria-pressed="false">PvE M+ / Raid</button>
+              </div>
+            </div>
+            <div id="kbClassGrid" class="kb-class-grid" role="group" aria-label="Classes"></div>
+            <div class="kb-spec-section">
+              <div class="kb-sublabel">Specialization</div>
+              <div id="kbSpecRow" class="kb-spec-row" role="group" aria-label="Specializations"></div>
+            </div>
+          </div>
+
+          <div class="kb-plate">
+            <div class="kb-plate-head">
+              <h2>2. Mouse Hardware Preset</h2>
+              <span class="kb-tag kb-tag-cyan">Applies to all 40 specs</span>
+            </div>
+            <div id="kbHardwareGrid" class="kb-option-grid" role="group" aria-label="Mouse hardware"></div>
+
+            <div class="kb-plate-head kb-mt">
+              <h2>3. Left-Hand Reach Preset</h2>
+              <span class="kb-tag">Zero macro flips</span>
+            </div>
+            <div id="kbReachGrid" class="kb-reach-grid" role="group" aria-label="Left-hand reach"></div>
+
+            <div class="kb-step-footer">
+              <button type="button" id="kbToStep2Btn" class="btn btn-primary">Continue to Bars &amp; Matrix</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kbStep2" class="kb-step-panel" role="tabpanel" aria-labelledby="kbTabStep2" hidden>
+        <div class="kb-editor-toolbar">
+          <div class="kb-toolbar-left">
+            <div class="kb-seg" role="tablist" aria-label="Editor view">
+              <button type="button" id="kbViewHudBtn" class="kb-seg-btn active" role="tab" aria-selected="true" data-view="hud">Action-Bar HUD Mirror</button>
+              <button type="button" id="kbViewMatrixBtn" class="kb-seg-btn" role="tab" aria-selected="false" data-view="matrix">9-Zone 40-Spec Matrix</button>
+            </div>
+            <span class="kb-tag kb-tag-cyan" id="kbGlobalBadge">Applies to all 40 specs</span>
+          </div>
+          <div class="kb-toolbar-right">
+            <button type="button" id="kbBackStep1Btn" class="btn btn-ghost btn-sm">Back to Setup</button>
+            <button type="button" id="kbToStep3Btn" class="btn btn-primary btn-sm">Continue to Export</button>
+          </div>
+        </div>
+
+        <div class="kb-toggles-bar" aria-label="Slot inclusion toggles">
+          <label class="kb-toggle-item">
+            <input type="checkbox" id="kbToggleSkyriding" checked>
+            <span><strong>Include Skyriding</strong> (OFF clears slots 121-126 in game)</span>
+          </label>
+          <label class="kb-toggle-item">
+            <input type="checkbox" id="kbToggleTrinket" checked>
+            <span><strong>Include Trinket (Ctrl+T)</strong> (OFF clears slot 43 in game)</span>
+          </label>
+          <label class="kb-toggle-item" id="kbToggleZLeaveWrap">
+            <input type="checkbox" id="kbToggleZLeave">
+            <span id="kbToggleZLeaveText"><strong>Include zLeave (Shift+Y)</strong> (OFF by default; omits and clears slot 46 in game)</span>
+          </label>
+        </div>
+
+        <div id="kbHudView" class="kb-hud-layout">
+          <div class="kb-bars-col">
+            <div class="kb-bar-card">
+              <div class="kb-bar-head">
+                <h3>Bar 3 · Shift Modifiers (Slots 61-72)</h3>
+                <span class="kb-bar-sub">MULTIACTIONBAR1BUTTON1-12</span>
+              </div>
+              <div id="kbBar3Grid" class="kb-slot-grid"></div>
+            </div>
+
+            <div class="kb-bar-card">
+              <div class="kb-bar-head">
+                <h3>Bar 2 · Reach &amp; Mouse (Slots 49-60)</h3>
+                <span class="kb-bar-sub">MULTIACTIONBAR2BUTTON1-12</span>
+              </div>
+              <div id="kbBar2Grid" class="kb-slot-grid"></div>
+            </div>
+
+            <div class="kb-bar-card">
+              <div class="kb-bar-head">
+                <h3>Bar 1 · Primary &amp; Paged Bars</h3>
+                <div id="kbBar1PageTabs" class="kb-seg" role="group" aria-label="Bar 1 page switcher"></div>
+              </div>
+              <div id="kbBar1Grid" class="kb-slot-grid"></div>
+            </div>
+
+            <div class="kb-bar-card">
+              <div class="kb-bar-head">
+                <h3>Bars 4-5 &amp; Dynamic Non-Bar Binds</h3>
+                <button type="button" id="kbSecondaryToggleBtn" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="kbSecondaryBody">Show Bars 4-5 &amp; Non-Bar Binds</button>
+              </div>
+              <div id="kbSecondaryBody" class="kb-secondary-body" hidden>
+                <div class="kb-sublabel">Bar 4 · Thumb Grid / F4-F12 (Slots 25-36)</div>
+                <div id="kbBar4Grid" class="kb-slot-grid"></div>
+                <div class="kb-sublabel kb-mt-sm">Bar 5 · Utility / Consumables / Overflow (Slots 37-48)</div>
+                <div id="kbBar5Grid" class="kb-slot-grid"></div>
+                <div class="kb-sublabel kb-mt-sm" id="kbNonBarHeading">Non-Bar Binds</div>
+                <div id="kbNonBarGrid" class="kb-nonbar-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside id="kbInspector" class="kb-inspector" aria-label="Slot and bind inspector">
+            <div class="kb-inspector-head">
+              <div>
+                <div class="kb-sublabel">Slot Inspector</div>
+                <h3 id="kbInspTitle">Select a slot or bind</h3>
+              </div>
+              <span id="kbInspKeyBadge" class="kb-key-pill">—</span>
+            </div>
+            <div id="kbInspMeta" class="kb-insp-meta"></div>
+            <div id="kbInspMacroWrap" class="kb-insp-macro-wrap" hidden>
+              <div class="kb-sublabel">Macro Body</div>
+              <pre id="kbInspMacroBody" class="kb-macro-pre"></pre>
+            </div>
+
+            <div class="kb-insp-controls">
+              <button type="button" id="kbCaptureBtn" class="btn btn-primary btn-sm" aria-pressed="false">Capture Key / Mouse</button>
+              <button type="button" id="kbOmitBindBtn" class="btn btn-sm">Omit Bind (Keep Existing Key)</button>
+              <button type="button" id="kbSwapBtn" class="btn btn-sm" aria-pressed="false">Swap Two Spells</button>
+              <button type="button" id="kbResetSlotBtn" class="btn btn-ghost btn-sm">Reset Key</button>
+            </div>
+            <p class="kb-hint" id="kbOmitHint">Omitting a bind removes it from the Myslot export so your existing WoW key stays bound until you unbind it manually in WoW Options -&gt; Keybindings.</p>
+
+            <div class="kb-chips-block">
+              <div class="kb-sublabel">Quick-Key Chips (Browser-Reserved &amp; Common)</div>
+              <div id="kbQuickChips" class="kb-chip-row"></div>
+            </div>
+
+            <div id="kbInspSafety" class="kb-insp-safety" aria-live="polite"></div>
+
+            <div class="kb-meter-block">
+              <div class="kb-meter-head">
+                <span>Reachability &amp; Active Binds</span>
+                <span id="kbMeterLabel" class="mono">—</span>
+              </div>
+              <div class="kb-meter-track">
+                <div id="kbMeterFill" class="kb-meter-fill kb-w-100"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="kbMatrixView" class="kb-matrix-view" hidden>
+          <div class="kb-matrix-controls">
+            <div class="kb-matrix-control-group">
+              <label for="kbCompareSelect" class="kb-sublabel">Compare Against (All 40 Specs)</label>
+              <select id="kbCompareSelect" class="kb-select"></select>
+            </div>
+            <label class="kb-toggle-item">
+              <input type="checkbox" id="kbOnlyDiffsToggle">
+              <span>PvP / PvE Diffs Only</span>
+            </label>
+            <div class="kb-matrix-batch" role="group" aria-label="Batch hardware remap">
+              <button type="button" class="btn btn-sm" data-batch-hw="mmo_f">MMO F1-F12</button>
+              <button type="button" class="btn btn-sm" data-batch-hw="mmo_num">MMO Numpad</button>
+              <button type="button" class="btn btn-sm" data-batch-hw="side2">2-Side-Btn</button>
+              <button type="button" class="btn btn-sm" data-batch-hw="std2">Standard 2-Btn</button>
+            </div>
+          </div>
+          <div class="kb-matrix-scroll">
+            <table class="kb-matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Zone / Role</th>
+                  <th scope="col">Key</th>
+                  <th scope="col" id="kbMatrixActiveCol">Active Spec</th>
+                  <th scope="col" id="kbMatrixCompareCol">Comparison Spec</th>
+                </tr>
+              </thead>
+              <tbody id="kbMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="kbStep3" class="kb-step-panel" role="tabpanel" aria-labelledby="kbTabStep3" hidden>
+        <div id="kbStep3Mount" class="kb-export-layout"></div>
+      </section>
+    </div>
+
+    <div id="kbModalBackdrop" class="kb-modal-backdrop" hidden>
+      <div id="kbModalDialog" class="kb-modal" role="dialog" aria-modal="true" aria-labelledby="kbModalTitle">
+        <div class="kb-modal-head">
+          <h2 id="kbModalTitle">Dialog</h2>
+          <button type="button" id="kbModalCloseBtn" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div id="kbModalBody" class="kb-modal-body"></div>
+      </div>
+    </div>
+
+    <div id="kbToast" class="kb-toast" role="status" aria-live="polite" hidden></div>"""
+
+    return render_page(
+        ctx,
+        route="/keybinds/",
+        title="Interactive Keybind Builder | Nemreaper",
+        description="Customize Nem WoW Keybinds across all 40 Retail specs, 4 mouse hardware presets, and 3 reach presets, then export a verified Myslot v42 string locally.",
+        og_image="/assets/og/og-keybinds.jpg",
+        active_nav="keybinds",
+        body_html=body,
+        theme_class="theme-keybinds",
+        allow_discord=True,
+        extra_css=(css_href,),
+        extra_js=(codec_src, app_src),
+    )
+
+
 def build_404_page(ctx: SiteContext) -> str:
     body = """
     <section class="error-stage">
@@ -1202,6 +1473,7 @@ def render_all_pages(ctx: SiteContext) -> list[tuple[str, str]]:
     for prod in ctx.products:
         pages.append((prod["route"], build_product_page(ctx, prod)))
 
+    pages.append(("/keybinds/", build_keybind_builder_page(ctx)))
     pages.append(("/guides/", build_guides_index(ctx)))
     for guide in ctx.guides:
         pages.append((guide["route"], build_guide_page(ctx, guide)))

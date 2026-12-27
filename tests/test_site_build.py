@@ -29,6 +29,7 @@ EXPECTED_LIVE_ROUTES: list[str] = [
     "/guides/keybinds-myslot-import/",
     "/guides/orca-voice-setup/",
     "/guides/ui-swap-setup/",
+    "/keybinds/",
     "/tools/",
     "/tools/obsidian-orca/",
     "/tools/obsidian-vscode/",
@@ -243,7 +244,7 @@ def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, expec
 
     guides_count = len(json.loads((SITE_ROOT / "data" / "guides.json").read_text(encoding="utf-8"))["guides"])
     html_files = list(out_dir.rglob("*.html"))
-    assert len(html_files) == expected_n + guides_count + 8
+    assert len(html_files) == expected_n + guides_count + 9
 
 
 def test_build_and_data_sources_have_no_hardcoded_13() -> None:
@@ -274,7 +275,8 @@ def test_built_site_internal_links_and_anchors_resolve(live_dist: Path) -> None:
     broken: list[str] = []
     for route, inspector in parsed.items():
         for src in inspector.asset_urls:
-            if src.startswith("/") and not (live_dist / src.lstrip("/")).is_file():
+            clean_src = src.split("?", 1)[0]
+            if clean_src.startswith("/") and not (live_dist / clean_src.lstrip("/")).is_file():
                 broken.append(f"{route}: missing asset {src}")
         for href in inspector.links:
             if href.startswith(("http://", "https://")):
@@ -339,7 +341,7 @@ def test_built_site_exact_route_snapshot(live_dist: Path) -> None:
         if rel_route.endswith("/index.html"):
             rel_route = rel_route[:-10] or "/"
         routes.append(rel_route)
-    assert len(EXPECTED_LIVE_ROUTES) == 26
+    assert len(EXPECTED_LIVE_ROUTES) == 27
     assert sorted(routes) == EXPECTED_LIVE_ROUTES
 
 

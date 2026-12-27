@@ -9,6 +9,7 @@ derives category subsets (including dev_tools) from catalog data.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -281,6 +282,8 @@ class SiteContext:
     faq_sections: tuple[dict[str, Any], ...]
     image_dimensions: dict[str, tuple[int, int]]
     generated_at: str
+    keybind_bundle_version: str
+    keybind_asset_versions: dict[str, str]
 
 
 def build_site_context(
@@ -318,6 +321,25 @@ def build_site_context(
             if src not in image_dimensions:
                 image_dimensions[src] = read_image_dimensions(root / src.lstrip("/"))
 
+    kb_index_path = root / "assets" / "data" / "keybinds" / "index.json"
+    kb_index = json.loads(kb_index_path.read_text(encoding="utf-8"))
+    kb_bundle_ver = str(kb_index.get("bundleVersion", ""))
+    kb_content_hash = str(kb_index.get("contentHash", ""))
+    if not kb_bundle_ver:
+        raise CatalogValidationError("Missing bundleVersion in assets/data/keybinds/index.json")
+
+    def _asset_ver(rel_path: str) -> str:
+        raw = (root / rel_path).read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()[:8]
+        return f"{kb_bundle_ver}-{digest}"
+
+    kb_asset_versions = {
+        "data": f"{kb_bundle_ver}-{kb_content_hash[:8]}" if kb_content_hash else kb_bundle_ver,
+        "css": _asset_ver("assets/css/keybind-builder.css"),
+        "codec": _asset_ver("assets/js/myslot-codec.js"),
+        "app": _asset_ver("assets/js/keybind-builder.js"),
+    }
+
     return SiteContext(
         config=config,
         products=tuple(products),
@@ -330,4 +352,6 @@ def build_site_context(
         faq_sections=tuple(faq_sections),
         image_dimensions=image_dimensions,
         generated_at=str(data.get("generatedAt", "")),
+        keybind_bundle_version=kb_bundle_ver,
+        keybind_asset_versions=kb_asset_versions,
     )

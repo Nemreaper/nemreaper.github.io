@@ -144,9 +144,10 @@ def main() -> None:
     if not assets_src.is_dir():
         fail(f"Missing assets directory: {assets_src}")
     shutil.copytree(assets_src, out_dir / "assets")
-    css_out = out_dir / "assets" / "css" / "styles.css"
-    if css_out.is_file():
-        write_text(css_out, minify_css(css_out.read_text(encoding="utf-8")))
+    for css_name in ("styles.css", "keybind-builder.css"):
+        css_out = out_dir / "assets" / "css" / css_name
+        if css_out.is_file():
+            write_text(css_out, minify_css(css_out.read_text(encoding="utf-8")))
 
     write_text(out_dir / ".nojekyll", "")
     base_url = config["baseUrl"].rstrip("/")
