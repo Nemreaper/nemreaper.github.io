@@ -134,7 +134,14 @@
           "sizeBytes": 3026076
         }
       ],
-      "video": null
+      "video": {
+        "url": "https://youtu.be/OBkc3M8tK90",
+        "thumbnail": "/assets/images/nem-ui-swap-video-thumb.webp",
+        "thumbnailAlt": "Nem: UI Swap 1:46 walkthrough thumbnail showing PvE to PvP one-command UI swap",
+        "title": "Watch Nem: UI Swap Walkthrough on YouTube",
+        "caption": "1:46 Walkthrough · Opens on YouTube",
+        "duration": "1:46"
+      }
     },
     {
       "repo": "NemTankAlerts",

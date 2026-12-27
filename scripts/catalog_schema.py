@@ -126,6 +126,39 @@ def _validate_slash_commands(commands: Any, owner_label: str) -> None:
                 )
 
 
+ALLOWED_VIDEO_KEYS: frozenset[str] = frozenset(
+    {"url", "thumbnail", "thumbnailAlt", "title", "caption", "duration"}
+)
+
+
+def _validate_video(video: Any, owner_label: str) -> None:
+    if video is None:
+        return
+    if not isinstance(video, dict):
+        raise CatalogValidationError(f"{owner_label} 'video' must be an object or null.")
+    unknown = set(video.keys()) - ALLOWED_VIDEO_KEYS
+    if unknown:
+        raise CatalogValidationError(
+            f"{owner_label} 'video' contains unsupported keys {sorted(unknown)} "
+            "(external embeds/iframes are forbidden under strict CSP)."
+        )
+    for key in sorted(ALLOWED_VIDEO_KEYS):
+        if not _is_non_empty_str(video.get(key)):
+            raise CatalogValidationError(f"{owner_label} video missing required '{key}'.")
+    url = video["url"].strip()
+    if not url.startswith(("https://youtu.be/", "https://www.youtube.com/watch?v=")):
+        raise CatalogValidationError(
+            f"{owner_label} video.url must be an external YouTube watch/short link, not an embed."
+        )
+    if "autoplay" in url.lower():
+        raise CatalogValidationError(f"{owner_label} video.url must not contain autoplay.")
+    thumb = video["thumbnail"].strip()
+    if not thumb.startswith("/assets/"):
+        raise CatalogValidationError(
+            f"{owner_label} video.thumbnail must be a local '/assets/...' static image."
+        )
+
+
 def validate_config(config: dict[str, Any]) -> None:
     """Validate site config.json fields."""
     if not isinstance(config, dict):
@@ -179,11 +212,7 @@ def validate_catalog_spec(spec: dict[str, Any]) -> list[dict[str, Any]]:
 
         _validate_media_gallery(item.get("mediaGallery"), label)
         _validate_slash_commands(item.get("slashCommands"), label)
-
-        if item.get("video") is not None:
-            raise CatalogValidationError(
-                f"{label} must not define a non-null 'video' field (video slots are not supported)."
-            )
+        _validate_video(item.get("video"), label)
 
         if category == "wow-addon":
             if not _is_non_empty_str(item.get("curseforgeUrl")):
@@ -267,6 +296,7 @@ def validate_product(prod: dict[str, Any]) -> None:
 
     _validate_media_gallery(prod.get("mediaGallery"), f"Product '{repo_name}'")
     _validate_slash_commands(prod.get("slashCommands"), f"Product '{repo_name}'")
+    _validate_video(prod.get("video"), f"Product '{repo_name}'")
 
     if prod["category"] == "wow-addon":
         if not prod.get("curseforgeUrl"):
@@ -484,6 +514,8 @@ def validate_asset_references(
             _check_local_asset(prod.get(field), label, field, root)
         for idx, item in enumerate(prod.get("mediaGallery") or []):
             _check_local_asset(item.get("src"), label, f"mediaGallery[{idx}].src", root)
+        if prod.get("video"):
+            _check_local_asset(prod["video"].get("thumbnail"), label, "video.thumbnail", root)
         related_guide = prod.get("relatedGuide")
         if related_guide not in valid_guide_routes:
             raise CatalogValidationError(

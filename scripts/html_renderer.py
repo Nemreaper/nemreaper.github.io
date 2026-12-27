@@ -608,6 +608,36 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
           <strong>Before you install:</strong> Use the <strong>CurseForge app</strong> or download the release <code>.zip</code> from <strong>GitHub Releases</strong>. Never use GitHub's green <code>Code -&gt; Download ZIP</code> button because it adds a <code>-main</code> folder suffix that World of Warcraft cannot load.
         </div>"""
 
+    video_html = ""
+    video = prod.get("video")
+    if video:
+        vid_w, vid_h = ctx.image_dimensions[video["thumbnail"]]
+        vid_aria = f'{video["title"]} ({video["duration"]}, opens in a new tab)'
+        video_html = f"""
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Walkthrough</div>
+            <h2>Video Preview</h2>
+          </div>
+        </div>
+        <div class="yt-preview-wrap">
+          <a href="{e(video['url'])}" target="_blank" rel="noopener noreferrer" class="yt-preview-card" aria-label="{e(vid_aria)}">
+            <div class="yt-preview-frame">
+              <img src="{e(video['thumbnail'])}" alt="{e(video['thumbnailAlt'])}" width="{vid_w}" height="{vid_h}" loading="lazy">
+              <span class="yt-preview-play" aria-hidden="true"><span class="yt-preview-play-tri"></span></span>
+              <span class="yt-preview-duration" aria-hidden="true">{e(video['duration'])}</span>
+            </div>
+            <div class="yt-preview-cap">
+              <span class="yt-preview-title">{e(video['title'])}</span>
+              <span class="badge badge-accent">{e(video['caption'])}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>"""
+
     gallery_html = ""
     media_items = prod.get("mediaGallery") or []
     if media_items:
@@ -786,6 +816,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         </article>
       </div>
     </section>
+    {video_html}
     {gallery_html}
     {locales_html}
 

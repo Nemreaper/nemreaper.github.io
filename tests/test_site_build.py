@@ -707,3 +707,34 @@ def test_keybinds_route_strict_csp_and_cache_busting(live_dist: Path) -> None:
         js_text = (SITE_ROOT / rel_js).read_text(encoding="utf-8")
         for pat, desc in forbidden_js_patterns:
             assert not re.search(pat, js_text), f"CSP JS violation ({desc}) in {rel_js}"
+
+
+def test_ui_swap_youtube_preview_card_strict_csp_and_no_autoplay(live_dist: Path) -> None:
+    ui_swap_path = live_dist / "wow" / "addons" / "ui-swap" / "index.html"
+    assert ui_swap_path.is_file()
+    html_text = ui_swap_path.read_text(encoding="utf-8")
+
+    # External YouTube link with target="_blank" and rel="noopener noreferrer"
+    assert 'href="https://youtu.be/OBkc3M8tK90"' in html_text
+    assert re.search(
+        r'<a\b[^>]*href="https://youtu\.be/OBkc3M8tK90"[^>]*target="_blank"[^>]*rel="noopener noreferrer"',
+        html_text,
+    )
+    assert "Watch Nem: UI Swap Walkthrough on YouTube" in html_text
+    assert "1:46 Walkthrough · Opens on YouTube" in html_text
+
+    # Local static WebP thumbnail referenced and shipped in dist/
+    thumb_rel = "/assets/images/nem-ui-swap-video-thumb.webp"
+    assert f'src="{thumb_rel}"' in html_text
+    dist_thumb = live_dist / thumb_rel.lstrip("/")
+    assert dist_thumb.is_file()
+    exp_w, exp_h = _read_image_dims_stdlib(dist_thumb)
+    assert f'width="{exp_w}" height="{exp_h}"' in html_text
+
+    # Strict zero-iframe, zero-autoplay, and strict CSP HTML audit
+    lower_html = html_text.lower()
+    assert "<iframe" not in lower_html
+    assert "autoplay" not in lower_html
+    auditor = _CspHtmlAuditParser()
+    auditor.feed(html_text)
+    assert not auditor.violations, f"CSP HTML violations on /wow/addons/ui-swap/: {auditor.violations}"

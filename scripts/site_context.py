@@ -320,6 +320,11 @@ def build_site_context(
             src = item["src"]
             if src not in image_dimensions:
                 image_dimensions[src] = read_image_dimensions(root / src.lstrip("/"))
+        video = prod.get("video")
+        if video:
+            thumb = video["thumbnail"]
+            if thumb not in image_dimensions:
+                image_dimensions[thumb] = read_image_dimensions(root / thumb.lstrip("/"))
 
     kb_index_path = root / "assets" / "data" / "keybinds" / "index.json"
     kb_index = json.loads(kb_index_path.read_text(encoding="utf-8"))
