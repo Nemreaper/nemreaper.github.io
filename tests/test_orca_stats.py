@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import http.client
 import io
 import json
 import re
@@ -179,7 +180,29 @@ def test_fetch_orca_stats_graceful_fallback_on_errors() -> None:
 
     assert orca_stats.fetch_orca_stats(opener=_malformed_json).plugins == {}
 
-    # 6. Malformed schema / NaN / negative / bool fields
+    # 6. Truncated HTTP response via http.client.IncompleteRead
+    class _TruncatedResponse(_FakeHttpResponse):
+        def read(self) -> bytes:
+            raise http.client.IncompleteRead(b'{"plugins":', expected=1024)
+
+    def _incomplete_read(_req: Any, *, timeout: float) -> _FakeHttpResponse:
+        return _TruncatedResponse(b"", status=200)
+
+    assert orca_stats.fetch_orca_stats(opener=_incomplete_read).plugins == {}
+
+    # 7. Malformed HTTP status line via http.client.BadStatusLine
+    def _bad_status_line(_req: Any, *, timeout: float) -> Any:
+        raise http.client.BadStatusLine("MALFORMED")
+
+    assert orca_stats.fetch_orca_stats(opener=_bad_status_line).plugins == {}
+
+    # 8. Deeply nested JSON / RecursionError during decode
+    def _recursion_err(_req: Any, *, timeout: float) -> Any:
+        raise RecursionError("maximum recursion depth exceeded")
+
+    assert orca_stats.fetch_orca_stats(opener=_recursion_err).plugins == {}
+
+    # 9. Malformed schema / NaN / negative / bool fields
     bad_payload = {
         "plugins": {
             "nemreaper.nem-obsidian": {"installs": "NaN", "installs30d": None},

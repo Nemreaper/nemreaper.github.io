@@ -10,6 +10,7 @@ and pages never render NaN or undefined.
 
 from __future__ import annotations
 
+import http.client
 import json
 import sys
 import urllib.error
@@ -110,7 +111,7 @@ def load_orca_stats_file(path: Path) -> OrcaDiscoverStats:
     try:
         raw_text = path.read_text(encoding="utf-8")
         payload = json.loads(raw_text)
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, RecursionError) as exc:
         print(f"WARN [orca-stats]: failed to read '{path}': {exc}", file=sys.stderr)
         return OrcaDiscoverStats()
     return parse_orca_stats(payload)
@@ -146,12 +147,14 @@ def fetch_orca_stats(
             raw_bytes = resp.read()
         payload = json.loads(raw_bytes.decode("utf-8"))
     except (
+        http.client.HTTPException,
         urllib.error.HTTPError,
         urllib.error.URLError,
         TimeoutError,
         OSError,
         UnicodeDecodeError,
         json.JSONDecodeError,
+        RecursionError,
         ValueError,
     ) as exc:
         print(
