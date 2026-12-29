@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T15:46:35Z",
+  "generatedAt": "2026-12-29T16:44:16Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -1096,12 +1096,12 @@
       "shortName": "Obsidian Orca",
       "accent": "#E09548",
       "themeClass": "theme-obsidian-orca",
-      "version": "1.2.0",
-      "tag": "v1.2.0",
+      "version": "1.2.1",
+      "tag": "v1.2.1",
       "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/tag/v1.2.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/tag/v1.2.1",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -1157,13 +1157,13 @@
       "relatedGuide": "/guides/",
       "assets": [
         {
-          "name": "Nem-Obsidian-Orca-v1.2.0.zip",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.2.0/Nem-Obsidian-Orca-v1.2.0.zip",
-          "sizeBytes": 197534
+          "name": "Nem-Obsidian-Orca-v1.2.1.zip",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.2.1/Nem-Obsidian-Orca-v1.2.1.zip",
+          "sizeBytes": 197978
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.2.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.2.1/SHA256SUMS.txt",
           "sizeBytes": 95
         }
       ],
@@ -1258,12 +1258,12 @@
       "shortName": "Obsidian",
       "accent": "#CD7F32",
       "themeClass": "theme-obsidian-vscode",
-      "version": "1.1.0",
-      "tag": "v1.1.0",
+      "version": "1.1.1",
+      "tag": "v1.1.1",
       "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/tag/v1.1.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/tag/v1.1.1",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": "https://marketplace.visualstudio.com/items?itemName=Nemreaper.nem-obsidian",
@@ -1324,13 +1324,13 @@
       "relatedGuide": "/guides/",
       "assets": [
         {
-          "name": "nem-obsidian-1.1.0.vsix",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.1.0/nem-obsidian-1.1.0.vsix",
-          "sizeBytes": 56050
+          "name": "nem-obsidian-1.1.1.vsix",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.1.1/nem-obsidian-1.1.1.vsix",
+          "sizeBytes": 56774
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.1.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.1.1/SHA256SUMS.txt",
           "sizeBytes": 90
         }
       ],
