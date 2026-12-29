@@ -1095,6 +1095,7 @@
       "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": "nemreaper.nem-obsidian",
       "compatibility": "Orca >=1.4.246 (Windows, macOS, Linux)",
       "details": {
         "engineName": "Orca",
@@ -1177,6 +1178,7 @@
       "issuesUrl": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": "nemreaper.nem-voice",
       "compatibility": "Windows only; Orca >=1.4.300, Python 3, edge-tts, and FFmpeg (ffplay)",
       "details": {
         "engineName": "Orca",

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from orca_stats import OrcaPluginStats
 from site_context import SiteContext, e, render_template
 
 CSP_CONTENT = (
@@ -285,11 +286,30 @@ def render_page(
 """
 
 
-def render_product_card(prod: dict[str, Any]) -> str:
+def _product_orca_stats(ctx: SiteContext, prod: dict[str, Any]) -> OrcaPluginStats | None:
+    stats = ctx.orca_stats.get(prod.get("orcaPluginId"))
+    if stats is None or stats.installs <= 0 or not stats.formatted_installs:
+        return None
+    return stats
+
+
+def render_product_card(prod: dict[str, Any], orca_stats: OrcaPluginStats | None = None) -> str:
     dl_url, dl_label = primary_download_link(prod)
     meta_right = f'v{e(prod["version"])}'
     if prod.get("slashPrimary"):
         meta_right = f'v{e(prod["version"])} · {e(prod["slashPrimary"])}'
+
+    if orca_stats is not None and orca_stats.installs > 0 and orca_stats.formatted_installs:
+        meta_right_html = (
+            '<div class="product-meta-badges">'
+            '<span class="badge badge-orca-stats" '
+            'title="Anonymous opt-in Orca Discover installs (actual total is higher)">'
+            f'{e(orca_stats.formatted_installs)} Orca installs</span>'
+            f'<span class="badge">{meta_right}</span>'
+            "</div>"
+        )
+    else:
+        meta_right_html = f'<span class="badge">{meta_right}</span>'
 
     return f"""
       <article class="product-card {e(prod['themeClass'])}" data-cat="{e(prod['category'])}">
@@ -299,7 +319,7 @@ def render_product_card(prod: dict[str, Any]) -> str:
         <div class="product-body">
           <div class="product-meta">
             <span class="badge badge-accent">{e(prod['categoryLabel'])}</span>
-            <span class="badge">{meta_right}</span>
+            {meta_right_html}
           </div>
           <div class="product-title-header">
             <img class="product-card-icon" src="{e(prod['iconImage'])}" alt="" width="36" height="36" loading="lazy">
@@ -351,7 +371,7 @@ def build_homepage(ctx: SiteContext) -> str:
         )
 
     first = by_slug[featured_slugs[0]]
-    cards_html = "".join(render_product_card(p) for p in products)
+    cards_html = "".join(render_product_card(p, _product_orca_stats(ctx, p)) for p in products)
 
     dev_tool_issue_buttons = "\n              ".join(
         f'<a href="{e(tool["issuesUrl"])}" target="_blank" rel="noopener noreferrer" '
@@ -523,7 +543,7 @@ def build_category_hub(
 ) -> str:
     config = ctx.config
     subset = [p for p in ctx.products if p["category"] == category]
-    cards = "".join(render_product_card(p) for p in subset)
+    cards = "".join(render_product_card(p, _product_orca_stats(ctx, p)) for p in subset)
     support_cta = (
         f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WoW Discord</a>'
         if allow_discord
@@ -714,6 +734,31 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         else ""
     )
 
+    orca_stats = _product_orca_stats(ctx, prod)
+    if orca_stats is not None:
+        stage_bar_right_html = (
+            '<div class="stage-bar-badges">'
+            '<span class="badge badge-orca-stats" '
+            'title="Anonymous opt-in Orca Discover installs (actual total is higher)">'
+            f'{e(orca_stats.formatted_installs)} Orca installs (opt-in)</span>'
+            f'<span class="badge">{e(prod["coverLabel"])} · v{e(prod["version"])}</span>'
+            "</div>"
+        )
+        recent_note = (
+            f"{orca_stats.formatted_installs30d} in the last 30 days; "
+            if orca_stats.installs30d is not None and orca_stats.installs30d > 0
+            else ""
+        )
+        orca_stats_html = (
+            '<p class="orca-stats-note"><strong>Orca Discover:</strong> '
+            f'<a class="inline-link" href="{e(orca_stats.discover_url)}" '
+            f'target="_blank" rel="noopener noreferrer">{e(orca_stats.formatted_installs)} opt-in installs</a> '
+            f"({e(recent_note)}anonymous opt-in telemetry only, actual installs are higher).</p>"
+        )
+    else:
+        stage_bar_right_html = f'<span class="badge">{e(prod["coverLabel"])} · v{e(prod["version"])}</span>'
+        orca_stats_html = ""
+
     support_panel = (
         f'<p>Open an issue on <a class="inline-link" href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or post in <a class="inline-link" href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer">{e(config["wowDiscordLabel"])}</a>.</p>'
         if is_wow
@@ -780,7 +825,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         <div class="stage-card">
           <div class="stage-bar">
             <span class="badge badge-accent">{e(prod['categoryLabel'])}</span>
-            <span class="badge">{e(prod['coverLabel'])} · v{e(prod['version'])}</span>
+            {stage_bar_right_html}
           </div>
           <div class="stage-media">
             <img src="{e(prod['coverImage'])}" alt="{e(prod['coverAlt'])}" width="1080" height="675" fetchpriority="high">
@@ -810,6 +855,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
           <p>{e(prod['requirementsExtra'])}</p>
           <p><strong>License:</strong> {e(license_sentence)}</p>
           {palette_credit_html}
+          {orca_stats_html}
           <ul class="asset-list">
             {asset_items}
           </ul>

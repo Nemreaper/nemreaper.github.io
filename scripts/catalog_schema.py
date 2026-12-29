@@ -9,6 +9,7 @@ rules live in a single fail-closed module with dynamic product-count support.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -129,6 +130,16 @@ def _validate_slash_commands(commands: Any, owner_label: str) -> None:
 ALLOWED_VIDEO_KEYS: frozenset[str] = frozenset(
     {"url", "thumbnail", "thumbnailAlt", "title", "caption", "duration"}
 )
+ORCA_PLUGIN_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9-]*$")
+
+
+def _validate_orca_plugin_id(plugin_id: Any, owner_label: str) -> None:
+    if plugin_id is None:
+        return
+    if not isinstance(plugin_id, str) or not ORCA_PLUGIN_ID_RE.match(plugin_id):
+        raise CatalogValidationError(
+            f"{owner_label} 'orcaPluginId' must match '<publisher>.<plugin-id>' (got {plugin_id!r})."
+        )
 
 
 def _validate_video(video: Any, owner_label: str) -> None:
@@ -213,6 +224,7 @@ def validate_catalog_spec(spec: dict[str, Any]) -> list[dict[str, Any]]:
         _validate_media_gallery(item.get("mediaGallery"), label)
         _validate_slash_commands(item.get("slashCommands"), label)
         _validate_video(item.get("video"), label)
+        _validate_orca_plugin_id(item.get("orcaPluginId"), label)
 
         if category == "wow-addon":
             if not _is_non_empty_str(item.get("curseforgeUrl")):
@@ -297,6 +309,7 @@ def validate_product(prod: dict[str, Any]) -> None:
     _validate_media_gallery(prod.get("mediaGallery"), f"Product '{repo_name}'")
     _validate_slash_commands(prod.get("slashCommands"), f"Product '{repo_name}'")
     _validate_video(prod.get("video"), f"Product '{repo_name}'")
+    _validate_orca_plugin_id(prod.get("orcaPluginId"), f"Product '{repo_name}'")
 
     if prod["category"] == "wow-addon":
         if not prod.get("curseforgeUrl"):

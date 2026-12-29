@@ -385,6 +385,10 @@ code {
   border-color: #E09548;
   color: #E8A864;
 }
+.badge-orca-stats {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
 
 .inline-link {
   color: #FF8533;
@@ -514,6 +518,12 @@ code {
   padding: 10px 14px;
   background: #080B10;
   border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stage-bar-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex-wrap: wrap;
 }
 .stage-tabs {
@@ -710,6 +720,12 @@ code {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.product-meta-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex-wrap: wrap;
 }
 .product-title-header {

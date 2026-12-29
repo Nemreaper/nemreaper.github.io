@@ -337,6 +337,7 @@ def _build_product_record(
         "issuesUrl": f"https://github.com/{owner}/{repo}/issues",
         "curseforgeUrl": item.get("curseforgeUrl"),
         "marketplaceUrl": item.get("marketplaceUrl"),
+        "orcaPluginId": item.get("orcaPluginId"),
         "compatibility": compatibility,
         "details": details,
         "requirementsExtra": item.get("requirementsExtra", ""),

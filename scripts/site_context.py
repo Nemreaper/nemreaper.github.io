@@ -14,7 +14,7 @@ import html
 import json
 import re
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,7 @@ from catalog_schema import (
     validate_guides_document,
     validate_products_document,
 )
+from orca_stats import OrcaDiscoverStats
 
 TOKEN_RE = re.compile(r"\{\{([a-zA-Z0-9_]+)\}\}")
 
@@ -284,6 +285,7 @@ class SiteContext:
     generated_at: str
     keybind_bundle_version: str
     keybind_asset_versions: dict[str, str]
+    orca_stats: OrcaDiscoverStats = field(default_factory=OrcaDiscoverStats)
 
 
 def build_site_context(
@@ -294,6 +296,7 @@ def build_site_context(
     root: Path,
     *,
     spec_doc: dict[str, Any] | None = None,
+    orca_stats: OrcaDiscoverStats | None = None,
 ) -> SiteContext:
     """Validate all inputs and build an immutable SiteContext with single token preparation."""
     validate_config(config)
@@ -359,4 +362,5 @@ def build_site_context(
         generated_at=str(data.get("generatedAt", "")),
         keybind_bundle_version=kb_bundle_ver,
         keybind_asset_versions=kb_asset_versions,
+        orca_stats=orca_stats if orca_stats is not None else OrcaDiscoverStats(),
     )

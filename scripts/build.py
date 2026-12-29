@@ -20,6 +20,7 @@ from pathlib import Path
 
 from catalog_schema import CatalogValidationError
 from html_renderer import build_404_page, render_all_pages
+from orca_stats import OrcaDiscoverStats, fetch_orca_stats, load_orca_stats_file
 from site_context import build_site_context, e
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -114,6 +115,17 @@ def main() -> None:
     parser.add_argument("--guides", type=Path, default=DEFAULT_GUIDES)
     parser.add_argument("--faq", type=Path, default=DEFAULT_FAQ)
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument(
+        "--orca-stats-file",
+        type=Path,
+        default=None,
+        help="Optional local JSON file matching https://orca.dev/plugins/stats.json for offline builds.",
+    )
+    parser.add_argument(
+        "--no-orca-stats",
+        action="store_true",
+        help="Skip fetching live Orca Discover stats during static site generation.",
+    )
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -121,6 +133,13 @@ def main() -> None:
     data = json.loads(args.data.read_text(encoding="utf-8"))
     guides_doc = json.loads(args.guides.read_text(encoding="utf-8"))
     faq_doc = json.loads(args.faq.read_text(encoding="utf-8"))
+
+    if args.no_orca_stats:
+        orca_stats = OrcaDiscoverStats()
+    elif args.orca_stats_file is not None:
+        orca_stats = load_orca_stats_file(args.orca_stats_file)
+    else:
+        orca_stats = fetch_orca_stats()
 
     try:
         ctx = build_site_context(
@@ -130,6 +149,7 @@ def main() -> None:
             faq_doc,
             ROOT,
             spec_doc=spec_doc,
+            orca_stats=orca_stats,
         )
     except CatalogValidationError as exc:
         fail(str(exc))

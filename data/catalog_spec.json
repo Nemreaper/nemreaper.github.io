@@ -822,6 +822,7 @@
       ],
       "specsSummary": "38 SVG Icons · Orca",
       "manifestFile": "orca-plugin.json",
+      "orcaPluginId": "nemreaper.nem-obsidian",
       "relatedGuide": "/guides/",
       "video": null
     },
@@ -870,6 +871,7 @@
       ],
       "specsSummary": "Windows · edge-tts",
       "manifestFile": "orca-plugin.json",
+      "orcaPluginId": "nemreaper.nem-voice",
       "compatibilityTemplate": "Windows only; Orca {engineVersion}, Python 3, edge-tts, and FFmpeg (ffplay)",
       "relatedGuide": "/guides/orca-voice-setup/",
       "video": null
