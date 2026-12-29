@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T16:44:16Z",
+  "generatedAt": "2026-12-29T19:30:29Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -636,12 +636,12 @@
       "shortName": "PvP Coach",
       "accent": "#F97316",
       "themeClass": "theme-pvp-coach",
-      "version": "1.3.0",
-      "tag": "v1.3.0",
+      "version": "1.4.0",
+      "tag": "v1.4.0",
       "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-PvP-Coach",
       "releaseUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v1.3.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v1.4.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -700,23 +700,23 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-PvP-Coach-v1.3.0-macos-universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.3.0/Nem-PvP-Coach-v1.3.0-macos-universal.zip",
-          "sizeBytes": 13405823
+          "name": "Nem-PvP-Coach-v1.4.0-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.4.0/Nem-PvP-Coach-v1.4.0-macos-universal.zip",
+          "sizeBytes": 13625758
         },
         {
-          "name": "Nem-PvP-Coach-v1.3.0-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.3.0/Nem-PvP-Coach-v1.3.0-windows-x64-setup.exe",
-          "sizeBytes": 7170057
+          "name": "Nem-PvP-Coach-v1.4.0-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.4.0/Nem-PvP-Coach-v1.4.0-windows-x64-setup.exe",
+          "sizeBytes": 7314679
         },
         {
-          "name": "Nem-PvP-Coach-v1.3.0-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.3.0/Nem-PvP-Coach-v1.3.0-windows-x64.zip",
-          "sizeBytes": 7090907
+          "name": "Nem-PvP-Coach-v1.4.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.4.0/Nem-PvP-Coach-v1.4.0-windows-x64.zip",
+          "sizeBytes": 7327266
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.3.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.4.0/SHA256SUMS.txt",
           "sizeBytes": 319
         }
       ],
