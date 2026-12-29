@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T22:12:11Z",
+  "generatedAt": "2026-12-29T11:35:30Z",
   "githubOwner": "Nemreaper",
   "productCount": 13,
   "products": [
@@ -23,6 +23,7 @@
       "issuesUrl": "https://github.com/Nemreaper/NemUISwap/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-ui-swap",
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
       "details": {
         "talentLoadoutCount": 262,
@@ -139,7 +140,7 @@
         "thumbnail": "/assets/images/nem-ui-swap-video-thumb.webp",
         "thumbnailAlt": "Nem: UI Swap 1:46 walkthrough thumbnail showing PvE to PvP one-command UI swap",
         "title": "Watch Nem: UI Swap Walkthrough on YouTube",
-        "caption": "1:46 Walkthrough · Opens on YouTube",
+        "caption": "1:46 Walkthrough \u00b7 Opens on YouTube",
         "duration": "1:46"
       }
     },
@@ -162,6 +163,7 @@
       "issuesUrl": "https://github.com/Nemreaper/NemTankAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-tank-alerts",
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
       "details": {
         "retailMin": "12.0.1",
@@ -283,6 +285,7 @@
       "issuesUrl": "https://github.com/Nemreaper/NemHealerAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-healer-alerts",
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
       "details": {
         "retailMin": "12.0.1",
@@ -399,6 +402,7 @@
       "issuesUrl": "https://github.com/Nemreaper/NemDpsAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-dps-alerts",
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
       "details": {
         "retailMin": "12.0.1",
@@ -520,6 +524,7 @@
       "issuesUrl": "https://github.com/Nemreaper/NemPetAlerts/issues",
       "curseforgeUrl": "https://www.curseforge.com/wow/addons/nem-pet-alerts",
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft Retail (12.0.1 through 12.2.0 / Midnight) and WoW Forever (16001)",
       "details": {
         "retailMin": "12.0.1",
@@ -631,15 +636,16 @@
       "shortName": "PvP Coach",
       "accent": "#F97316",
       "themeClass": "theme-pvp-coach",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
-      "publishedAt": "2026-12-26",
+      "version": "1.2.2",
+      "tag": "v1.2.2",
+      "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-PvP-Coach",
       "releaseUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v1.0.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/tag/v1.2.2",
       "issuesUrl": "https://github.com/Nemreaper/Nem-PvP-Coach/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "Windows x64 (Setup.exe installer or portable ZIP) and macOS Universal (Apple Silicon & Intel); bundled Nem PvP Logger v1.0.0 (Retail 12.2.0, 12.1.7)",
       "details": {
         "bundledAddon": {
@@ -694,23 +700,23 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-PvP-Coach-v1.0.0-macos-universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.0.0/Nem-PvP-Coach-v1.0.0-macos-universal.zip",
-          "sizeBytes": 12486477
+          "name": "Nem-PvP-Coach-v1.2.2-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.2.2/Nem-PvP-Coach-v1.2.2-macos-universal.zip",
+          "sizeBytes": 13251885
         },
         {
-          "name": "Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.0.0/Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe",
-          "sizeBytes": 6823625
+          "name": "Nem-PvP-Coach-v1.2.2-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.2.2/Nem-PvP-Coach-v1.2.2-windows-x64-setup.exe",
+          "sizeBytes": 7111338
         },
         {
-          "name": "Nem-PvP-Coach-v1.0.0-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.0.0/Nem-PvP-Coach-v1.0.0-windows-x64.zip",
-          "sizeBytes": 6552874
+          "name": "Nem-PvP-Coach-v1.2.2-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.2.2/Nem-PvP-Coach-v1.2.2-windows-x64.zip",
+          "sizeBytes": 7004025
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.0.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-PvP-Coach/releases/download/v1.2.2/SHA256SUMS.txt",
           "sizeBytes": 319
         }
       ],
@@ -726,15 +732,16 @@
       "shortName": "Blitz Caller",
       "accent": "#FFD426",
       "themeClass": "theme-blitz-caller",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
-      "publishedAt": "2026-12-26",
+      "version": "1.1.0",
+      "tag": "v1.1.0",
+      "publishedAt": "2026-12-27",
       "repoUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v1.0.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v1.1.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "Windows x64 (Setup.exe installer or portable ZIP) and macOS Universal (Apple Silicon & Intel); bundled Nem: Blitz Bridge v1.0.2 (Retail 12.1.7)",
       "details": {
         "bundledAddon": {
@@ -798,27 +805,27 @@
       "assets": [
         {
           "name": "NemBlitzBridge-120107.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzBridge-120107.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.0/NemBlitzBridge-120107.zip",
           "sizeBytes": 13734
         },
         {
-          "name": "NemBlitzCaller-v1.0.0-macOS-Universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-macOS-Universal.zip",
-          "sizeBytes": 8494303
+          "name": "NemBlitzCaller-v1.1.0-macOS-Universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.0/NemBlitzCaller-v1.1.0-macOS-Universal.zip",
+          "sizeBytes": 8529791
         },
         {
-          "name": "NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
-          "sizeBytes": 5340969
+          "name": "NemBlitzCaller-v1.1.0-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.0/NemBlitzCaller-v1.1.0-windows-x64-setup.exe",
+          "sizeBytes": 5352315
         },
         {
-          "name": "NemBlitzCaller-v1.0.0-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/NemBlitzCaller-v1.0.0-windows-x64.zip",
-          "sizeBytes": 4344924
+          "name": "NemBlitzCaller-v1.1.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.0/NemBlitzCaller-v1.1.0-windows-x64.zip",
+          "sizeBytes": 4362506
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.0.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.0/SHA256SUMS.txt",
           "sizeBytes": 414
         }
       ],
@@ -834,15 +841,16 @@
       "shortName": "WoW Keybinds",
       "accent": "#00E5FF",
       "themeClass": "theme-keybinds",
-      "version": "2.0.11",
-      "tag": "v2.0.11",
-      "publishedAt": "2026-12-25",
+      "version": "2.0.12",
+      "tag": "v2.0.12",
+      "publishedAt": "2026-12-28",
       "repoUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds",
       "releaseUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.11",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/tag/v2.0.12",
       "issuesUrl": "https://github.com/Nemreaper/Nem-WoW-Keybinds/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft Retail Midnight (12.1.7); install the Myslot addon from CurseForge for .txt import",
       "details": {
         "wowPatch": "12.1.7",
@@ -891,18 +899,18 @@
       "relatedGuide": "/guides/keybinds-myslot-import/",
       "assets": [
         {
-          "name": "Nem-WoW-Keybinds-v2.0.11-Myslot-Imports.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.11/Nem-WoW-Keybinds-v2.0.11-Myslot-Imports.zip",
-          "sizeBytes": 365695
+          "name": "Nem-WoW-Keybinds-v2.0.12-Myslot-Imports.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.12/Nem-WoW-Keybinds-v2.0.12-Myslot-Imports.zip",
+          "sizeBytes": 365369
         },
         {
-          "name": "Nem-WoW-Keybinds-v2.0.11.zip",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.11/Nem-WoW-Keybinds-v2.0.11.zip",
-          "sizeBytes": 22799605
+          "name": "Nem-WoW-Keybinds-v2.0.12.zip",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.12/Nem-WoW-Keybinds-v2.0.12.zip",
+          "sizeBytes": 33844126
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.11/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-WoW-Keybinds/releases/download/v2.0.12/SHA256SUMS.txt",
           "sizeBytes": 205
         }
       ],
@@ -927,6 +935,7 @@
       "issuesUrl": "https://github.com/Nemreaper/Nem-WoW-Forever-Keybinds/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "World of Warcraft: Forever (1.60.1, PvE only); install the Myslot addon for .txt import",
       "details": {
         "wowPatch": "1.60.1",
@@ -996,15 +1005,16 @@
       "shortName": "Sim Coach",
       "accent": "#22D968",
       "themeClass": "theme-sim-coach",
-      "version": "1.0.0",
-      "tag": "v1.0.0",
-      "publishedAt": "2026-12-26",
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-Sim-Coach",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v1.0.0",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v1.2.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
+      "orcaPluginId": null,
       "compatibility": "Windows x64 (Setup.exe installer or portable ZIP + simcoach.exe CLI) and macOS Universal (Apple Silicon & Intel); Retail Midnight 40 specs",
       "details": {},
       "requirementsExtra": "MIT licensed (official simc is downloaded separately under GPL-3.0). Install the SimulationCraft addon from CurseForge so /simc works in-game. Checks GitHub for updates (with lockstep in-app self-updates) and downloads game data from Raidbots and simulationcraft.org. Unsigned community build (on macOS Sequoia: System Settings -> Privacy & Security -> Open Anyway). Ships SHA256SUMS.txt.",
@@ -1054,23 +1064,23 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-Sim-Coach-v1.0.0-macos-universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.0.0/Nem-Sim-Coach-v1.0.0-macos-universal.zip",
-          "sizeBytes": 11339857
+          "name": "Nem-Sim-Coach-v1.2.0-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.0/Nem-Sim-Coach-v1.2.0-macos-universal.zip",
+          "sizeBytes": 11814279
         },
         {
-          "name": "Nem-Sim-Coach-v1.0.0-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.0.0/Nem-Sim-Coach-v1.0.0-windows-x64-setup.exe",
-          "sizeBytes": 6101489
+          "name": "Nem-Sim-Coach-v1.2.0-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.0/Nem-Sim-Coach-v1.2.0-windows-x64-setup.exe",
+          "sizeBytes": 6359435
         },
         {
-          "name": "Nem-Sim-Coach-v1.0.0-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.0.0/Nem-Sim-Coach-v1.0.0-windows-x64.zip",
-          "sizeBytes": 5857316
+          "name": "Nem-Sim-Coach-v1.2.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.0/Nem-Sim-Coach-v1.2.0-windows-x64.zip",
+          "sizeBytes": 6145554
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.0.0/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.0/SHA256SUMS.txt",
           "sizeBytes": 319
         }
       ],
@@ -1086,12 +1096,12 @@
       "shortName": "Obsidian Orca",
       "accent": "#E09548",
       "themeClass": "theme-obsidian-orca",
-      "version": "1.1.4",
-      "tag": "v1.1.4",
-      "publishedAt": "2026-12-24",
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/tag/v1.1.4",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/tag/v1.2.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-Orca/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -1147,13 +1157,13 @@
       "relatedGuide": "/guides/",
       "assets": [
         {
-          "name": "Nem-Obsidian-Orca-v1.1.4.zip",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.1.4/Nem-Obsidian-Orca-v1.1.4.zip",
-          "sizeBytes": 196566
+          "name": "Nem-Obsidian-Orca-v1.2.0.zip",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.2.0/Nem-Obsidian-Orca-v1.2.0.zip",
+          "sizeBytes": 197534
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.1.4/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-Orca/releases/download/v1.2.0/SHA256SUMS.txt",
           "sizeBytes": 95
         }
       ],
@@ -1248,15 +1258,16 @@
       "shortName": "Obsidian",
       "accent": "#CD7F32",
       "themeClass": "theme-obsidian-vscode",
-      "version": "1.0.5",
-      "tag": "v1.0.5",
-      "publishedAt": "2026-12-24",
+      "version": "1.1.0",
+      "tag": "v1.1.0",
+      "publishedAt": "2026-12-29",
       "repoUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/tag/v1.0.5",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/tag/v1.1.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": "https://marketplace.visualstudio.com/items?itemName=Nemreaper.nem-obsidian",
+      "orcaPluginId": null,
       "compatibility": "Visual Studio Code ^1.85.0 (Windows, macOS, Linux); manual .vsix for VS Code forks",
       "details": {
         "engineName": "VS Code",
@@ -1313,13 +1324,13 @@
       "relatedGuide": "/guides/",
       "assets": [
         {
-          "name": "nem-obsidian-1.0.5.vsix",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.0.5/nem-obsidian-1.0.5.vsix",
-          "sizeBytes": 55042
+          "name": "nem-obsidian-1.1.0.vsix",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.1.0/nem-obsidian-1.1.0.vsix",
+          "sizeBytes": 56050
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.0.5/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Obsidian-VSCode/releases/download/v1.1.0/SHA256SUMS.txt",
           "sizeBytes": 90
         }
       ],

@@ -601,31 +601,23 @@ def test_all_capture_imgs_have_exact_header_dimensions(live_dist: Path) -> None:
 
 
 def test_desktop_apps_v1_0_0_and_windows_setup_installers(live_dist: Path) -> None:
+    products = json.loads((SITE_ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]
+    by_slug = {p["slug"]: p for p in products}
+
     expected_apps = (
-        (
-            "blitz-caller",
-            "NemBlitzCaller-v1.0.0-windows-x64-setup.exe",
-            "NemBlitzCaller-v1.0.0-windows-x64.zip",
-            "NemBlitzCaller-v1.0.0-macOS-Universal.zip",
-        ),
-        (
-            "pvp-coach",
-            "Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe",
-            "Nem-PvP-Coach-v1.0.0-windows-x64.zip",
-            "Nem-PvP-Coach-v1.0.0-macos-universal.zip",
-        ),
-        (
-            "sim-coach",
-            "Nem-Sim-Coach-v1.0.0-windows-x64-setup.exe",
-            "Nem-Sim-Coach-v1.0.0-windows-x64.zip",
-            "Nem-Sim-Coach-v1.0.0-macos-universal.zip",
-        ),
+        ("blitz-caller", "NemBlitzCaller", "macOS-Universal"),
+        ("pvp-coach", "Nem-PvP-Coach", "macos-universal"),
+        ("sim-coach", "Nem-Sim-Coach", "macos-universal"),
     )
 
     downloads_html = (live_dist / "downloads" / "index.html").read_text(encoding="utf-8")
-    for slug, setup_exe, win_zip, mac_zip in expected_apps:
+    for slug, prefix, mac_suffix in expected_apps:
+        tag = by_slug[slug]["tag"]
+        setup_exe = f"{prefix}-{tag}-windows-x64-setup.exe"
+        win_zip = f"{prefix}-{tag}-windows-x64.zip"
+        mac_zip = f"{prefix}-{tag}-{mac_suffix}.zip"
         page_html = (live_dist / "wow" / "apps" / slug / "index.html").read_text(encoding="utf-8")
-        assert "v1.0.0" in page_html
+        assert tag in page_html
         assert setup_exe in page_html
         assert win_zip in page_html
         assert mac_zip in page_html
@@ -636,7 +628,8 @@ def test_desktop_apps_v1_0_0_and_windows_setup_installers(live_dist: Path) -> No
         assert setup_exe in downloads_html
 
     guide_html = (live_dist / "guides" / "desktop-apps-first-launch" / "index.html").read_text(encoding="utf-8")
-    assert "Nem-PvP-Coach-v1.0.0-windows-x64-setup.exe" in guide_html
+    pvp_tag = by_slug["pvp-coach"]["tag"]
+    assert f"Nem-PvP-Coach-{pvp_tag}-windows-x64-setup.exe" in guide_html
     assert "Setup.exe" in guide_html
 
 
