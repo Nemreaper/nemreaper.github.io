@@ -81,7 +81,7 @@ REQUIRED_GUIDE_STRINGS: tuple[str, ...] = (
     "ogImage",
 )
 
-VALID_CATEGORIES: tuple[str, ...] = ("wow-addon", "wow-app", "dev-tool")
+VALID_CATEGORIES: tuple[str, ...] = ("wow-addon", "wow-app", "desktop-app", "dev-tool")
 VALID_GUIDE_CATEGORIES: tuple[str, ...] = ("wow", "dev")
 
 

@@ -27,13 +27,15 @@ CSP_CONTENT = (
 
 NAV_ITEMS: tuple[tuple[str, str, str], ...] = (
     ("WoW Addons", "/wow/addons/", "addons"),
-    ("WoW Apps", "/wow/apps/", "apps"),
+    ("Desktop Apps", "/wow/apps/", "apps"),
     ("Keybind Builder", "/keybinds/", "keybinds"),
     ("Dev Tools", "/tools/", "tools"),
     ("Guides", "/guides/", "guides"),
     ("Downloads", "/downloads/", "downloads"),
     ("FAQ", "/faq/", "faq"),
 )
+
+APP_CATEGORIES: tuple[str, ...] = ("wow-app", "desktop-app")
 
 
 def fmt_bytes(n: int) -> str:
@@ -153,14 +155,14 @@ def render_page(
             <img src="/assets/img/brand-avatar.webp" alt="Nemreaper logo" class="brand-mark" width="36" height="36">
             <span>NEM<span class="brand-name-accent">REAPER</span></span>
           </a>
-          <p class="footer-meta">{total_count} public WoW and editor projects by Nemreaper.</p>
+          <p class="footer-meta">{total_count} public game and editor projects by Nemreaper.</p>
         </div>
         <div class="footer-col">
-          <h2 class="footer-col-title">World of Warcraft</h2>
+          <h2 class="footer-col-title">Games &amp; Desktop Apps</h2>
           <ul>
             <li><a href="/wow/addons/">WoW Addons ({addon_count})</a></li>
-            <li><a href="/wow/apps/">WoW Apps &amp; Keybinds ({wow_app_count})</a></li>
-            <li><a href="/guides/">WoW Setup Guides</a></li>
+            <li><a href="/wow/apps/">Desktop Apps &amp; Keybinds ({wow_app_count})</a></li>
+            <li><a href="/guides/">Setup Guides</a></li>
             <li><a href="{e(discord_url)}" target="_blank" rel="noopener noreferrer">{e(discord_label)}</a></li>
           </ul>
         </div>
@@ -189,7 +191,7 @@ def render_page(
             <img src="/assets/img/brand-avatar.webp" alt="Nemreaper logo" class="brand-mark" width="36" height="36">
             <span>NEM<span class="brand-name-accent">REAPER</span></span>
           </a>
-          <p class="footer-meta">{total_count} public WoW and editor projects by Nemreaper.</p>
+          <p class="footer-meta">{total_count} public game and editor projects by Nemreaper.</p>
         </div>
         <div class="footer-col">
           <h2 class="footer-col-title">Dev &amp; Editor Tools</h2>
@@ -311,8 +313,9 @@ def render_product_card(prod: dict[str, Any], orca_stats: OrcaPluginStats | None
     else:
         meta_right_html = f'<span class="badge">{meta_right}</span>'
 
+    filter_cat = "desktop-app" if prod["category"] in APP_CATEGORIES else prod["category"]
     return f"""
-      <article class="product-card {e(prod['themeClass'])}" data-cat="{e(prod['category'])}">
+      <article class="product-card {e(prod['themeClass'])}" data-cat="{e(filter_cat)}">
         <a href="{e(prod['route'])}" class="product-thumb" aria-label="Open {e(prod['displayName'])} product page">
           <img class="cover" src="{e(prod['coverImage'])}" alt="{e(prod['coverAlt'])}" width="1080" height="675" loading="lazy">
         </a>
@@ -391,14 +394,14 @@ def build_homepage(ctx: SiteContext) -> str:
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">{total_count} Public Projects · Retail Midnight, WoW Forever &amp; Editor Tools</div>
+          <div class="eyebrow">{total_count} Public Projects · WoW, Path of Exile 2 &amp; Editor Tools</div>
           <h1>{e(config['siteTagline'])}</h1>
           <p class="hero-lead">
             I'm Nemreaper. Everything here started because I wanted cleaner alerts in Retail and WoW Forever, faster PvP and sim review on my desktop, or a high-contrast theme I could stare at for hours without eye strain. Most projects are MIT licensed. Check each project's license.
           </p>
           <div class="hero-ctas">
             <a href="/wow/addons/" class="btn btn-primary">WoW Addons</a>
-            <a href="/wow/apps/" class="btn">WoW Apps &amp; Keybinds</a>
+            <a href="/wow/apps/" class="btn">Desktop Apps &amp; Keybinds</a>
             <a href="/tools/" class="btn btn-ghost">Dev &amp; Editor Tools</a>
           </div>
           <div class="stat-strip">
@@ -408,7 +411,7 @@ def build_homepage(ctx: SiteContext) -> str:
             </div>
             <div class="stat-cell">
               <span class="stat-val">{apps_stat_val}</span>
-              <span class="stat-lbl">WoW Apps &amp; Keybinds</span>
+              <span class="stat-lbl">Desktop Apps &amp; Keybinds</span>
             </div>
             <div class="stat-cell">
               <span class="stat-val">{dev_tool_count}</span>
@@ -470,7 +473,7 @@ def build_homepage(ctx: SiteContext) -> str:
           <div class="filter-bar" role="group" aria-label="Filter products" data-filter-group="productGrid">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All {total_count}</button>
             <button type="button" class="filter-btn" data-filter="wow-addon" aria-pressed="false">WoW Addons ({addon_count})</button>
-            <button type="button" class="filter-btn" data-filter="wow-app" aria-pressed="false">WoW Apps &amp; Keybinds ({wow_app_count})</button>
+            <button type="button" class="filter-btn" data-filter="desktop-app" aria-pressed="false">Desktop Apps &amp; Keybinds ({wow_app_count})</button>
             <button type="button" class="filter-btn" data-filter="dev-tool" aria-pressed="false">Dev &amp; Editor Tools ({dev_tool_count})</button>
           </div>
         </div>
@@ -517,7 +520,7 @@ def build_homepage(ctx: SiteContext) -> str:
         title="Nemreaper | WoW Addons, Desktop Tools & Editor Themes",
         description=(
             f"Public hub for Nemreaper's {addon_count} World of Warcraft addons, "
-            f"{desktop_app_count} WoW desktop apps, {keybind_count} keybind sets, "
+            f"{desktop_app_count} desktop apps, {keybind_count} keybind sets, "
             f"and {dev_tool_count} VS Code and Orca tools."
         ),
         og_image=config["defaultOgImage"],
@@ -530,7 +533,7 @@ def build_homepage(ctx: SiteContext) -> str:
 def build_category_hub(
     ctx: SiteContext,
     *,
-    category: str,
+    category: str | tuple[str, ...],
     route: str,
     active_nav: str,
     eyebrow: str,
@@ -540,12 +543,14 @@ def build_category_hub(
     description: str,
     extra_callout: str,
     allow_discord: bool,
+    discord_cta_label: str = "WoW Discord",
 ) -> str:
     config = ctx.config
-    subset = [p for p in ctx.products if p["category"] == category]
+    categories = (category,) if isinstance(category, str) else category
+    subset = [p for p in ctx.products if p["category"] in categories]
     cards = "".join(render_product_card(p, _product_orca_stats(ctx, p)) for p in subset)
     support_cta = (
-        f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WoW Discord</a>'
+        f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">{e(discord_cta_label)}</a>'
         if allow_discord
         else f'<a href="{e(config["githubProfileUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub Issues</a>'
     )
@@ -588,12 +593,21 @@ def build_category_hub(
 
 def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
     config = ctx.config
-    is_wow = prod["category"] in ("wow-addon", "wow-app")
-    active_nav = "addons" if prod["category"] == "wow-addon" else ("apps" if prod["category"] == "wow-app" else "tools")
+    is_game = prod["category"] in ("wow-addon", *APP_CATEGORIES)
+    is_wow_only = prod["category"] in ("wow-addon", "wow-app")
+    active_nav = (
+        "addons"
+        if prod["category"] == "wow-addon"
+        else ("apps" if prod["category"] in APP_CATEGORIES else "tools")
+    )
     parent_label, parent_route = (
         ("WoW Addons", "/wow/addons/")
         if prod["category"] == "wow-addon"
-        else (("WoW Apps & Keybinds", "/wow/apps/") if prod["category"] == "wow-app" else ("Dev & Editor Tools", "/tools/"))
+        else (
+            ("Desktop Apps & Keybinds", "/wow/apps/")
+            if prod["category"] in APP_CATEGORIES
+            else ("Dev & Editor Tools", "/tools/")
+        )
     )
 
     dl_url, dl_label = primary_download_link(prod)
@@ -614,8 +628,11 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         ctas.insert(0, '<a href="/keybinds/" class="btn btn-primary">Open Interactive Keybind Builder</a>')
     ctas.append(f'<a href="{e(prod["repoUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Source</a>')
     ctas.append(f'<a href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Issues</a>')
-    if is_wow:
-        ctas.append(f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WoW Discord</a>')
+    if is_game:
+        discord_btn_label = "WoW Discord" if is_wow_only else "Discord"
+        ctas.append(
+            f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">{discord_btn_label}</a>'
+        )
 
     stat_3_val = "11 Locales" if prod["category"] == "wow-addon" else prod["publishedAt"]
     stat_3_lbl = "All 11 WoW Locales" if prod["category"] == "wow-addon" else "Latest Release"
@@ -760,9 +777,10 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         stage_bar_right_html = f'<span class="badge">{e(prod["coverLabel"])} · v{e(prod["version"])}</span>'
         orca_stats_html = ""
 
+    discord_support_label = config["wowDiscordLabel"] if is_wow_only else "Nem's Nexus Discord"
     support_panel = (
-        f'<p>Open an issue on <a class="inline-link" href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or post in <a class="inline-link" href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer">{e(config["wowDiscordLabel"])}</a>.</p>'
-        if is_wow
+        f'<p>Open an issue on <a class="inline-link" href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or post in <a class="inline-link" href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer">{e(discord_support_label)}</a>.</p>'
+        if is_game
         else f'<p>Report bugs or request changes directly on <a class="inline-link" href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Editor and Orca tools are supported exclusively through GitHub.</p>'
     )
 
@@ -770,7 +788,15 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         p
         for p in ctx.products
         if p["slug"] != prod["slug"]
-        and ((p["category"] == "dev-tool") if not is_wow else (p["category"] == prod["category"]))
+        and (
+            (p["category"] == "dev-tool")
+            if not is_game
+            else (
+                p["category"] in APP_CATEGORIES
+                if prod["category"] in APP_CATEGORIES
+                else p["category"] == prod["category"]
+            )
+        )
     ][:4]
     related_cards = "".join(f"""
       <article class="product-card {e(r['themeClass'])}">
@@ -923,7 +949,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         active_nav=active_nav,
         body_html=body,
         theme_class=prod["themeClass"],
-        allow_discord=is_wow,
+        allow_discord=is_game,
     )
 
 
@@ -1210,7 +1236,7 @@ def build_keybind_builder_page(ctx: SiteContext) -> str:
       <div class="container">
         <div class="kb-hero-top">
           <div>
-            <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/wow/apps/">WoW Apps &amp; Keybinds</a><span>/</span><span>Keybind Builder</span></div>
+            <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/wow/apps/">Desktop Apps &amp; Keybinds</a><span>/</span><span>Keybind Builder</span></div>
             <div class="eyebrow">Retail Midnight · 40 Specs · Zero Backend · Pure-JS Myslot v42</div>
             <h1>Interactive Keybind Builder</h1>
             <p class="kb-hero-lead">Adapt Nem WoW Keybinds to your mouse and hand reach, inspect bars or the 9-zone cross-spec matrix, and export a verified Myslot v42 import string locally in your browser.</p>
@@ -1518,16 +1544,17 @@ def render_all_pages(ctx: SiteContext) -> list[tuple[str, str]]:
             "/wow/apps/",
             build_category_hub(
                 ctx,
-                category="wow-app",
+                category=APP_CATEGORIES,
                 route="/wow/apps/",
                 active_nav="apps",
                 eyebrow=f"{desktop_app_count} Desktop Apps & {keybind_count} Keybind Sets",
-                heading="WoW Apps & Keybinds",
+                heading="Desktop Apps & Keybinds",
                 lead="Local Windows and macOS tools for WoW arena combat-log review, Battleground Blitz shotcalling, SimulationCraft upgrade ranking, and Path of Exile 2 leveling, plus unified Retail Midnight (40 specs) and WoW Forever 1.60.1 (28 PvE specs) keybind sets.",
-                title="WoW Apps & Keybinds | Nemreaper",
+                title="Desktop Apps & Keybinds | Nemreaper",
                 description=f"{desktop_app_count} local desktop apps for World of Warcraft and Path of Exile 2 plus unified Retail and WoW Forever keybind sets.",
                 extra_callout='<div class="callout"><strong>First-launch tip:</strong> Desktop apps are unsigned community builds with <code>SHA256SUMS.txt</code>. They check GitHub for updates. Sim Coach and PoE2 Companion also fetch game or filter data on demand. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">SmartScreen &amp; Gatekeeper Guide</a>.</div>',
                 allow_discord=True,
+                discord_cta_label="Discord",
             ),
         ),
         (

@@ -61,13 +61,16 @@ def read_image_dimensions(path: Path) -> tuple[int, int]:
     raise CatalogValidationError(f"Could not read PNG/WebP pixel dimensions from '{path}'.")
 
 
+APP_CATEGORIES: tuple[str, ...] = ("wow-app", "desktop-app")
+
+
 def compute_catalog_counts(products: list[dict[str, Any]]) -> dict[str, int]:
     addon_count = sum(1 for p in products if p["category"] == "wow-addon")
-    wow_app_count = sum(1 for p in products if p["category"] == "wow-app")
+    wow_app_count = sum(1 for p in products if p["category"] in APP_CATEGORIES)
     keybind_count = sum(
         1
         for p in products
-        if p["category"] == "wow-app"
+        if p["category"] in APP_CATEGORIES
         and ("keybind" in p["slug"].lower() or "keybind" in p["categoryLabel"].lower())
     )
     desktop_app_count = wow_app_count - keybind_count

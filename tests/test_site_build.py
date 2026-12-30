@@ -225,8 +225,8 @@ def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, delta
     assert f"All {expected_n} projects live publicly" in home_html
     assert f"All {expected_n} public projects" in home_html
     assert f">All {expected_n}<" in home_html
-    assert f"{expected_n} public WoW and editor projects by Nemreaper." in home_html
-    assert f"{expected_n} public WoW and editor projects by Nemreaper." in tools_html
+    assert f"{expected_n} public game and editor projects by Nemreaper." in home_html
+    assert f"{expected_n} public game and editor projects by Nemreaper." in tools_html
     assert f"all {expected_n} public Nemreaper" in downloads_html
     assert f"All {expected_n} repositories have public source code on GitHub." in faq_html
 
@@ -356,6 +356,15 @@ def test_poe2_companion_card_and_page(live_dist: Path) -> None:
     assert "Path of Exile 2 · Desktop App" in home_html
     assert "/assets/img/icon-poe2-companion.png" in home_html
     assert "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/latest" in home_html
+    assert "Desktop Apps &amp; Keybinds" in home_html
+    assert "WoW Apps &amp; Keybinds" not in home_html
+    assert ">Desktop Apps<" in home_html
+    assert ">WoW Apps<" not in home_html
+
+    apps_hub_html = (live_dist / "wow" / "apps" / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Desktop Apps &amp; Keybinds</h1>" in apps_hub_html
+    assert "WoW Apps &amp; Keybinds" not in apps_hub_html
+    assert "Nem PoE2 Companion" in apps_hub_html
 
     page_html = (live_dist / "apps" / "poe2-companion" / "index.html").read_text(encoding="utf-8")
     assert "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/latest" in page_html
@@ -363,6 +372,16 @@ def test_poe2_companion_card_and_page(live_dist: Path) -> None:
     assert "NeverSink" in page_html
     assert "Trade2" in page_html
     assert "-dev" not in page_html
+    # Non-WoW taxonomy & breadcrumb lock
+    assert '<a href="/wow/apps/">Desktop Apps &amp; Keybinds</a><span>/</span><span>Nem PoE2 Companion</span>' in page_html
+    assert "More in Desktop Apps &amp; Keybinds" in page_html
+    assert "WoW Apps &amp; Keybinds" not in page_html
+    assert ">WoW Discord<" not in page_html
+    # Windows-only & plain copy lock
+    assert "On Windows (recommended)" not in page_html
+    assert "next-up frontier highlights" not in page_html
+    assert "next passive node highlights" in page_html
+    assert "Run the per-user Windows Setup.exe installer" in page_html
 
 
 def test_schema_rejects_invalid_guides_faq_spec_and_assets(tmp_path: Path) -> None:
