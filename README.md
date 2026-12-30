@@ -46,7 +46,7 @@ GitHub Actions only runs `python scripts/build.py` from the committed `data/prod
 2. Check `data/catalog_spec.json` if the release changed any curated details not stored in GitHub release metadata:
    - `NemUISwap`: `details.talentLoadoutCount` and feature bullets
    - `Nem-WoW-Keybinds` / `Nem-WoW-Forever-Keybinds`: `details.wowPatch`, `details.profileCount`, `details.specCount`, and `compatibilityStatic`
-   - `Nem-PvP-Coach`, `Nem-Blitz-Caller`, `Nem-Sim-Coach`: map/rule/spec counts or new app screenshots
+   - `Nem-PvP-Coach`, `Nem-Blitz-Caller`, `Nem-Sim-Coach`, `Nem-PoE2-Companion`: map/rule/spec counts or new app screenshots
    - Any addon: newly added or renamed slash commands in `slashCommands`
    - Any product: optional `video` field if a walkthrough video is added
 3. Rebuild and inspect locally:

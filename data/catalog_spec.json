@@ -773,6 +773,56 @@
       "video": null
     },
     {
+      "repo": "Nem-PoE2-Companion",
+      "slug": "poe2-companion",
+      "route": "/apps/poe2-companion/",
+      "category": "wow-app",
+      "categoryLabel": "Path of Exile 2 · Desktop App",
+      "displayName": "Nem PoE2 Companion",
+      "shortName": "PoE2 Companion",
+      "accent": "#FF6A00",
+      "themeClass": "theme-poe2-companion",
+      "tagline": "Offline-first Path of Exile 2 leveling guide, interactive passive tree with click order, gear priority ladders, instant Trade2 search, NeverSink loot filters, and campaign permanent bonus tracker.",
+      "whatItSolves": "Alt-tabbing between leveling guides, passive planners, trade searches, loot filters, and campaign bonus checklists slows down every Path of Exile 2 run. Nem PoE2 Companion keeps your Act 1-6 leveling brackets, click-order passive tree, gear priorities, instant Trade2 links, NeverSink presets, and permanent bonus tracker in one local Windows app.",
+      "features": [
+        "Offline-first Path of Exile 2 (1.0) leveling guide with Act 1-6 brackets, skill and support gem rows, and town vendor regex search",
+        "Interactive vector passive tree with connected click-order numbering, next-up frontier highlights, and read-only Client.txt progress tracking",
+        "1:1 PoE 2 Paper Doll with #1-#6 gear priority ladders, clipboard item paste (Ctrl+V), and 1-click official Trade2 upgrade search",
+        "One-click NeverSink PoE 2 loot filter preset deployment (Regular through Uber Strict) with .bak safety backups",
+        "Per-build Acts 1-6 campaign permanent bonus tracker (weapon set passives, Spirit, resists, and life) plus an always-on-top compact Mini-Bar",
+        "Zero memory reading, zero game automation, and zero POESESSID or cloud accounts; ships a zero-UAC Windows Setup.exe installer, portable ZIP, and SHA256SUMS.txt"
+      ],
+      "requirementsExtra": "MIT licensed. Reads Client.txt strictly read-only with zero memory reading, zero game automation, and zero POESESSID access. Clicking Deploy Filter fetches official NeverSink-Filter-for-PoE2 presets on demand, and optional update checks query GitHub Releases with SHA-256 verification. Unsigned community build: use Windows SmartScreen 'Run anyway' on first launch. Ships SHA256SUMS.txt.",
+      "quickInstall": "On Windows (recommended), run the per-user Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP from GitHub Releases. Launch NemPoE2Companion.exe, confirm your Client.txt and PoE 2 filter folder paths in Settings, pick a starter build or import a .build / PoB2 XML file, and use Ctrl+1 through Ctrl+3 to switch tabs.",
+      "supportChannel": "wow-discord-and-github",
+      "coverImage": "/assets/img/cover-poe2-companion.webp",
+      "coverLabel": "Illustration",
+      "coverAlt": "Nem PoE2 Companion desktop app showing Path of Exile 2 leveling guide, passive tree click order, gear priority ladder, and NeverSink filter deploy",
+      "iconImage": "/assets/img/icon-poe2-companion.png",
+      "ogImage": "/assets/og/og-poe2-companion.jpg",
+      "mediaGallery": [],
+      "slashPrimary": "Windows",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "Ctrl+1 / Ctrl+2 / Ctrl+3",
+          "desc": "Switch between 1. Leveling Guide, 2. Passive Tree, and 3. Gear & Trade"
+        },
+        {
+          "cmd": "Ctrl+V (Gear & Trade)",
+          "desc": "Paste a copied PoE 2 item from your clipboard to evaluate stats against your build priority ladder"
+        },
+        {
+          "cmd": "Pin Mini-Bar",
+          "desc": "Toggle the single-row always-on-top Mini-Bar with live zone/level, lead gem link, vendor regex copy, and next unclaimed bonus"
+        }
+      ],
+      "specsSummary": "PoE 2 1.0 · Win x64",
+      "compatibilityStatic": "Windows x64 (Setup.exe installer or portable ZIP); Path of Exile 2 (1.0) read-only Client.txt companion",
+      "relatedGuide": "/guides/desktop-apps-first-launch/",
+      "video": null
+    },
+    {
       "repo": "Nem-Obsidian-Orca",
       "slug": "obsidian-orca",
       "route": "/tools/obsidian-orca/",

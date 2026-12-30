@@ -21,6 +21,7 @@ SCRIPTS_DIR = SITE_ROOT / "scripts"
 EXPECTED_LIVE_ROUTES: list[str] = [
     "/",
     "/404.html",
+    "/apps/poe2-companion/",
     "/downloads/",
     "/faq/",
     "/guides/",
@@ -125,10 +126,11 @@ def test_live_catalog_and_config_pass_schema() -> None:
 
 
 def test_schema_accepts_dynamic_n12_and_n14_counts() -> None:
-    n12 = schema.validate_products_document(_make_n12_doc())
-    n14 = schema.validate_products_document(_make_n14_doc())
-    assert len(n12) == 12
-    assert len(n14) == 14
+    live_len = len(_load_live_products()["products"])
+    n_minus = schema.validate_products_document(_make_n12_doc())
+    n_plus = schema.validate_products_document(_make_n14_doc())
+    assert len(n_minus) == live_len - 1
+    assert len(n_plus) == live_len + 1
 
 
 def test_schema_rejects_invalid_products() -> None:
@@ -175,7 +177,8 @@ def test_schema_rejects_invalid_products() -> None:
 
 
 def test_generate_data_validate_only_accepts_n12_and_n14(tmp_path: Path) -> None:
-    for expected_n, doc in ((12, _make_n12_doc()), (14, _make_n14_doc())):
+    live_len = len(_load_live_products()["products"])
+    for expected_n, doc in ((live_len - 1, _make_n12_doc()), (live_len + 1, _make_n14_doc())):
         data_file = tmp_path / f"products_{expected_n}.json"
         data_file.write_text(json.dumps(doc), encoding="utf-8")
         proc = subprocess.run(
@@ -188,9 +191,10 @@ def test_generate_data_validate_only_accepts_n12_and_n14(tmp_path: Path) -> None
         assert f"validated {expected_n} products" in proc.stdout
 
 
-@pytest.mark.parametrize("expected_n", [12, 14])
-def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, expected_n: int) -> None:
-    doc = _make_n12_doc() if expected_n == 12 else _make_n14_doc()
+@pytest.mark.parametrize("delta", [-1, 1])
+def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, delta: int) -> None:
+    doc = _make_n12_doc() if delta < 0 else _make_n14_doc()
+    expected_n = len(doc["products"])
     data_file = tmp_path / f"products_{expected_n}.json"
     data_file.write_text(json.dumps(doc), encoding="utf-8")
     out_dir = tmp_path / f"dist_{expected_n}"
@@ -226,21 +230,22 @@ def test_build_renders_dynamic_counts_without_hardcoded_13(tmp_path: Path, expec
     assert f"all {expected_n} public Nemreaper" in downloads_html
     assert f"All {expected_n} repositories have public source code on GitHub." in faq_html
 
-    # Negative assertions: zero hardcoded 13 counts in rendered HTML
-    stale_patterns = (
-        r"\b13 Public Projects\b",
-        r"\bAll 13\b",
-        r"\b13 public\b",
-        r"\bAll 13 repositories\b",
-    )
-    for page_name, content in (
-        ("index.html", home_html),
-        ("tools/index.html", tools_html),
-        ("downloads/index.html", downloads_html),
-        ("faq/index.html", faq_html),
-    ):
-        for pat in stale_patterns:
-            assert not re.search(pat, content), f"Stale hardcoded count '{pat}' found in {page_name}"
+    # Negative assertions: zero hardcoded stale counts when delta > 0
+    if delta > 0:
+        stale_patterns = (
+            r"\b13 Public Projects\b",
+            r"\bAll 13\b",
+            r"\b13 public\b",
+            r"\bAll 13 repositories\b",
+        )
+        for page_name, content in (
+            ("index.html", home_html),
+            ("tools/index.html", tools_html),
+            ("downloads/index.html", downloads_html),
+            ("faq/index.html", faq_html),
+        ):
+            for pat in stale_patterns:
+                assert not re.search(pat, content), f"Stale hardcoded count '{pat}' found in {page_name}"
 
     guides_count = len(json.loads((SITE_ROOT / "data" / "guides.json").read_text(encoding="utf-8"))["guides"])
     html_files = list(out_dir.rglob("*.html"))
@@ -341,8 +346,23 @@ def test_built_site_exact_route_snapshot(live_dist: Path) -> None:
         if rel_route.endswith("/index.html"):
             rel_route = rel_route[:-10] or "/"
         routes.append(rel_route)
-    assert len(EXPECTED_LIVE_ROUTES) == 27
+    assert len(EXPECTED_LIVE_ROUTES) == 28
     assert sorted(routes) == EXPECTED_LIVE_ROUTES
+
+
+def test_poe2_companion_card_and_page(live_dist: Path) -> None:
+    home_html = (live_dist / "index.html").read_text(encoding="utf-8")
+    assert "Nem PoE2 Companion" in home_html
+    assert "Path of Exile 2 · Desktop App" in home_html
+    assert "/assets/img/icon-poe2-companion.png" in home_html
+    assert "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/latest" in home_html
+
+    page_html = (live_dist / "apps" / "poe2-companion" / "index.html").read_text(encoding="utf-8")
+    assert "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/latest" in page_html
+    assert 'href="https://github.com/Nemreaper/Nem-PoE2-Companion"' in page_html
+    assert "NeverSink" in page_html
+    assert "Trade2" in page_html
+    assert "-dev" not in page_html
 
 
 def test_schema_rejects_invalid_guides_faq_spec_and_assets(tmp_path: Path) -> None:

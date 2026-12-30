@@ -612,6 +612,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         ctas = [f'<a href="{e(dl_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Releases</a>']
     if prod["slug"] == "keybinds":
         ctas.insert(0, '<a href="/keybinds/" class="btn btn-primary">Open Interactive Keybind Builder</a>')
+    ctas.append(f'<a href="{e(prod["repoUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Source</a>')
     ctas.append(f'<a href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Issues</a>')
     if is_wow:
         ctas.append(f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WoW Discord</a>')
@@ -1520,12 +1521,12 @@ def render_all_pages(ctx: SiteContext) -> list[tuple[str, str]]:
                 category="wow-app",
                 route="/wow/apps/",
                 active_nav="apps",
-                eyebrow=f"{desktop_app_count} WoW Desktop Apps & {keybind_count} Keybind Sets",
+                eyebrow=f"{desktop_app_count} Desktop Apps & {keybind_count} Keybind Sets",
                 heading="WoW Apps & Keybinds",
-                lead="Local Windows and macOS tools for arena combat-log review, Battleground Blitz shotcalling, and SimulationCraft upgrade ranking, plus unified Retail Midnight (40 specs) and WoW Forever 1.60.1 (28 PvE specs) keybind sets.",
+                lead="Local Windows and macOS tools for WoW arena combat-log review, Battleground Blitz shotcalling, SimulationCraft upgrade ranking, and Path of Exile 2 leveling, plus unified Retail Midnight (40 specs) and WoW Forever 1.60.1 (28 PvE specs) keybind sets.",
                 title="WoW Apps & Keybinds | Nemreaper",
-                description=f"{desktop_app_count} local Windows and macOS World of Warcraft desktop apps plus unified Retail and WoW Forever keybind sets.",
-                extra_callout='<div class="callout"><strong>First-launch tip:</strong> Desktop apps are unsigned community builds with <code>SHA256SUMS.txt</code>. They check GitHub for updates. Sim Coach also downloads game data. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">SmartScreen &amp; Gatekeeper Guide</a>.</div>',
+                description=f"{desktop_app_count} local desktop apps for World of Warcraft and Path of Exile 2 plus unified Retail and WoW Forever keybind sets.",
+                extra_callout='<div class="callout"><strong>First-launch tip:</strong> Desktop apps are unsigned community builds with <code>SHA256SUMS.txt</code>. They check GitHub for updates. Sim Coach and PoE2 Companion also fetch game or filter data on demand. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">SmartScreen &amp; Gatekeeper Guide</a>.</div>',
                 allow_discord=True,
             ),
         ),
