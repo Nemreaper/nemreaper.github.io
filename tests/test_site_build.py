@@ -365,6 +365,13 @@ def test_poe2_companion_card_and_page(live_dist: Path) -> None:
     assert "<h1>Desktop Apps &amp; Keybinds</h1>" in apps_hub_html
     assert "WoW Apps &amp; Keybinds" not in apps_hub_html
     assert "Nem PoE2 Companion" in apps_hub_html
+    assert "Path of Exile 2 leveling (Windows)" in apps_hub_html
+
+    # Mobile nav breakpoint guard (>= 980px so Desktop Apps nav never clips at 821-965px)
+    styles_css = (SITE_ROOT / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
+    site_js = (SITE_ROOT / "assets" / "js" / "site.js").read_text(encoding="utf-8")
+    assert "@media (max-width: 1000px)" in styles_css
+    assert "window.innerWidth > 1000" in site_js
 
     page_html = (live_dist / "apps" / "poe2-companion" / "index.html").read_text(encoding="utf-8")
     assert "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/latest" in page_html

@@ -63,7 +63,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820 && isDrawerOpen()) {
+      if (window.innerWidth > 1000 && isDrawerOpen()) {
         setDrawerOpen(false);
       }
     });
