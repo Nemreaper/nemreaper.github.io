@@ -823,6 +823,56 @@
       "video": null
     },
     {
+      "repo": "Nem-Diablo4-Companion",
+      "slug": "diablo4-companion",
+      "route": "/apps/diablo4-companion/",
+      "category": "desktop-app",
+      "categoryLabel": "Diablo IV · Desktop App",
+      "displayName": "Nem Diablo 4 Companion",
+      "shortName": "Diablo 4 Companion",
+      "accent": "#E62038",
+      "themeClass": "theme-diablo4-companion",
+      "tagline": "Offline-first Diablo IV (Lord of Hatred, Season 16) leveling and endgame companion with interactive vector Skill Tree, rotated 5-board Paragon canvases, class-adaptive Paper Doll, diablo.trade deep-links, and 1-click Loot Filter presets.",
+      "whatItSolves": "Alt-tabbing between Maxroll guides, skill trees, rotated Paragon boards, gear checklists, loot filters, and trade searches slows down every Diablo IV session. Nem Diablo 4 Companion keeps your Level 1-70 leveling and Endgame (Lv 70+) progression, 21x21 Paragon boards, 7-slot Talisman and Charms, verified diablo.trade deep-links, and loot filter presets in one local Windows app.",
+      "features": [
+        "Offline-first Diablo IV (Lord of Hatred, Season 16) catalog with 4 bundled Starter Presets (Blessed Hammer Paladin, Apocalypse Warlock, Crushing Hand Spiritborn, Barrage Rogue) from Level 1 through Endgame (Lv 70+)",
+        "Interactive vector Skill Tree canvas with cursor-centered zoom/pan, skill search, docked Skill Step Ledger, leveling budget caps, single NEXT point callout, and respec refund tracking",
+        "Endgame Paragon canvas rendering up to 5 rotated 21x21 Paragon Boards with facing-gate bridges, toggleable Glyph radius overlays (3/4/5), B1-B5 centering chips, and single NEXT pathing",
+        "Class-adaptive Paper Doll (2/3/4 weapon slots) plus inline 7-slot Talisman and 6 Charms tray, Greater Affixes, Masterworking (0-25), Gems vs. Runewords, and phase-scoped slot checklists",
+        "Cloudflare-safe diablo.trade deep-links with 1-click affix copy chips, 1-click Loot Filter Preset copying (Maxroll Light/Medium/Strict + Custom), and an always-on-top Compact Mini-Bar (540x46)",
+        "Zero memory reading, zero game hooks, zero automation, and strictly user-initiated Maxroll imports; ships a zero-UAC Windows Setup.exe installer, portable ZIP, and SHA256SUMS.txt"
+      ],
+      "requirementsExtra": "MIT licensed. Zero memory reading, zero game hooks, and zero game automation. Clicking + Import or Attach Companion Guide fetches Maxroll build pages strictly on demand with a 2 MiB cap and local caching; diablo.trade buttons open verified URLs in your default browser with zero scraping. Optional update checks query GitHub Releases with SHA-256 verification. Unsigned community build: use Windows SmartScreen 'Run anyway' on first launch. Ships SHA256SUMS.txt.",
+      "quickInstall": "Run the per-user Windows Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP from GitHub Releases. Launch NemDiablo4Companion.exe, pick one of the 4 bundled Season 16 Starter Presets or click + Import for a Maxroll guide, and use Ctrl+1 through Ctrl+4 to switch tabs.",
+      "supportChannel": "discord-and-github",
+      "coverImage": "/assets/img/cover-diablo4-companion.webp",
+      "coverLabel": "Illustration",
+      "coverAlt": "Nem Diablo 4 Companion desktop app showing Diablo IV Season 16 build guide, rotated 21x21 Paragon boards, gear and trade inspector, and loot filter presets",
+      "iconImage": "/assets/img/icon-diablo4-companion.png",
+      "ogImage": "/assets/og/og-diablo4-companion.jpg",
+      "mediaGallery": [],
+      "slashPrimary": "Windows",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "Ctrl+1 / Ctrl+2 / Ctrl+3 / Ctrl+4",
+          "desc": "Switch between 1. Build Guide, 2. Skill Tree, 3. Paragon, and 4. Gear & Trade"
+        },
+        {
+          "cmd": "+ Import (Maxroll)",
+          "desc": "User-initiated HTTPS import of a Maxroll leveling or endgame build guide with local caching"
+        },
+        {
+          "cmd": "Compact Mini-Bar",
+          "desc": "Toggle the 540x46 always-on-top bar with active progression profile, Level/Paragon counters, next Skill/Paragon cue, and 1-click Loot Filter copy"
+        }
+      ],
+      "specsSummary": "Diablo IV S16 · Win x64",
+      "compatibilityStatic": "Windows x64 (Setup.exe installer or portable ZIP); Diablo IV (Lord of Hatred, Season 16) offline-first companion",
+      "relatedGuide": "/guides/desktop-apps-first-launch/",
+      "video": null
+    },
+    {
       "repo": "Nem-Obsidian-Orca",
       "slug": "obsidian-orca",
       "route": "/tools/obsidian-orca/",

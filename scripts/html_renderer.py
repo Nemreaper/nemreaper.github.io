@@ -394,7 +394,7 @@ def build_homepage(ctx: SiteContext) -> str:
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">{total_count} Public Projects · WoW, Path of Exile 2 &amp; Editor Tools</div>
+          <div class="eyebrow">{total_count} Public Projects · WoW, Path of Exile 2, Diablo IV &amp; Editor Tools</div>
           <h1>{e(config['siteTagline'])}</h1>
           <p class="hero-lead">
             I'm Nemreaper. Everything here started because I wanted cleaner alerts in Retail and WoW Forever, faster PvP and sim review on my desktop, or a high-contrast theme I could stare at for hours without eye strain. Most projects are MIT licensed. Check each project's license.
@@ -1549,10 +1549,10 @@ def render_all_pages(ctx: SiteContext) -> list[tuple[str, str]]:
                 active_nav="apps",
                 eyebrow=f"{desktop_app_count} Desktop Apps & {keybind_count} Keybind Sets",
                 heading="Desktop Apps & Keybinds",
-                lead="Local desktop tools for WoW arena combat-log review, Battleground Blitz shotcalling, and SimulationCraft upgrade ranking (Windows and macOS) plus Path of Exile 2 leveling (Windows), alongside unified Retail Midnight (40 specs) and WoW Forever 1.60.1 (28 PvE specs) keybind sets.",
+                lead="Local desktop tools for WoW arena combat-log review, Battleground Blitz shotcalling, and SimulationCraft upgrade ranking (Windows and macOS) plus Path of Exile 2 leveling (Windows) and Diablo IV Season 16 leveling and endgame (Windows), alongside unified Retail Midnight (40 specs) and WoW Forever 1.60.1 (28 PvE specs) keybind sets.",
                 title="Desktop Apps & Keybinds | Nemreaper",
-                description=f"{desktop_app_count} local desktop apps for World of Warcraft and Path of Exile 2 plus unified Retail and WoW Forever keybind sets.",
-                extra_callout='<div class="callout"><strong>First-launch tip:</strong> Desktop apps are unsigned community builds with <code>SHA256SUMS.txt</code>. They check GitHub for updates. Sim Coach and PoE2 Companion also fetch game or filter data on demand. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">SmartScreen &amp; Gatekeeper Guide</a>.</div>',
+                description=f"{desktop_app_count} local desktop apps for World of Warcraft, Path of Exile 2, and Diablo IV plus unified Retail and WoW Forever keybind sets.",
+                extra_callout='<div class="callout"><strong>First-launch tip:</strong> Desktop apps are unsigned community builds with <code>SHA256SUMS.txt</code>. They check GitHub for updates. Sim Coach, PoE2 Companion, and Diablo 4 Companion also fetch game, filter, or Maxroll build data on demand. See the <a class="inline-link" href="/guides/desktop-apps-first-launch/">SmartScreen &amp; Gatekeeper Guide</a>.</div>',
                 allow_discord=True,
                 discord_cta_label="Discord",
             ),

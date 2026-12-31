@@ -21,6 +21,7 @@ SCRIPTS_DIR = SITE_ROOT / "scripts"
 EXPECTED_LIVE_ROUTES: list[str] = [
     "/",
     "/404.html",
+    "/apps/diablo4-companion/",
     "/apps/poe2-companion/",
     "/downloads/",
     "/faq/",
@@ -346,7 +347,7 @@ def test_built_site_exact_route_snapshot(live_dist: Path) -> None:
         if rel_route.endswith("/index.html"):
             rel_route = rel_route[:-10] or "/"
         routes.append(rel_route)
-    assert len(EXPECTED_LIVE_ROUTES) == 28
+    assert len(EXPECTED_LIVE_ROUTES) == 29
     assert sorted(routes) == EXPECTED_LIVE_ROUTES
 
 
@@ -388,6 +389,47 @@ def test_poe2_companion_card_and_page(live_dist: Path) -> None:
     assert "On Windows (recommended)" not in page_html
     assert "next-up frontier highlights" not in page_html
     assert "next passive node highlights" in page_html
+    assert "Run the per-user Windows Setup.exe installer" in page_html
+
+
+def test_diablo4_companion_card_and_page(live_dist: Path) -> None:
+    products = _load_live_products()["products"]
+    d4 = next(p for p in products if p["slug"] == "diablo4-companion")
+    assert d4["version"] == "0.1.0"
+    assert d4["tag"] == "v0.1.0"
+    assert d4["accent"] == "#E62038"
+    assert d4["repoUrl"] == "https://github.com/Nemreaper/Nem-Diablo4-Companion"
+    assert d4["releaseTagUrl"] == "https://github.com/Nemreaper/Nem-Diablo4-Companion/releases/tag/v0.1.0"
+
+    home_html = (live_dist / "index.html").read_text(encoding="utf-8")
+    assert "Nem Diablo 4 Companion" in home_html
+    assert "Diablo IV · Desktop App" in home_html
+    assert "/assets/img/icon-diablo4-companion.png" in home_html
+    assert "https://github.com/Nemreaper/Nem-Diablo4-Companion/releases/latest" in home_html
+
+    apps_hub_html = (live_dist / "wow" / "apps" / "index.html").read_text(encoding="utf-8")
+    assert "Nem Diablo 4 Companion" in apps_hub_html
+    assert "Diablo IV Season 16 leveling and endgame (Windows)" in apps_hub_html
+
+    page_html = (live_dist / "apps" / "diablo4-companion" / "index.html").read_text(encoding="utf-8")
+    assert "https://github.com/Nemreaper/Nem-Diablo4-Companion/releases/latest" in page_html
+    assert (
+        "https://github.com/Nemreaper/Nem-Diablo4-Companion/releases/download/v0.1.0/"
+        "Nem-Diablo4-Companion-v0.1.0-windows-x64-setup.exe" in page_html
+    )
+    assert 'href="https://github.com/Nemreaper/Nem-Diablo4-Companion"' in page_html
+    assert "theme-diablo4-companion" in page_html
+    assert "/assets/img/cover-diablo4-companion.webp" in page_html
+    assert "/assets/og/og-diablo4-companion.jpg" in page_html
+    assert "diablo.trade" in page_html
+    assert "Paragon" in page_html
+    assert "SHA256SUMS.txt" in page_html
+    assert "-dev" not in page_html
+    # Non-WoW taxonomy & breadcrumb lock
+    assert '<a href="/wow/apps/">Desktop Apps &amp; Keybinds</a><span>/</span><span>Nem Diablo 4 Companion</span>' in page_html
+    assert "More in Desktop Apps &amp; Keybinds" in page_html
+    assert "WoW Apps &amp; Keybinds" not in page_html
+    assert ">WoW Discord<" not in page_html
     assert "Run the per-user Windows Setup.exe installer" in page_html
 
 
