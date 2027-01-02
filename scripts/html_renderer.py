@@ -121,6 +121,8 @@ def render_page(
     canonical = f"{base_url}{route}"
     og_image_abs = f"{base_url}{og_image}" if og_image.startswith("/") else og_image
     github_url = config["githubProfileUrl"]
+    youtube_url = config.get("youtubeUrl", "https://www.youtube.com/@Nemreaper")
+    youtube_label = config.get("youtubeLabel", "YouTube (@Nemreaper)")
     discord_url = config["wowDiscordUrl"]
     discord_label = config["wowDiscordLabel"]
     total_count = counts["total"]
@@ -139,6 +141,9 @@ def render_page(
     )
     drawer_links_html.append(
         f'<li><a href="{e(github_url)}" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>'
+    )
+    drawer_links_html.append(
+        f'<li><a href="{e(youtube_url)}" target="_blank" rel="noopener noreferrer">{e(youtube_label)}</a></li>'
     )
 
     body_cls = f' class="{e(theme_class)}"' if theme_class else ""
@@ -179,6 +184,7 @@ def render_page(
             <li><a href="/downloads/">All Downloads</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="{e(github_url)}" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+            <li><a href="{e(youtube_url)}" target="_blank" rel="noopener noreferrer">{e(youtube_label)}</a></li>
             <li><a href="/faq/#font-licenses">Font &amp; License Notices</a></li>
           </ul>
         </div>
@@ -207,6 +213,7 @@ def render_page(
             <li><a href="/downloads/">All Downloads</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="{e(github_url)}" target="_blank" rel="noopener noreferrer">GitHub Profile &amp; Issues</a></li>
+            <li><a href="{e(youtube_url)}" target="_blank" rel="noopener noreferrer">{e(youtube_label)}</a></li>
             <li><a href="/faq/#font-licenses">Font &amp; License Notices</a></li>
           </ul>
         </div>
@@ -513,12 +520,13 @@ def build_homepage(ctx: SiteContext) -> str:
             <p>Jump into <strong>Nem's Nexus Discord</strong> for bug reports, feature requests, and private combat-log tickets across WoW, PoE 2, and Diablo IV, or open an issue on the project's GitHub repo.</p>
             <div class="panel-actions">
               <a href="{e(config['wowDiscordUrl'])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">{e(config['wowDiscordLabel'])}</a>
+              <a href="{e(config.get('youtubeUrl', 'https://www.youtube.com/@Nemreaper'))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">{e(config.get('youtubeLabel', 'YouTube (@Nemreaper)'))}</a>
               <a href="/downloads/" class="btn btn-sm">All Downloads</a>
             </div>
           </div>
           <div class="panel panel-accent">
-            <h3>For VS Code &amp; Orca Tools</h3>
-            <p>Open an issue directly on the matching GitHub repo under <code>github.com/Nemreaper</code>. The Discord is for gaming projects (WoW, PoE 2, Diablo IV), so GitHub Issues is the right channel for editor tools.</p>
+            <h3>For Dev, Voice &amp; Editor Tools</h3>
+            <p>Open an issue directly on the matching GitHub repo under <code>github.com/Nemreaper</code>. The Discord is for gaming projects (WoW, PoE 2, Diablo IV), so GitHub Issues is the right channel for dev, voice, and editor tools.</p>
             <div class="panel-actions">
               {dev_tool_issue_buttons}
             </div>
@@ -671,6 +679,8 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
     if video:
         vid_w, vid_h = ctx.image_dimensions[video["thumbnail"]]
         vid_aria = f'{video["title"]} ({video["duration"]}, opens in a new tab)'
+        yt_channel_url = config.get("youtubeUrl", "https://www.youtube.com/@Nemreaper")
+        yt_channel_label = config.get("youtubeLabel", "YouTube (@Nemreaper)")
         video_html = f"""
     <section class="section section-alt">
       <div class="container">
@@ -679,6 +689,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
             <div class="eyebrow">Walkthrough</div>
             <h2>Video Preview</h2>
           </div>
+          <a href="{e(yt_channel_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">{e(yt_channel_label)}</a>
         </div>
         <div class="yt-preview-wrap">
           <a href="{e(video['url'])}" target="_blank" rel="noopener noreferrer" class="yt-preview-card" aria-label="{e(vid_aria)}">
@@ -1624,12 +1635,12 @@ def render_all_pages(ctx: SiteContext) -> list[tuple[str, str]]:
                 category="dev-tool",
                 route="/tools/",
                 active_nav="tools",
-                eyebrow=f"{dev_tool_count} Dev & Editor Tools · VS Code & Orca",
+                eyebrow=f"{dev_tool_count} Dev & Editor Tools · VS Code, Orca & Gemini",
                 heading="Dev & Editor Tools",
-                lead="High-contrast Nem Obsidian dark and light themes for VS Code and Orca, 38 dual-mode SVG file icons, and a Windows text-to-speech plugin for Orca agent replies.",
+                lead="High-contrast Nem Obsidian dark and light themes for VS Code and Orca, 38 dual-mode SVG file icons, a Windows text-to-speech plugin for Orca agent replies, and a standalone Windows voice sidekick for Google Gemini.",
                 title="Dev & Editor Tools | Nemreaper",
-                description="High-contrast Nem Obsidian themes for VS Code and Orca plus Windows Neural voice readback for Orca.",
-                extra_callout='<div class="callout"><strong>Support channel:</strong> All bug reports and feature requests for VS Code and Orca tools are handled directly through GitHub Issues.</div>',
+                description="High-contrast Nem Obsidian themes for VS Code and Orca plus Windows Neural voice tools for Orca and Google Gemini.",
+                extra_callout='<div class="callout"><strong>Support channel:</strong> All bug reports and feature requests for VS Code, Orca, and Gemini Voice tools are handled directly through GitHub Issues.</div>',
                 allow_discord=False,
             ),
         ),

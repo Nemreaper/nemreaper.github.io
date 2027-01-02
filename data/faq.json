@@ -94,7 +94,7 @@
         {
           "open": true,
           "question": "Where should I report a bug or request a feature?",
-          "answerHtml": "<p><strong>Game Projects (WoW Addons, Desktop Apps &amp; Keybinds):</strong> Post in <a class=\"inline-link\" href=\"{{discord_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem's Nexus Discord</a> or open a GitHub Issue on the matching repository.</p>\n              <p><strong>VS Code &amp; Orca Tools:</strong> Open an issue directly on the matching GitHub repository under <a class=\"inline-link\" href=\"{{github_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Nemreaper</a>. The Discord is for gaming projects (WoW, PoE 2, Diablo IV); use GitHub Issues for editor tools.</p>"
+          "answerHtml": "<p><strong>Game Projects (WoW Addons, Desktop Apps &amp; Keybinds):</strong> Post in <a class=\"inline-link\" href=\"{{discord_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem's Nexus Discord</a> or open a GitHub Issue on the matching repository.</p>\n              <p><strong>Dev, Voice &amp; Editor Tools:</strong> Open an issue directly on the matching GitHub repository under <a class=\"inline-link\" href=\"{{github_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Nemreaper</a>. The Discord is for gaming projects (WoW, PoE 2, Diablo IV); use GitHub Issues for dev, voice, and editor tools.</p>"
         },
         {
           "open": false,

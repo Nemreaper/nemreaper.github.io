@@ -73,6 +73,7 @@
 .theme-forever-keybinds { --accent: #D9893F; --accent-text: #F0A854; --card-accent: #D9893F; }
 .theme-obsidian-orca { --accent: #E09548; --accent-text: #E09548; --card-accent: #E09548; }
 .theme-orca-voice { --accent: #14B8A6; --accent-text: #2DD4BF; --card-accent: #14B8A6; }
+.theme-gemini-voice { --accent: #4770FF; --accent-text: #7A9BFF; --card-accent: #4770FF; }
 .theme-obsidian-vscode { --accent: #CD7F32; --accent-text: #E09548; --card-accent: #CD7F32; }
 
 *, *::before, *::after { box-sizing: border-box; }

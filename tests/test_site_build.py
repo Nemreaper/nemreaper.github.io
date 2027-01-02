@@ -33,6 +33,7 @@ EXPECTED_LIVE_ROUTES: list[str] = [
     "/guides/ui-swap-setup/",
     "/keybinds/",
     "/tools/",
+    "/tools/gemini-voice/",
     "/tools/obsidian-orca/",
     "/tools/obsidian-vscode/",
     "/tools/orca-voice/",
@@ -347,7 +348,7 @@ def test_built_site_exact_route_snapshot(live_dist: Path) -> None:
         if rel_route.endswith("/index.html"):
             rel_route = rel_route[:-10] or "/"
         routes.append(rel_route)
-    assert len(EXPECTED_LIVE_ROUTES) == 29
+    assert len(EXPECTED_LIVE_ROUTES) == 30
     assert sorted(routes) == EXPECTED_LIVE_ROUTES
 
 
@@ -536,7 +537,7 @@ def test_site_context_builds_template_tokens_once(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(site_context, "build_template_tokens", _counting_tokens)
     ctx = site_context.build_site_context(config, data, guides_doc, faq_doc, SITE_ROOT)
     assert calls == 1
-    assert len(ctx.dev_tools) == 3
+    assert len(ctx.dev_tools) == 4
 
 
 def test_fourth_synthetic_dev_tool_and_non_mit_license_render_dynamically(tmp_path: Path) -> None:
@@ -819,3 +820,34 @@ def test_ui_swap_youtube_preview_card_strict_csp_and_no_autoplay(live_dist: Path
     auditor = _CspHtmlAuditParser()
     auditor.feed(html_text)
     assert not auditor.violations, f"CSP HTML violations on /wow/addons/ui-swap/: {auditor.violations}"
+
+
+def test_gemini_voice_and_youtube_channel_links(live_dist: Path) -> None:
+    products = _load_live_products()["products"]
+    gv = next(p for p in products if p["slug"] == "gemini-voice")
+    assert gv["version"] == "0.1.0"
+    assert gv["tag"] == "v0.1.0"
+    assert gv["category"] == "dev-tool"
+    assert gv["licenseLabel"] == "LGPL-3.0"
+    assert gv["repoUrl"] == "https://github.com/Nemreaper/Nem-Gemini-Voice"
+
+    home_html = (live_dist / "index.html").read_text(encoding="utf-8")
+    assert "Nem Gemini Voice" in home_html
+    assert "/assets/img/icon-gemini-voice.png" in home_html
+    assert 'href="https://www.youtube.com/@Nemreaper"' in home_html
+
+    tools_html = (live_dist / "tools" / "index.html").read_text(encoding="utf-8")
+    assert "Nem Gemini Voice" in tools_html
+    assert 'href="https://www.youtube.com/@Nemreaper"' in tools_html
+
+    page_html = (live_dist / "tools" / "gemini-voice" / "index.html").read_text(encoding="utf-8")
+    assert "Nem-Gemini-Voice-v0.1.0-windows-x64-setup.exe" in page_html
+    assert "LGPL-3.0" in page_html
+    assert "discord.gg" not in page_html.lower()
+    assert "Nem-Gemini-Voice-dev" not in page_html
+    assert "-dev/" not in page_html
+    assert '-dev"' not in page_html
+    assert 'href="https://www.youtube.com/@Nemreaper"' in page_html
+
+    ui_swap_html = (live_dist / "wow" / "addons" / "ui-swap" / "index.html").read_text(encoding="utf-8")
+    assert 'href="https://www.youtube.com/@Nemreaper"' in ui_swap_html

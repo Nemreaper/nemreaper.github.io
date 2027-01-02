@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T14:02:05Z",
+  "generatedAt": "2027-01-02T14:29:04Z",
   "githubOwner": "Nemreaper",
-  "productCount": 15,
+  "productCount": 16,
   "products": [
     {
       "repo": "NemUISwap",
@@ -1410,6 +1410,89 @@
           "name": "SHA256SUMS.txt",
           "url": "https://github.com/Nemreaper/Nem-Orca-Voice-Plugin/releases/download/v1.2.3/SHA256SUMS.txt",
           "sizeBytes": 99
+        }
+      ],
+      "video": null
+    },
+    {
+      "repo": "Nem-Gemini-Voice",
+      "slug": "gemini-voice",
+      "route": "/tools/gemini-voice/",
+      "category": "dev-tool",
+      "categoryLabel": "Windows Voice Tool",
+      "displayName": "Nem Gemini Voice",
+      "shortName": "Gemini Voice",
+      "accent": "#4770FF",
+      "themeClass": "theme-gemini-voice",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "publishedAt": "2027-01-01",
+      "repoUrl": "https://github.com/Nemreaper/Nem-Gemini-Voice",
+      "releaseUrl": "https://github.com/Nemreaper/Nem-Gemini-Voice/releases/latest",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Gemini-Voice/releases/tag/v0.1.0",
+      "issuesUrl": "https://github.com/Nemreaper/Nem-Gemini-Voice/issues",
+      "curseforgeUrl": null,
+      "marketplaceUrl": null,
+      "orcaPluginId": null,
+      "compatibility": "Windows x64 (Setup.exe installer or portable ZIP); standalone read-only voice sidekick for Google Gemini (Gemini.exe)",
+      "details": {},
+      "requirementsExtra": "LGPL-3.0-only licensed. Sends cleaned completed Gemini reply text over encrypted HTTPS/WSS to Microsoft's Edge speech service (speech.platform.bing.com) to synthesize neural audio, with zero local audio files and zero telemetry. Optional update checks query GitHub Releases with SHA-256 verification. Unsigned community build: use Windows SmartScreen 'Run anyway' on first launch. Ships SHA256SUMS.txt.",
+      "paletteCredit": null,
+      "hasLicenseFile": true,
+      "licenseLabel": "LGPL-3.0",
+      "licenseFile": "LICENSE",
+      "tagline": "Standalone Windows x64 read-only voice sidekick for the official Google Gemini desktop app.",
+      "whatItSolves": "Listening to long Google Gemini replies while working in another window should not require copying text into a TTS tool or installing Python and FFmpeg. Nem Gemini Voice observes completed Gemini replies read-only via Windows UI Automation and speaks them aloud in-process with pure-Rust Microsoft Edge neural voices.",
+      "features": [
+        "100% read-only Windows UI Automation observer for Gemini.exe with zero focus stealing, zero input injection, and zero game interaction",
+        "Standalone pure-Rust binary with zero Python, zero ffplay.exe, and zero temporary .mp3 files written to disk",
+        "Low-latency Edge TTS v2 synthesis with IPv4 hedging, concurrent chunk prefetching, and in-process symphonia + winmm gapless audio playback",
+        "Independent volume scaling, Windows output-device routing with unplug fallback watchdog, and instant Stop/Skip cancellation",
+        "Non-activating always-on-top Corner Mini-Bar, tray companion, click-to-bind global hotkeys (Ctrl+Alt+F8..F11), Replay Last, and optional Start with Windows",
+        "Zero-UAC per-user Windows Setup.exe installer (recommended) alongside portable Windows x64 ZIP, SHA-256 verified self-updater, and SHA256SUMS.txt"
+      ],
+      "quickInstall": "Run the per-user Windows Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP from GitHub Releases and launch NemGeminiVoice.exe. Pick your preferred neural voice, speech rate, and output device, then use Ctrl+Alt+F8..F11 or the Corner Mini-Bar to control playback.",
+      "supportChannel": "github-issues-only",
+      "coverImage": "/assets/img/cover-gemini-voice.webp",
+      "coverLabel": "Illustration",
+      "coverAlt": "Illustration of Nem Gemini Voice Windows sidekick showing Corner Mini-Bar, read-only UIA status, and global hotkeys",
+      "iconImage": "/assets/img/icon-gemini-voice.png",
+      "ogImage": "/assets/og/og-gemini-voice.jpg",
+      "mediaGallery": [],
+      "locales": null,
+      "slashPrimary": "Ctrl+Alt+F8",
+      "slashAliases": [],
+      "slashCommands": [
+        {
+          "cmd": "Ctrl+Alt+F8..F11",
+          "desc": "Default click-to-bind global hotkeys (Toggle Read-Aloud, Stop/Skip, Replay Last, Toggle Corner Mini-Bar)"
+        },
+        {
+          "cmd": "NemGeminiVoice.exe --probe",
+          "desc": "Inspect live read-only Windows UI Automation elements detected in Gemini.exe"
+        },
+        {
+          "cmd": "NemGeminiVoice.exe --test-tts --play",
+          "desc": "Run a standalone neural TTS synthesis and in-process audio playback check"
+        }
+      ],
+      "specsSummary": "Win x64 \u00b7 Pure Rust",
+      "relatedGuide": "/guides/desktop-apps-first-launch/",
+      "assets": [
+        {
+          "name": "Nem-Gemini-Voice-v0.1.0-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-Gemini-Voice/releases/download/v0.1.0/Nem-Gemini-Voice-v0.1.0-windows-x64-setup.exe",
+          "sizeBytes": 6090921
+        },
+        {
+          "name": "Nem-Gemini-Voice-v0.1.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Gemini-Voice/releases/download/v0.1.0/Nem-Gemini-Voice-v0.1.0-windows-x64.zip",
+          "sizeBytes": 5554275
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Gemini-Voice/releases/download/v0.1.0/SHA256SUMS.txt",
+          "sizeBytes": 218
         }
       ],
       "video": null

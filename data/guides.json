@@ -102,7 +102,7 @@
       "allowDiscord": true,
       "title": "First-Launch Guide: Windows SmartScreen & macOS Gatekeeper",
       "shortTitle": "Desktop Apps First-Launch Guide",
-      "summary": "How to verify SHA-256 checksums and clear Windows SmartScreen or macOS Gatekeeper on first launch for Nem PvP Coach, Nem: Blitz Caller, Nem Sim Coach, Nem PoE2 Companion, and Nem Diablo 4 Companion.",
+      "summary": "How to verify SHA-256 checksums and clear Windows SmartScreen or macOS Gatekeeper on first launch for Nem PvP Coach, Nem: Blitz Caller, Nem Sim Coach, Nem PoE2 Companion, Nem Diablo 4 Companion, and Nem Gemini Voice.",
       "estTime": "2 minutes",
       "toc": [
         ["#why-warning", "1. Why Warnings Appear"],
@@ -110,14 +110,14 @@
         ["#windows-steps", "3. Windows SmartScreen"],
         ["#macos-steps", "4. macOS Gatekeeper"]
       ],
-      "downloads": ["pvp-coach", "blitz-caller", "sim-coach", "poe2-companion", "diablo4-companion"],
+      "downloads": ["pvp-coach", "blitz-caller", "sim-coach", "poe2-companion", "diablo4-companion", "gemini-voice"],
       "ogImage": "/assets/og/og-pvp-coach.jpg",
       "sections": [
         {
           "id": "why-warning",
           "stepNum": 1,
           "heading": "Why Windows &amp; macOS Show a First-Launch Prompt",
-          "bodyHtml": "<p><strong>Nem PvP Coach</strong>, <strong>Nem: Blitz Caller</strong>, <strong>Nem Sim Coach</strong>, <strong>Nem PoE2 Companion</strong>, and <strong>Nem Diablo 4 Companion</strong> are Rust desktop builds published straight from GitHub Releases without paid Windows Authenticode or Apple Developer notarization certificates. On Windows, each app ships a zero-UAC per-user <code>Setup.exe</code> installer (recommended) alongside a portable ZIP; the three WoW desktop apps also ship macOS Universal ZIPs. Because they are unsigned community builds, Windows SmartScreen and macOS Gatekeeper prompt once before running.</p>\n          <p>None of the apps inject into games, read game memory, or upload your files. All desktop apps support in-app SHA-256 verified self-updates from GitHub Releases and ship a <code>SHA256SUMS.txt</code> checksum file. Sim Coach, PoE2 Companion, and Diablo 4 Companion also fetch game, filter, or Maxroll build data strictly on demand.</p>"
+          "bodyHtml": "<p><strong>Nem PvP Coach</strong>, <strong>Nem: Blitz Caller</strong>, <strong>Nem Sim Coach</strong>, <strong>Nem PoE2 Companion</strong>, <strong>Nem Diablo 4 Companion</strong>, and <strong>Nem Gemini Voice</strong> are Rust desktop builds published straight from GitHub Releases without paid Windows Authenticode or Apple Developer notarization certificates. On Windows, each app ships a zero-UAC per-user <code>Setup.exe</code> installer (recommended) alongside a portable ZIP; the three WoW desktop apps also ship macOS Universal ZIPs. Because they are unsigned community builds, Windows SmartScreen and macOS Gatekeeper prompt once before running.</p>\n          <p>None of the apps inject into games, read game memory, or upload your files. All desktop apps support in-app SHA-256 verified self-updates from GitHub Releases and ship a <code>SHA256SUMS.txt</code> checksum file. Sim Coach, PoE2 Companion, and Diablo 4 Companion also fetch game, filter, or Maxroll build data strictly on demand, and Nem Gemini Voice sends completed Gemini reply text to Microsoft's Edge speech service for neural audio synthesis.</p>"
         },
         {
           "id": "verify-sha",
