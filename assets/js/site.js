@@ -70,6 +70,7 @@
   }
 
   // Homepage showcase tab switcher
+  const stageCard = document.getElementById('heroStageCard');
   const stageTabs = Array.from(document.querySelectorAll('.stage-tab[data-shot]'));
   const stageImg = document.getElementById('heroStageImg');
   const stageTitle = document.getElementById('heroStageTitle');
@@ -83,6 +84,9 @@
       btn.setAttribute('aria-selected', String(active));
       btn.setAttribute('tabindex', active ? '0' : '-1');
     });
+    if (stageCard && tab.dataset.theme) {
+      stageCard.className = `stage-card ${tab.dataset.theme}`;
+    }
     if (stageImg) {
       stageImg.src = tab.dataset.shot || '';
       stageImg.alt = tab.dataset.alt || '';
@@ -129,10 +133,16 @@
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
+      const visible = [];
       items.forEach((item) => {
         const match = value === 'all' || item.getAttribute('data-cat') === value;
         item.hidden = !match;
+        item.classList.remove('is-tail');
+        if (match) visible.push(item);
       });
+      if (container.classList.contains('product-grid') && visible.length % 2 === 1) {
+        visible[visible.length - 1].classList.add('is-tail');
+      }
     }
 
     buttons.forEach((btn) => {

@@ -277,7 +277,7 @@ def render_page(
     <div class="container">
       {footer_cols}
       <div class="footer-bottom">
-        <span>Not affiliated with or endorsed by Blizzard Entertainment.</span>
+        <span>Not affiliated with or endorsed by Blizzard Entertainment or Grinding Gear Games.</span>
         <span>Display &amp; UI fonts: Barlow Condensed, Chakra Petch, JetBrains Mono (<a class="inline-link" href="/faq/#font-licenses">SIL OFL 1.1</a>).</span>
       </div>
     </div>
@@ -295,7 +295,11 @@ def _product_orca_stats(ctx: SiteContext, prod: dict[str, Any]) -> OrcaPluginSta
     return stats
 
 
-def render_product_card(prod: dict[str, Any], orca_stats: OrcaPluginStats | None = None) -> str:
+def render_product_card(
+    prod: dict[str, Any],
+    orca_stats: OrcaPluginStats | None = None,
+    is_tail: bool = False,
+) -> str:
     dl_url, dl_label = primary_download_link(prod)
     meta_right = f'v{e(prod["version"])}'
     if prod.get("slashPrimary"):
@@ -314,8 +318,9 @@ def render_product_card(prod: dict[str, Any], orca_stats: OrcaPluginStats | None
         meta_right_html = f'<span class="badge">{meta_right}</span>'
 
     filter_cat = "desktop-app" if prod["category"] in APP_CATEGORIES else prod["category"]
+    tail_cls = " is-tail" if is_tail else ""
     return f"""
-      <article class="product-card {e(prod['themeClass'])}" data-cat="{e(filter_cat)}">
+      <article class="product-card {e(prod['themeClass'])}{tail_cls}" data-cat="{e(filter_cat)}">
         <a href="{e(prod['route'])}" class="product-thumb" aria-label="Open {e(prod['displayName'])} product page">
           <img class="cover" src="{e(prod['coverImage'])}" alt="{e(prod['coverAlt'])}" width="1080" height="675" loading="lazy">
         </a>
@@ -342,7 +347,7 @@ def build_homepage(ctx: SiteContext) -> str:
     products = ctx.products
     counts = ctx.counts
     by_slug = ctx.products_by_slug
-    featured_candidates = ["dps-alerts", "ui-swap", "pvp-coach", "sim-coach", "obsidian-vscode"]
+    featured_candidates = ["dps-alerts", "pvp-coach", "poe2-companion", "diablo4-companion", "obsidian-vscode"]
     featured_slugs = [s for s in featured_candidates if s in by_slug]
     if not featured_slugs:
         featured_slugs = [p["slug"] for p in products[:5]]
@@ -370,11 +375,19 @@ def build_homepage(ctx: SiteContext) -> str:
             f'data-title="{e(p["displayName"])} v{e(p["version"])}" '
             f'data-desc="{e(p["tagline"])}" '
             f'data-href="{e(p["route"])}" '
+            f'data-theme="{e(p["themeClass"])}" '
             f'data-cta="Open {e(p["shortName"])}">{e(p["shortName"])}</button>'
         )
 
     first = by_slug[featured_slugs[0]]
-    cards_html = "".join(render_product_card(p, _product_orca_stats(ctx, p)) for p in products)
+    cards_html = "".join(
+        render_product_card(
+            p,
+            _product_orca_stats(ctx, p),
+            is_tail=(len(products) % 2 == 1 and idx == len(products) - 1),
+        )
+        for idx, p in enumerate(products)
+    )
 
     dev_tool_issue_buttons = "\n              ".join(
         f'<a href="{e(tool["issuesUrl"])}" target="_blank" rel="noopener noreferrer" '
@@ -394,7 +407,7 @@ def build_homepage(ctx: SiteContext) -> str:
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">{total_count} Public Projects · WoW, Path of Exile 2, Diablo IV &amp; Editor Tools</div>
+          <div class="eyebrow">{total_count} Public Projects · WoW, PoE 2, Diablo IV &amp; Editor Tools</div>
           <h1>{e(config['siteTagline'])}</h1>
           <p class="hero-lead">
             I'm Nemreaper. Everything here started because I wanted cleaner alerts in Retail and WoW Forever, faster PvP and sim review on my desktop, or a high-contrast theme I could stare at for hours without eye strain. Most projects are MIT licensed. Check each project's license.
@@ -404,7 +417,7 @@ def build_homepage(ctx: SiteContext) -> str:
             <a href="/wow/apps/" class="btn">Desktop Apps &amp; Keybinds</a>
             <a href="/tools/" class="btn btn-ghost">Dev &amp; Editor Tools</a>
           </div>
-          <div class="stat-strip">
+          <div class="stat-strip stat-strip-kpi">
             <div class="stat-cell">
               <span class="stat-val">{addon_count}</span>
               <span class="stat-lbl">WoW Addons</span>
@@ -424,7 +437,7 @@ def build_homepage(ctx: SiteContext) -> str:
           </div>
         </div>
 
-        <div class="stage-card">
+        <div id="heroStageCard" class="stage-card {e(first['themeClass'])}">
           <div class="stage-bar">
             <div class="stage-tabs" role="tablist" aria-label="Featured projects">
               {"".join(stage_tabs)}
@@ -490,14 +503,14 @@ def build_homepage(ctx: SiteContext) -> str:
           <div>
             <div class="eyebrow">Community &amp; Support</div>
             <h2>Need help or want to request a feature?</h2>
-            <p class="section-sub">WoW projects and editor tools use separate support channels so bug reports go straight to the right place.</p>
+            <p class="section-sub">Game projects and editor tools use separate support channels so bug reports go straight to the right place.</p>
           </div>
           <a href="/guides/" class="btn btn-sm">Setup Guides</a>
         </div>
         <div class="feature-grid">
           <div class="panel panel-accent">
             <h3>For WoW Addons, Desktop Apps &amp; Keybinds</h3>
-            <p>Jump into <strong>Nem's Nexus Discord</strong> for bug reports, feature requests, and private combat-log tickets, or open an issue on the project's GitHub repo.</p>
+            <p>Jump into <strong>Nem's Nexus Discord</strong> for bug reports, feature requests, and private combat-log tickets across WoW, PoE 2, and Diablo IV, or open an issue on the project's GitHub repo.</p>
             <div class="panel-actions">
               <a href="{e(config['wowDiscordUrl'])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">{e(config['wowDiscordLabel'])}</a>
               <a href="/downloads/" class="btn btn-sm">All Downloads</a>
@@ -505,7 +518,7 @@ def build_homepage(ctx: SiteContext) -> str:
           </div>
           <div class="panel panel-accent">
             <h3>For VS Code &amp; Orca Tools</h3>
-            <p>Open an issue directly on the matching GitHub repo under <code>github.com/Nemreaper</code>. The Discord is strictly for WoW projects, so GitHub Issues is the right channel for editor tools.</p>
+            <p>Open an issue directly on the matching GitHub repo under <code>github.com/Nemreaper</code>. The Discord is for gaming projects (WoW, PoE 2, Diablo IV), so GitHub Issues is the right channel for editor tools.</p>
             <div class="panel-actions">
               {dev_tool_issue_buttons}
             </div>
@@ -548,7 +561,14 @@ def build_category_hub(
     config = ctx.config
     categories = (category,) if isinstance(category, str) else category
     subset = [p for p in ctx.products if p["category"] in categories]
-    cards = "".join(render_product_card(p, _product_orca_stats(ctx, p)) for p in subset)
+    cards = "".join(
+        render_product_card(
+            p,
+            _product_orca_stats(ctx, p),
+            is_tail=(len(subset) % 2 == 1 and idx == len(subset) - 1),
+        )
+        for idx, p in enumerate(subset)
+    )
     support_cta = (
         f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">{e(discord_cta_label)}</a>'
         if allow_discord
@@ -626,12 +646,12 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         ctas = [f'<a href="{e(dl_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Releases</a>']
     if prod["slug"] == "keybinds":
         ctas.insert(0, '<a href="/keybinds/" class="btn btn-primary">Open Interactive Keybind Builder</a>')
-    ctas.append(f'<a href="{e(prod["repoUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Source</a>')
-    ctas.append(f'<a href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer" class="btn">Issues</a>')
+    ctas.append(f'<a href="{e(prod["repoUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Source</a>')
+    ctas.append(f'<a href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Issues</a>')
     if is_game:
         discord_btn_label = "WoW Discord" if is_wow_only else "Discord"
         ctas.append(
-            f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">{discord_btn_label}</a>'
+            f'<a href="{e(config["wowDiscordUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">{discord_btn_label}</a>'
         )
 
     stat_3_val = "11 Locales" if prod["category"] == "wow-addon" else prod["publishedAt"]
@@ -684,10 +704,15 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
             img_w, img_h = ctx.image_dimensions[item["src"]]
             cards.append(f"""
             <figure class="media-card">
-              <img src="{e(item['src'])}" alt="{e(item['alt'])}" width="{img_w}" height="{img_h}" loading="lazy">
+              <a class="media-expand-link" href="{e(item['src'])}" target="_blank" rel="noopener noreferrer" aria-label="View full-resolution screenshot: {e(item['caption'])}">
+                <img src="{e(item['src'])}" alt="{e(item['alt'])}" width="{img_w}" height="{img_h}" loading="lazy">
+              </a>
               <figcaption class="media-card-cap">
                 <span>{e(item['caption'])}</span>
-                <span class="badge badge-accent">{e(item['badge'])}</span>
+                <div class="media-cap-meta">
+                  <span class="badge badge-accent">{e(item['badge'])}</span>
+                  <a class="badge media-expand-pill" href="{e(item['src'])}" target="_blank" rel="noopener noreferrer">Full size ↗</a>
+                </div>
               </figcaption>
             </figure>""")
         wrap_cls = "screenshot-single" if len(media_items) == 1 else "feature-grid"
@@ -784,7 +809,7 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         else f'<p>Report bugs or request changes directly on <a class="inline-link" href="{e(prod["issuesUrl"])}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Editor and Orca tools are supported exclusively through GitHub.</p>'
     )
 
-    related = [
+    related_candidates = [
         p
         for p in ctx.products
         if p["slug"] != prod["slug"]
@@ -797,7 +822,10 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
                 else p["category"] == prod["category"]
             )
         )
-    ][:4]
+    ]
+    if prod["category"] == "desktop-app" and not is_wow_only:
+        related_candidates.sort(key=lambda p: (0 if p["category"] == "desktop-app" and "wow" not in p["slug"] and p["slug"] not in ("pvp-coach", "blitz-caller", "sim-coach") else 1))
+    related = related_candidates[:4]
     related_cards = "".join(f"""
       <article class="product-card {e(r['themeClass'])}">
         <div class="product-body">
@@ -814,10 +842,14 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
         </div>
       </article>""" for r in related)
 
+    stat_2_lbl = "Platform" if prod["category"] in APP_CATEGORIES else "Includes"
+    stat_2_val = prod["specsSummary"]
+    if prod["category"] == "desktop-app" and " · " in stat_2_val:
+        stat_2_val = stat_2_val.split(" · ")[-1].strip()
     body = f"""
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
+      <div class="container hero-grid hero-grid-product">
+        <div class="product-hero-head">
           <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="{e(parent_route)}">{e(parent_label)}</a><span>/</span><span>{e(prod['displayName'])}</span></div>
           <div class="eyebrow">{e(prod['categoryLabel'])}</div>
           <div class="product-title-row">
@@ -825,43 +857,51 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
             <h1>{e(prod['displayName'])}</h1>
           </div>
           <p class="hero-tagline">{e(prod['tagline'])}</p>
-          <p class="hero-lead">{e(prod['whatItSolves'])}</p>
-          <div class="hero-ctas">
-            {"".join(ctas)}
+        </div>
+
+        <p class="hero-lead product-hero-lead">{e(prod['whatItSolves'])}</p>
+
+        <div class="hero-ctas product-hero-cta">
+          {"".join(ctas)}
+        </div>
+
+        <div class="stat-strip product-hero-stats">
+          <div class="stat-cell">
+            <span class="stat-val">v{e(prod['version'])}</span>
+            <span class="stat-lbl">Current Release</span>
           </div>
-          <div class="stat-strip">
-            <div class="stat-cell">
-              <span class="stat-val">v{e(prod['version'])}</span>
-              <span class="stat-lbl">Current Release</span>
-            </div>
-            <div class="stat-cell">
-              <span class="stat-val">{e(prod['specsSummary'])}</span>
-              <span class="stat-lbl">Includes</span>
-            </div>
-            <div class="stat-cell">
-              <span class="stat-val">{e(stat_3_val)}</span>
-              <span class="stat-lbl">{e(stat_3_lbl)}</span>
-            </div>
-            <div class="stat-cell">
-              <span class="stat-val">{e(prod['licenseLabel'])}</span>
-              <span class="stat-lbl">License</span>
-            </div>
+          <div class="stat-cell">
+            <span class="stat-val">{e(stat_2_val)}</span>
+            <span class="stat-lbl">{stat_2_lbl}</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val">{e(stat_3_val)}</span>
+            <span class="stat-lbl">{e(stat_3_lbl)}</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-val">{e(prod['licenseLabel'])}</span>
+            <span class="stat-lbl">License</span>
           </div>
         </div>
 
-        <div class="stage-card">
+        <div class="stage-card product-hero-stage">
           <div class="stage-bar">
             <span class="badge badge-accent">{e(prod['categoryLabel'])}</span>
             {stage_bar_right_html}
           </div>
           <div class="stage-media">
-            <img src="{e(prod['coverImage'])}" alt="{e(prod['coverAlt'])}" width="1080" height="675" fetchpriority="high">
+            <a class="media-expand-link" href="{e(prod['coverImage'])}" target="_blank" rel="noopener noreferrer" aria-label="View full-resolution preview of {e(prod['displayName'])}">
+              <img src="{e(prod['coverImage'])}" alt="{e(prod['coverAlt'])}" width="1080" height="675" fetchpriority="high">
+            </a>
           </div>
           <div class="stage-caption">
             <div class="stage-caption-text">
               <strong>Compatibility:</strong> {e(prod['compatibility'])}.
             </div>
-            {license_badge(prod)}
+            <div class="media-cap-meta">
+              {license_badge(prod)}
+              <a class="badge media-expand-pill" href="{e(prod['coverImage'])}" target="_blank" rel="noopener noreferrer">Full size ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -897,29 +937,29 @@ def build_product_page(ctx: SiteContext, prod: dict[str, Any]) -> str:
       <div class="container feature-grid">
         <div>
           <div class="eyebrow">{cmd_title}</div>
-          <h2>{cmd_heading}</h2>
+          <h2 class="block-title">{cmd_heading}</h2>
           <div class="cmd-block">
             {cmd_rows}
           </div>
         </div>
 
-        <div class="panel-stack">
-          <div>
-            <div class="eyebrow">Quick Install &amp; Support</div>
-            <h2>Install &amp; Get Help</h2>
-          </div>
-          <div class="panel">
-            <h3>Quick Install</h3>
-            <p>{e(prod['quickInstall'])}</p>
-            {wow_install_warn}
-            <div class="panel-actions">
-              <a href="{e(prod['relatedGuide'])}" class="btn btn-sm">Read Setup Guide</a>
-              <a href="/downloads/" class="btn btn-ghost btn-sm">All Downloads</a>
+        <div>
+          <div class="eyebrow">Quick Install &amp; Support</div>
+          <h2 class="block-title">Install &amp; Get Help</h2>
+          <div class="panel-stack">
+            <div class="panel">
+              <h3>Quick Install</h3>
+              <p>{e(prod['quickInstall'])}</p>
+              {wow_install_warn}
+              <div class="panel-actions">
+                <a href="{e(prod['relatedGuide'])}" class="btn btn-sm">Read Setup Guide</a>
+                <a href="/downloads/" class="btn btn-ghost btn-sm">All Downloads</a>
+              </div>
             </div>
-          </div>
-          <div class="panel">
-            <h3>Bug Reports &amp; Feedback</h3>
-            {support_panel}
+            <div class="panel">
+              <h3>Bug Reports &amp; Feedback</h3>
+              {support_panel}
+            </div>
           </div>
         </div>
       </div>
@@ -958,9 +998,10 @@ def build_guides_index(ctx: SiteContext) -> str:
     wow_guides = sum(1 for g in guides if g["category"] == "wow")
     dev_guides = sum(1 for g in guides if g["category"] == "dev")
     cards = []
-    for g in guides:
+    for idx, g in enumerate(guides):
+        tail_cls = " is-tail" if (len(guides) % 2 == 1 and idx == len(guides) - 1) else ""
         cards.append(f"""
-        <article class="product-card {e(g['themeClass'])}" data-cat="{e(g['category'])}">
+        <article class="product-card {e(g['themeClass'])}{tail_cls}" data-cat="{e(g['category'])}">
           <div class="product-body">
             <div class="product-meta">
               <span class="badge badge-accent">{e(g['categoryLabel'])}</span>
@@ -983,7 +1024,7 @@ def build_guides_index(ctx: SiteContext) -> str:
         <p class="hero-lead">Practical walkthroughs covering CurseForge and GitHub Releases installs, Nem: UI Swap profiles, desktop app first launch, Myslot keybinds, and Windows voice hook setup for Orca.</p>
         <div class="filter-bar" role="group" aria-label="Filter guides" data-filter-group="guidesGrid">
           <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Guides ({len(guides)})</button>
-          <button type="button" class="filter-btn" data-filter="wow" aria-pressed="false">World of Warcraft ({wow_guides})</button>
+          <button type="button" class="filter-btn" data-filter="wow" aria-pressed="false">Games &amp; Desktop Apps ({wow_guides})</button>
           <button type="button" class="filter-btn" data-filter="dev" aria-pressed="false">Dev &amp; Editor Tools ({dev_guides})</button>
         </div>
       </div>
@@ -1091,17 +1132,26 @@ def build_downloads_page(ctx: SiteContext) -> str:
         if p.get("curseforgeUrl"):
             links.append(f'<a href="{e(p["curseforgeUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">CurseForge</a>')
         if p.get("marketplaceUrl"):
-            links.append(f'<a href="{e(p["marketplaceUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">VS Code Marketplace</a>')
+            links.append(f'<a href="{e(p["marketplaceUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Marketplace</a>')
         setup_asset = find_windows_setup_asset(p)
         if setup_asset:
             links.append(f'<a href="{e(setup_asset["url"])}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Windows Setup</a>')
-        links.append(f'<a href="{e(p["releaseUrl"])}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub Releases</a>')
+        gh_btn_cls = "btn btn-sm" if links else "btn btn-primary btn-sm"
+        links.append(f'<a href="{e(p["releaseUrl"])}" target="_blank" rel="noopener noreferrer" class="{gh_btn_cls}">GitHub Releases</a>')
         sha_asset = next((a for a in p["assets"] if a["name"].upper().startswith("SHA256")), None)
+        sha_desktop_html = (
+            f'<a class="dl-sha-link inline-link" href="{e(sha_asset["url"])}" target="_blank" rel="noopener noreferrer">SHA256</a>'
+            if sha_asset
+            else ""
+        )
         if sha_asset:
-            links.append(f'<a href="{e(sha_asset["url"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">SHA256</a>')
+            links.append(
+                f'<a href="{e(sha_asset["url"])}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm dl-sha-btn-mobile">SHA256</a>'
+            )
 
+        filter_cat = "desktop-app" if p["category"] in APP_CATEGORIES else p["category"]
         rows.append(f"""
-        <tr class="{e(p['themeClass'])}">
+        <tr class="{e(p['themeClass'])}" data-cat="{e(filter_cat)}">
           <td>
             <div class="dl-product-cell">
               <img class="dl-product-icon" src="{e(p['iconImage'])}" alt="" width="34" height="34" loading="lazy">
@@ -1111,11 +1161,12 @@ def build_downloads_page(ctx: SiteContext) -> str:
               </div>
               <div class="dl-mobile-meta">
                 <code>v{e(p['version'])}</code>
+                <span class="dl-mobile-date">{e(p['publishedAt'])}</span>
                 {license_badge(p)}
               </div>
             </div>
           </td>
-          <td class="dl-col-version"><code>v{e(p['version'])}</code><span class="dl-item-meta">{e(p['publishedAt'])}</span></td>
+          <td class="dl-col-version"><code>v{e(p['version'])}</code><span class="dl-item-meta">{e(p['publishedAt'])}</span>{sha_desktop_html}</td>
           <td class="dl-col-compat" data-label="Compatibility">{e(p['compatibility'])}</td>
           <td class="dl-col-license">{license_badge(p)}</td>
           <td class="dl-col-links" data-label="Downloads">
@@ -1124,6 +1175,9 @@ def build_downloads_page(ctx: SiteContext) -> str:
         </tr>""")
 
     total_count = ctx.counts["total"]
+    addon_count = ctx.counts["addons"]
+    wow_app_count = ctx.counts["wow_apps"]
+    dev_tool_count = ctx.counts["dev_tools"]
     body = f"""
     <section class="hero hero-compact">
       <div class="container">
@@ -1133,6 +1187,12 @@ def build_downloads_page(ctx: SiteContext) -> str:
         <p class="hero-lead">Latest version and download link for each project.</p>
         <div class="callout callout-warn">
           <strong>Before you install:</strong> Install WoW addons through the <strong>CurseForge app</strong> or the packaged <strong>GitHub Releases ZIP</strong>. Never use GitHub's green <code>Code -&gt; Download ZIP</code> button.
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter downloads" data-filter-group="downloadsTableBody">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All {total_count}</button>
+          <button type="button" class="filter-btn" data-filter="wow-addon" aria-pressed="false">WoW Addons ({addon_count})</button>
+          <button type="button" class="filter-btn" data-filter="desktop-app" aria-pressed="false">Desktop Apps &amp; Keybinds ({wow_app_count})</button>
+          <button type="button" class="filter-btn" data-filter="dev-tool" aria-pressed="false">Dev &amp; Editor Tools ({dev_tool_count})</button>
         </div>
       </div>
     </section>
@@ -1149,7 +1209,7 @@ def build_downloads_page(ctx: SiteContext) -> str:
               <th scope="col">Official Links</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="downloadsTableBody">
             {"".join(rows)}
           </tbody>
         </table>

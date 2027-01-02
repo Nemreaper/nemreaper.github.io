@@ -42,6 +42,11 @@
         },
         {
           "open": false,
+          "question": "Are Nem PoE2 Companion and Nem Diablo 4 Companion safe to run alongside Path of Exile 2 and Diablo IV?",
+          "answerHtml": "<p>Yes. Both are offline-first local companion apps with zero memory reading, zero game hooks, and zero game automation. Nem PoE2 Companion reads <code>Client.txt</code> strictly read-only with no <code>POESESSID</code> or cloud accounts, and opens official Trade2 links in your default browser. Nem Diablo 4 Companion opens verified <code>diablo.trade</code> deep-links in your browser with zero scraping and fetches Maxroll build pages only when you click <strong>Import</strong>.</p>"
+        },
+        {
+          "open": false,
           "question": "Why do Windows SmartScreen or macOS Gatekeeper warn me on first launch?",
           "answerHtml": "<p>The desktop apps are unsigned community builds without paid Windows code-signing or Apple notarization certificates. On Windows, use the zero-UAC per-user <code>Setup.exe</code> installer (recommended) or the portable ZIP, and click <strong>More info</strong> then <strong>Run anyway</strong> if SmartScreen prompts. On macOS, right-click the app and choose <strong>Open</strong> (on macOS Sequoia: <strong>System Settings -&gt; Privacy &amp; Security -&gt; Open Anyway</strong>), or run <code>xattr -cr \"/Applications/&lt;App&gt;.app\"</code>. All desktop apps support in-app SHA-256 verified self-updates and ship <code>SHA256SUMS.txt</code>. See the <a class=\"inline-link\" href=\"/guides/desktop-apps-first-launch/\">First-Launch Guide</a>.</p>"
         },
@@ -89,7 +94,7 @@
         {
           "open": true,
           "question": "Where should I report a bug or request a feature?",
-          "answerHtml": "<p><strong>WoW Addons, Desktop Apps &amp; Keybinds:</strong> Post in <a class=\"inline-link\" href=\"{{discord_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem's Nexus Discord (WoW Addons &amp; Apps)</a> or open a GitHub Issue on the matching repository.</p>\n              <p><strong>VS Code &amp; Orca Tools:</strong> Open an issue directly on the matching GitHub repository under <a class=\"inline-link\" href=\"{{github_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Nemreaper</a>. The Discord is strictly for WoW projects.</p>"
+          "answerHtml": "<p><strong>Game Projects (WoW Addons, Desktop Apps &amp; Keybinds):</strong> Post in <a class=\"inline-link\" href=\"{{discord_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">Nem's Nexus Discord</a> or open a GitHub Issue on the matching repository.</p>\n              <p><strong>VS Code &amp; Orca Tools:</strong> Open an issue directly on the matching GitHub repository under <a class=\"inline-link\" href=\"{{github_url}}\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/Nemreaper</a>. The Discord is for gaming projects (WoW, PoE 2, Diablo IV); use GitHub Issues for editor tools.</p>"
         },
         {
           "open": false,
