@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T10:49:38Z",
+  "generatedAt": "2027-01-02T14:02:05Z",
   "githubOwner": "Nemreaper",
   "productCount": 15,
   "products": [
@@ -732,12 +732,12 @@
       "shortName": "Blitz Caller",
       "accent": "#FFD426",
       "themeClass": "theme-blitz-caller",
-      "version": "1.1.3",
-      "tag": "v1.1.3",
-      "publishedAt": "2026-12-30",
+      "version": "1.1.4",
+      "tag": "v1.1.4",
+      "publishedAt": "2027-01-01",
       "repoUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v1.1.3",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/tag/v1.1.4",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Blitz-Caller/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -805,27 +805,27 @@
       "assets": [
         {
           "name": "NemBlitzBridge-120107.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.3/NemBlitzBridge-120107.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.4/NemBlitzBridge-120107.zip",
           "sizeBytes": 13734
         },
         {
-          "name": "NemBlitzCaller-v1.1.3-macOS-Universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.3/NemBlitzCaller-v1.1.3-macOS-Universal.zip",
-          "sizeBytes": 9074353
+          "name": "NemBlitzCaller-v1.1.4-macOS-Universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.4/NemBlitzCaller-v1.1.4-macOS-Universal.zip",
+          "sizeBytes": 8939200
         },
         {
-          "name": "NemBlitzCaller-v1.1.3-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.3/NemBlitzCaller-v1.1.3-windows-x64-setup.exe",
-          "sizeBytes": 5522199
+          "name": "NemBlitzCaller-v1.1.4-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.4/NemBlitzCaller-v1.1.4-windows-x64-setup.exe",
+          "sizeBytes": 5484013
         },
         {
-          "name": "NemBlitzCaller-v1.1.3-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.3/NemBlitzCaller-v1.1.3-windows-x64.zip",
-          "sizeBytes": 4635578
+          "name": "NemBlitzCaller-v1.1.4-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.4/NemBlitzCaller-v1.1.4-windows-x64.zip",
+          "sizeBytes": 4623818
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.3/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Blitz-Caller/releases/download/v1.1.4/SHA256SUMS.txt",
           "sizeBytes": 414
         }
       ],
@@ -1005,12 +1005,12 @@
       "shortName": "Sim Coach",
       "accent": "#22D968",
       "themeClass": "theme-sim-coach",
-      "version": "1.2.4",
-      "tag": "v1.2.4",
-      "publishedAt": "2026-12-30",
+      "version": "1.2.5",
+      "tag": "v1.2.5",
+      "publishedAt": "2027-01-01",
       "repoUrl": "https://github.com/Nemreaper/Nem-Sim-Coach",
       "releaseUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v1.2.4",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/tag/v1.2.5",
       "issuesUrl": "https://github.com/Nemreaper/Nem-Sim-Coach/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
@@ -1064,23 +1064,23 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-Sim-Coach-v1.2.4-macos-universal.zip",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.4/Nem-Sim-Coach-v1.2.4-macos-universal.zip",
-          "sizeBytes": 11913181
+          "name": "Nem-Sim-Coach-v1.2.5-macos-universal.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.5/Nem-Sim-Coach-v1.2.5-macos-universal.zip",
+          "sizeBytes": 11722093
         },
         {
-          "name": "Nem-Sim-Coach-v1.2.4-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.4/Nem-Sim-Coach-v1.2.4-windows-x64-setup.exe",
-          "sizeBytes": 6364505
+          "name": "Nem-Sim-Coach-v1.2.5-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.5/Nem-Sim-Coach-v1.2.5-windows-x64-setup.exe",
+          "sizeBytes": 6319016
         },
         {
-          "name": "Nem-Sim-Coach-v1.2.4-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.4/Nem-Sim-Coach-v1.2.4-windows-x64.zip",
-          "sizeBytes": 6188847
+          "name": "Nem-Sim-Coach-v1.2.5-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.5/Nem-Sim-Coach-v1.2.5-windows-x64.zip",
+          "sizeBytes": 6159007
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.4/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-Sim-Coach/releases/download/v1.2.5/SHA256SUMS.txt",
           "sizeBytes": 319
         }
       ],
@@ -1096,34 +1096,34 @@
       "shortName": "PoE2 Companion",
       "accent": "#A855F7",
       "themeClass": "theme-poe2-companion",
-      "version": "0.5.3",
-      "tag": "v0.5.3",
-      "publishedAt": "2026-12-30",
+      "version": "0.6.0",
+      "tag": "v0.6.0",
+      "publishedAt": "2027-01-02",
       "repoUrl": "https://github.com/Nemreaper/Nem-PoE2-Companion",
       "releaseUrl": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/latest",
-      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/tag/v0.5.3",
+      "releaseTagUrl": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/tag/v0.6.0",
       "issuesUrl": "https://github.com/Nemreaper/Nem-PoE2-Companion/issues",
       "curseforgeUrl": null,
       "marketplaceUrl": null,
       "orcaPluginId": null,
       "compatibility": "Windows x64 (Setup.exe installer or portable ZIP); Path of Exile 2 (1.0) read-only Client.txt companion",
       "details": {},
-      "requirementsExtra": "MIT licensed. Reads Client.txt strictly read-only with zero memory reading, zero game automation, and zero POESESSID access. Clicking Deploy Filter fetches official NeverSink-Filter-for-PoE2 presets on demand, and optional update checks query GitHub Releases with SHA-256 verification. Unsigned community build: use Windows SmartScreen 'Run anyway' on first launch. Ships SHA256SUMS.txt.",
+      "requirementsExtra": "MIT licensed (bundles zero-art PoB2 calculation runtime under MIT). Reads Client.txt strictly read-only with zero memory reading, zero game automation, and zero POESESSID access. Clicking Deploy Filter fetches official NeverSink-Filter-for-PoE2 presets on demand, Maxroll imports fetch build pages strictly on demand, and optional update checks query GitHub Releases with SHA-256 verification. Unsigned community build: use Windows SmartScreen 'Run anyway' on first launch. Ships SHA256SUMS.txt.",
       "paletteCredit": null,
       "hasLicenseFile": true,
       "licenseLabel": "MIT License",
       "licenseFile": "LICENSE",
-      "tagline": "Offline-first Path of Exile 2 leveling guide, interactive passive tree with click order, gear priority ladders, instant Trade2 search, NeverSink loot filters, and campaign permanent bonus tracker.",
+      "tagline": "Offline-first Path of Exile 2 leveling guide, interactive passive tree with click order, bundled PoB2 upgrade calculator, gear priority ladders, instant Trade2 search, and NeverSink loot filters.",
       "whatItSolves": "Alt-tabbing between leveling guides, passive planners, trade searches, loot filters, and campaign bonus checklists slows down every Path of Exile 2 run. Nem PoE2 Companion keeps your Act 1-6 leveling brackets, click-order passive tree, gear priorities, instant Trade2 links, NeverSink presets, and permanent bonus tracker in one local Windows app.",
       "features": [
-        "Offline-first Path of Exile 2 (1.0) leveling guide with Act 1-6 brackets, skill and support gem rows, and town vendor regex search",
-        "Interactive vector passive tree with connected click-order numbering, next passive node highlights, and read-only Client.txt progress tracking",
-        "1:1 PoE 2 Paper Doll with #1-#6 gear priority ladders, clipboard item paste (Ctrl+V), and 1-click official Trade2 upgrade search",
-        "One-click NeverSink PoE 2 loot filter preset deployment (Regular through Uber Strict) with .bak safety backups",
-        "Per-build Acts 1-6 campaign permanent bonus tracker (weapon set passives, Spirit, resists, and life) plus an always-on-top compact Mini-Bar",
+        "Offline-first Path of Exile 2 (1.0) leveling guide with Act 1-6 brackets, skill and support gem rows, Combos & Rotation strip, Guide Notes drawer, and town vendor regex search",
+        "Interactive vector passive tree with connected click-order numbering, next passive node highlights, socketed jewel tooltips, and read-only Client.txt progress tracking",
+        "1:1 PoE 2 Paper Doll with bundled out-of-process PoB2 upgrade delta calculator, #1-#6 gear priority ladders + Good-to-Haves, clipboard item paste (Ctrl+V), and 1-click official Trade2 search with Armor Defense & Level Gate filters",
+        "Imports official .build files, Path of Building 2 XML, and Maxroll PoE 2 build guides alongside 3 bundled starter builds, with per-character profile state isolation",
+        "One-click NeverSink PoE 2 loot filter preset deployment (Regular through Uber Strict) with .bak safety backups, plus Acts 1-6 campaign permanent bonus tracker and always-on-top compact Mini-Bar",
         "Zero memory reading, zero game automation, and zero POESESSID or cloud accounts; ships a zero-UAC Windows Setup.exe installer, portable ZIP, and SHA256SUMS.txt"
       ],
-      "quickInstall": "Run the per-user Windows Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP from GitHub Releases. Launch NemPoE2Companion.exe, confirm your Client.txt and PoE 2 filter folder paths in Settings, pick a starter build or import a .build / PoB2 XML file, and use Ctrl+1 through Ctrl+3 to switch tabs.",
+      "quickInstall": "Run the per-user Windows Setup.exe installer (no UAC/admin prompt) or extract the portable Windows x64 ZIP from GitHub Releases. Launch NemPoE2Companion.exe, confirm your Client.txt and PoE 2 filter folder paths in Settings, pick a starter build or import a .build, PoB2 XML, or Maxroll build URL, and use Ctrl+1 through Ctrl+3 to switch tabs.",
       "supportChannel": "discord-and-github",
       "coverImage": "/assets/img/cover-poe2-companion.webp",
       "coverLabel": "Illustration",
@@ -1152,18 +1152,18 @@
       "relatedGuide": "/guides/desktop-apps-first-launch/",
       "assets": [
         {
-          "name": "Nem-PoE2-Companion-v0.5.3-windows-x64-setup.exe",
-          "url": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/download/v0.5.3/Nem-PoE2-Companion-v0.5.3-windows-x64-setup.exe",
-          "sizeBytes": 9816471
+          "name": "Nem-PoE2-Companion-v0.6.0-windows-x64-setup.exe",
+          "url": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/download/v0.6.0/Nem-PoE2-Companion-v0.6.0-windows-x64-setup.exe",
+          "sizeBytes": 16521319
         },
         {
-          "name": "Nem-PoE2-Companion-v0.5.3-windows-x64.zip",
-          "url": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/download/v0.5.3/Nem-PoE2-Companion-v0.5.3-windows-x64.zip",
-          "sizeBytes": 10011939
+          "name": "Nem-PoE2-Companion-v0.6.0-windows-x64.zip",
+          "url": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/download/v0.6.0/Nem-PoE2-Companion-v0.6.0-windows-x64.zip",
+          "sizeBytes": 16908216
         },
         {
           "name": "SHA256SUMS.txt",
-          "url": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/download/v0.5.3/SHA256SUMS.txt",
+          "url": "https://github.com/Nemreaper/Nem-PoE2-Companion/releases/download/v0.6.0/SHA256SUMS.txt",
           "sizeBytes": 222
         }
       ],
